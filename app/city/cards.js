@@ -432,8 +432,8 @@ function nearby(id, xy){
   return out.filter(o => o.name).sort((p, q) => p.m - q.m)
     .filter(o => { const k = o.name.toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 3);
 }
-const walkTo = ([x, y]) => /iPhone|iPad|Macintosh/.test(navigator.userAgent)
-  ? `https://maps.apple.com/?daddr=${y},${x}&dirflg=w` : `https://www.google.com/maps/dir/?api=1&destination=${y},${x}&travelmode=walking`;
+// the place on Google Maps: a pin there, no route (Google's Maps URLs, "search" with coordinates)
+const onGoogleMaps = ([x, y]) => `https://www.google.com/maps/search/?api=1&query=${(+y).toFixed(6)},${(+x).toFixed(6)}`;
 
 function buildingCard(p, id){
   const rows = [], N = notes();
@@ -491,7 +491,7 @@ function buildingCard(p, id){
   if (p.article) links.push(a(p.article, 'Wikipedia'));
   if (p.qid) links.push(a('https://www.wikidata.org/wiki/' + p.qid, 'Wikidata'));
   links.push(a('https://www.openstreetmap.org/' + p.osm, 'OpenStreetMap'));
-  if (J(p.xy)) links.unshift(a(walkTo(J(p.xy)), 'Walking directions'));
+  if (J(p.xy)) links.unshift(a(onGoogleMaps(J(p.xy)), 'Google Maps'));
 
   const cr = J(p.credit), file = p.image && decodeURIComponent(p.image.split('/Special:FilePath/')[1] || '').replace(/_/g, ' ');
   const image = p.image && { src: p.image.replace(/^http:/, 'https:') + '?width=640', alt: p.name || '', file,
