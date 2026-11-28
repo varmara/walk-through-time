@@ -94,6 +94,9 @@ export function drawMap(){
     const b = S.city.bbox;
     S.map = new maplibregl.Map({
       container:'map', ...S.city.home, maxPitch:75,
+      // drawn at no more than twice the page's pixels: a phone with a 3x screen drew 2.25 times as many for little
+      // to see, and its first view came 0.3-1.4 s later (measured on a phone-sized test)
+      pixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       // room around the city, so a phone can zoom out to the whole city and its surroundings (zoom 10)
       maxBounds:[[b.w - 0.15, b.s - 0.12], [b.e + 0.15, b.n + 0.12]],
       minZoom:10,                  // the whole city; the tiles start at zoom 10
