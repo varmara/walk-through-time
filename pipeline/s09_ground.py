@@ -54,7 +54,10 @@ MIN_Z, MAX_Z = 10, 15
 MARGIN = 0.02                 # degrees, about 1.5 km
 TILE = 256
 EXT = "webp"                  # the tiles' file type (also in ground.json, for the page)
-FORMAT = 2                    # how the tiles are made (1: PNG, 2: lossless WebP); raise it to make them again
+FORMAT = 3                    # how the tiles are made (1: PNG, 2: lossless WebP, 3: COARSE below CLOSE); raise it to make them again
+# Heights to 0.1 m in the close tiles; in the zoomed-out ones (a pixel 19 m or more), to COARSE: they shrink by about
+# 60% (the first view's hills 364 KB -> 152 KB), and the hills and their shading look the same
+CLOSE, COARSE = 14, 0.5
 CREDIT = "© Environment Agency copyright and/or database right"
 
 
@@ -142,9 +145,9 @@ def mercator_bounds(z, x, y):
     return left, top - size, left + size, top
 
 
-def terrarium(h):
+def terrarium(h, step=0.1):
     import numpy as np
-    v = np.round(h, 1) + 32768.0
+    v = (np.round(h, 1) if step == 0.1 else np.round(np.round(h / step) * step, 1)) + 32768.0
     r = np.floor(v / 256)
     g = np.floor(v - r * 256)
     b = np.round((v - r * 256 - g) * 256)
@@ -265,7 +268,7 @@ def build(c, out, cache, sq):
                           dst_crs="EPSG:3857", resampling=Resampling.average if z < MAX_Z else Resampling.bilinear)
                 p = out / "tiles" / str(z) / str(x) / f"{y}.{EXT}"
                 p.parent.mkdir(parents=True, exist_ok=True)
-                waiting.append((p, pool.submit(encode, terrarium(dst))))
+                waiting.append((p, pool.submit(encode, terrarium(dst, 0.1 if z >= CLOSE else COARSE))))
                 count += 1
                 while len(waiting) > 4 * workers:
                     write_oldest()
@@ -283,7 +286,7 @@ def build(c, out, cache, sq):
 def fingerprint(box, sq):
     """The hills' source: the area, the squares (by name: each names its survey year) and how the tiles are made."""
     src = {"box": box, "squares": sorted(x["label"] for x in sq), "format": FORMAT,
-           "tiles": [MIN_Z, MAX_Z, TILE, EXT, PRODUCT, RES]}
+           "tiles": [MIN_Z, MAX_Z, TILE, EXT, PRODUCT, RES, CLOSE, COARSE]}
     return hashlib.sha256(json.dumps(src, sort_keys=True).encode()).hexdigest()[:16]
 
 

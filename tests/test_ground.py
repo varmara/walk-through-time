@@ -139,3 +139,15 @@ class SquaresInTheRelease(unittest.TestCase):
                                  "https://github.com/o/r/releases/download/raw-data/"
                                  "ground-lidar_composite_dtm-2022-2m-SK54aa.zip")
                 self.assertIsNone(g.released("ground-lidar_composite_dtm-2025-2m-SK54aa.zip"))   # new: from the survey
+
+
+class CoarseHeights(unittest.TestCase):
+    def test_zoomed_out_tiles_keep_heights_to_half_a_metre(self):
+        import numpy as np
+        from pipeline import s09_ground as g
+        h = np.array([[12.34, 12.26, -3.74], [171.0, 0.04, 55.55]], "float32")
+        back = lambda a: a[..., 0] * 256.0 + a[..., 1] + a[..., 2] / 256.0 - 32768
+        self.assertTrue(np.allclose(back(g.terrarium(h)), np.round(h, 1), atol=0.01))
+        coarse = back(g.terrarium(h, 0.5))
+        self.assertTrue(np.allclose(coarse, np.round(h / 0.5) * 0.5, atol=0.01))
+        self.assertTrue((np.abs(coarse - h) <= 0.25 + 1e-6).all())
