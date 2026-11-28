@@ -121,3 +121,8 @@ export function whenText(when, made, thread){
   const w = t || (when ? String(when) : ''), m = made && String(made) !== w ? 'made ' + made : '';
   return [w, m].filter(Boolean).join(' · ');
 }
+// A wide screen (as the page's styles: min-width 760px): a building's card on the left, a thread's cards on the right,
+// the buttons' column at the right edge. How much of the map each covers, for flights to land in the open middle
+export const wide = () => innerWidth >= 760;
+export const sheetSpace = () => Math.min(380, innerWidth / 2 - 60) + 32;          // the card, and 16 px either side
+export const RIGHT_COLUMN = 74;                                                   // the buttons, and 16 px

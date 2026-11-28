@@ -7,6 +7,7 @@ import './sheet.js';
 import './panels.js';
 import './cards.js';
 import './places.js';
+import { openAt, watchPresses } from './pick.js';
 import { $, CITY_ID, fetchData, fetchJSON, progress, setPeriods } from './util.js';
 import { S } from './state.js';
 import { areaOf, byOsm, cardFileOf, fromIndex, isStorySet, loadCard, loadCardFile, parseRef, pinOf, refOf, saveActive, tiled } from './data.js';
@@ -75,6 +76,7 @@ export async function main(){
   if (S.data.built) $('dataNote').textContent = 'Data updated ' + new Date(S.data.built).toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' }) + '.';
   applyLayers();
   updateYear();
+  watchPresses();                      // a long press or a right click: a place picked (pick.js)
   await S.more.catch(() => {});        // a link may name a person, or need the buildings' names
   mapReady();
   await openLink(new URLSearchParams(location.search), true);
@@ -188,6 +190,9 @@ export async function openLink(q, first){
     }, 200);
   }
   if (q.get('person')) showPerson(q.get('person'));
+  // ?at=latitude,longitude: a place picked and shared (pick.js)
+  const aq = /^(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)$/.exec(q.get('at') || '');
+  if (aq) openAt(+aq[1], +aq[2]);
   const pq = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(q.get('pin') || '');
   if (pq) {
     const [lat, lon] = [+pq[1], +pq[2]];

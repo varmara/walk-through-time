@@ -55,5 +55,7 @@ $('bLayers').onclick = () => S.sheetKind === 'layers' ? closeSheet() : openSheet
 $('bMap').onclick = () => S.sheetKind === 'map' ? closeSheet() : openSheet('map', 'Map');
 $('bHome').onclick = () => S.map && S.map.easeTo({ ...S.city.home, duration:900 });
 $('bNorth').onclick = () => S.map && S.map.easeTo({ bearing: 0, duration: 600 });
+$('bZoomIn').onclick = () => S.map && S.map.zoomIn({ duration: 300 });
+$('bZoomOut').onclick = () => S.map && S.map.zoomOut({ duration: 300 });
 // the needle points to north as the map turns
 export const turnNeedle = () => { $('needle').style.transform = `rotate(${-S.map.getBearing()}deg)`; };

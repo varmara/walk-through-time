@@ -194,6 +194,7 @@ export function drawMap(){
 
       S.map.on('click', e => {
         if (!S.features.length) return;                // (the map can be drawn before the index is in)
+        if (S.pressed && Date.now() - S.pressed < 900) return;    // a long press picked a place (pick.js), not a tap
         if (e.originalEvent && e.originalEvent.target.closest('.pin')) return;
         const pinHit = S.map.getLayoutProperty('storypins', 'visibility') === 'visible'
           && S.map.queryRenderedFeatures([[e.point.x - 8, e.point.y - 8], [e.point.x + 8, e.point.y + 8]], { layers:['storypins'] })[0];

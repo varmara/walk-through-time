@@ -1,6 +1,6 @@
 // Walk Through Time, city page: Places: a thread, a place or a person with several buildings, as numbered pins and
 // cards that swipe sideways one at a time, or the same cards one under another as a page.
-import { $, citedText, dateText, esc, flightPace, whenText } from './util.js';
+import { $, RIGHT_COLUMN, citedText, dateText, esc, flightPace, sheetSpace, wide, whenText } from './util.js';
 import { S } from './state.js';
 import { fstate, isB, isThread, loadCard, loadSet, parseRef, refCentre, refOf, storyFor, tiled } from './data.js';
 import { groundAt, paintBuildings } from './map.js';
@@ -244,7 +244,9 @@ function chapterCards(P, k){
   return out;
 }
 // the room the cards leave for the map: one padding for every card, so going from card to card never shifts it
-const cardPad = () => ({ top: 70, left: 16, right: 60, bottom: $('placesbar').offsetHeight + 24 });
+// (a wide screen: the thread's cards on the right, by the buttons; a building's card, if open, on the left)
+const cardPad = () => wide() ? { top: 70, left: $('sheet').hidden ? 16 : sheetSpace(), right: RIGHT_COLUMN + $('placesbar').offsetWidth + 16, bottom: 16 }
+  : { top: 70, left: 16, right: 60, bottom: $('placesbar').offsetHeight + 24 };
 function fitAll(card){
   const P = S.places; if (!P) return;
   // (a chapter's card takes the map to that chapter's places)

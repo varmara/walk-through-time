@@ -22,7 +22,8 @@ button{font:inherit;color:inherit}
 .brand img{width:20px;height:20px;flex:0 0 auto}
 .brand b{font:600 18px/1.4 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the map's buttons, one column: layers, map options, north, the graph, home */
-.fabs{pointer-events:auto;display:grid;flex:0 0 auto;margin-left:auto;background:var(--paper);border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow-1)}
+.rightcol{display:grid;gap:10px;flex:0 0 auto;margin-left:auto;align-content:start}
+.fabs{pointer-events:auto;display:grid;flex:0 0 auto;background:var(--paper);border:1px solid var(--line);border-radius:23px;box-shadow:var(--shadow-1)}
 .fab{position:relative;width:46px;height:46px;border:0;border-radius:0;background:transparent;cursor:pointer;display:grid;place-items:center}
 .fab:first-child{border-radius:23px 23px 0 0}
 .fab:last-child{border-radius:0 0 23px 23px}
@@ -147,12 +148,17 @@ a.fab{display:grid;place-items:center;text-decoration:none;color:inherit}
 .maplibregl-ctrl-attrib{font-size:10px}
 .maplibregl-ctrl-bottom-right,.maplibregl-ctrl-bottom-left{bottom:var(--bar-h,100px)}
 
+/* A wide screen: a building's card (and Stories, Layers, Map) on the left, like a map's side panel; the year, or
+   a thread's cards in its place, on the right, clear of the buttons' column (12 px in, 46 wide, 16 between) */
 @media (min-width:760px){
-  .timebar{left:16px;right:auto;width:400px;bottom:16px}
-  .sheet{left:auto;right:16px;top:calc(env(safe-area-inset-top,0px) + 70px);bottom:16px;width:380px;max-height:none;
+  .timebar{left:auto;right:74px;width:400px;bottom:16px}
+  .sheet{left:16px;right:auto;top:calc(env(safe-area-inset-top,0px) + 70px);bottom:16px;width:min(380px,calc(50vw - 60px));max-height:none;
     border-radius:14px;border:1px solid var(--line)}
   .maplibregl-ctrl-bottom-right{bottom:0}
 }
+/* (after .fabs, which would show them) */
+.fabs.zooms{display:none}
+@media (min-width:760px) and (hover:hover) and (pointer:fine){ .fabs.zooms{display:grid} }
 @media (prefers-reduced-motion: reduce){*{transition:none!important}}
 .item .cnt{display:inline-block;margin-left:5px;min-width:18px;padding:0 5px;border-radius:9px;background:var(--line);color:var(--ink);font:500 11px/18px var(--sans);text-align:center}
 
@@ -165,6 +171,18 @@ a.fab{display:grid;place-items:center;text-decoration:none;color:inherit}
 .phead .close{width:36px;height:36px}
 .close.share{display:grid;place-items:center;color:var(--ink)}
 .close.share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* the place picker: the cross in the middle of the map, and its bar where the year is */
+.crosshair{position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:4;pointer-events:none;
+  background:linear-gradient(var(--ink),var(--ink)) center/2px 100% no-repeat,linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat;
+  filter:drop-shadow(0 0 1.5px var(--paper)) drop-shadow(0 0 1.5px var(--paper))}
+.pickbar{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:7;
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow-2);display:grid;gap:8px}
+.pickrow{display:flex;align-items:center;gap:10px}
+.pickrow>div{flex:1;min-width:0}
+.pickxy{font:600 18px var(--sans);font-variant-numeric:tabular-nums;user-select:all}
+.pickbtns{display:flex;flex-wrap:wrap;gap:8px}
+.pickbtns .chip{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+@media (min-width:760px){ .pickbar{left:auto;right:74px;width:400px;bottom:16px} }
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 24px);z-index:50;
   background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:999px;font-size:15px;box-shadow:var(--shadow-toast)}
 .pcards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 12px 6px;scroll-padding:0 12px;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -182,7 +200,7 @@ a.fab{display:grid;place-items:center;text-decoration:none;color:inherit}
 .pin.on{border-color:var(--ink);transform:scale(1.25)}
 .pin.dim{filter:opacity(.35)}       /* (not opacity: the map sets each marker's own) */
 .allplaces{display:block;margin:4px 0 0}
-@media (min-width:760px){ .placesbar{left:16px;right:auto;width:420px;bottom:16px} .phead{margin:0} .pcards{padding:2px 0 6px;scroll-padding:0} }
+@media (min-width:760px){ .placesbar{left:auto;right:74px;width:min(420px,calc(50vw - 100px));bottom:16px} .phead{margin:0} .pcards{padding:2px 0 6px;scroll-padding:0} }
 /* one story at a time: the card fills the strip; pins too close to tell apart show the stories' numbers in them */
 .pin .more{position:absolute;top:-7px;right:-9px;min-width:14px;height:14px;padding:0 3px;border-radius:7px;background:var(--paper);color:var(--ink);
   border:1px solid var(--ink);font:600 9px/12px var(--sans);text-align:center;box-sizing:border-box}
