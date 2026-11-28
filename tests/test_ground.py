@@ -141,6 +141,7 @@ class SquaresInTheRelease(unittest.TestCase):
                 self.assertIsNone(g.released("ground-lidar_composite_dtm-2025-2m-SK54aa.zip"))   # new: from the survey
 
 
+@unittest.skipUnless(HAVE, "numpy or a Pillow with WebP is not installed")
 class CoarseHeights(unittest.TestCase):
     def test_zoomed_out_tiles_keep_heights_to_half_a_metre(self):
         import numpy as np
