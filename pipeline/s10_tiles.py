@@ -58,9 +58,6 @@ MORE = ("people", "placeNames", "land", "near", "pins", "layers")
 # a shed or a garage under this many square metres is drawn only close up (zoom 15), as are the smallest
 # outlines: zoomed out they are specks that make the tiles bigger and slower to draw
 SMALL_M2, SHED_M2 = 30, 60
-# grey buildings (no date, name or story) smaller than this only from zoom 14: zoomed out they are a few pixels, and
-# they were most of the far tiles of the first view (its zoom-13 tile 182 KB -> 105 KB; all tiles 24 -> 19 MB)
-GREY_M2, GREY_FROM = 100, 14
 # what the index keeps, for the few buildings that have them; everything else goes to the card files
 SPARSE = ("name", "listName", "L", "stories", "grade")
 AREA_PROPS = ("t", "name")          # in the tiles; the rest of an area's details are in the index
@@ -177,9 +174,9 @@ def main(city_id):
         m2 = ring_m2(ring, y)
         small = m2 < SMALL_M2 or (p.get("kind") in ("shed", "garage", "garages", "hut") and m2 < SHED_M2)
         tile_feats.append({"type": "Feature", "id": i, "geometry": g, "properties": tp,
-                           **({"tippecanoe": {"minzoom": MAX_Z}} if small and not p.get("name") else
-                              {"tippecanoe": {"minzoom": GREY_FROM}} if m2 < GREY_M2 and p.get("y") is None
-                              and not p.get("name") and not p.get("stories") else {})})
+                           # (grey houses were left out below zoom 14 for a lighter first view: a thread's flight
+                           # up and out and down again then lost and regained thousands of them, the twitch; kept)
+                           **({"tippecanoe": {"minzoom": MAX_Z}} if small and not p.get("name") else {})})
         props.append(p)
         # the card file has everything but what the index has; stories in full (the index keeps only which)
         rest = {k: v for k, v in p.items() if k not in SPARSE or k == "stories"}
