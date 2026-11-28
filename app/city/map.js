@@ -42,6 +42,9 @@ export function eraColour(){
     ['match', ['coalesce', ['get', 'f'], 'exact'], ...['approx', 'century', 'area'].flatMap(f => [f, step(FADE[f])]), step(0)]];
 }
 export function buildingColour(){
+  return ['case', GONE, tok('--bg'), colourOf()];      // (not built yet, while the year moves: the ground's colour)
+}
+function colourOf(){
   const base = ['case', ['boolean', ['feature-state', 'sel'], false], tok('--sel'),
     ['boolean', ['feature-state', 'hl'], false], tok('--hl'), eraColour()];
   if (S.places) return ['case', ['boolean', ['feature-state', 'sel'], false], tok('--sel'),
@@ -71,6 +74,50 @@ function markLayers(){
   for (const i of now) if (!marked.has(i)) S.map.setFeatureState({ ...src, id: i }, { on:true });
   marked = now;
 }
+// Play, and the slider dragged: the year moves on many times a second. A change of the buildings' filter makes
+// the map rebuild every tile it has (on a desktop, half a second or more a step: the animation twitched), so then
+// the year is not in the filter: each building the year passes is marked "gone" (its own state, which rebuilds
+// nothing), flattened and painted the ground's colour, and its hatching hidden. When Play stops or the slider is
+// let go, the year goes back into the filter, once, and the marks are cleared: the still map is exactly as before.
+// The buildings with a year are read from the tiles already here (about a third have one, dates or estimates for
+// their area: too many to list in the index), again when more tiles come in.
+export const GONE = ['boolean', ['feature-state', 'gone'], false];
+let dated = [], gone = new Set(), fastY = null, recount = null;
+function readDated(){
+  const seen = new Map();
+  for (const f of S.map.querySourceFeatures(bsrc().source, bsrc().sourceLayer ? { sourceLayer: bsrc().sourceLayer } : {}))
+    if (f.id != null && f.properties.y != null) seen.set(f.id, f.properties.y);
+  dated = [...seen];
+}
+function markGone(){
+  const src = bsrc();
+  for (const [id, y] of dated) {
+    const g = y > fastY;
+    if (g !== gone.has(id)) { S.map.setFeatureState({ ...src, id }, { gone: g }); g ? gone.add(id) : gone.delete(id); }
+  }
+}
+const tilesIn = e => {
+  if (!S.fast || e.sourceId !== bsrc().source || !e.tile) return;
+  clearTimeout(recount); recount = setTimeout(() => { if (S.fast) { readDated(); markGone(); } }, 150);
+};
+export function startFast(){
+  if (S.fast || !S.map || !S.map.getLayer('b')) return;
+  S.fast = true;
+  readDated();
+  S.map.on('sourcedata', tilesIn);
+  S.map.setLayoutProperty('told', 'visibility', 'none');
+}
+export function fastYear(Y){ if (S.fast) { fastY = Y; markGone(); } }
+export function endFast(){
+  if (!S.fast) return;
+  S.fast = false; clearTimeout(recount);
+  S.map.off('sourcedata', tilesIn);
+  const src = bsrc();
+  for (const id of gone) S.map.setFeatureState({ ...src, id }, { gone: false });
+  gone.clear(); dated = []; fastY = null;
+  S.map.setLayoutProperty('told', 'visibility', S.places ? 'none' : 'visible');
+}
+
 // the buildings' colours, and which year's are shown (always raised, in 3D, at every zoom)
 export function paintBuildings(){
   if (!S.map || !S.map.getLayer('b')) return;
@@ -78,7 +125,7 @@ export function paintBuildings(){
   S.map.setPaintProperty('b', 'fill-extrusion-color', buildingColour());
   hatch();
   S.map.setFilter('told', hatchFilter());
-  S.map.setLayoutProperty('told', 'visibility', S.places ? 'none' : 'visible');   // only the open set's places stand out
+  S.map.setLayoutProperty('told', 'visibility', S.places || S.fast ? 'none' : 'visible');   // only the open set's places stand out
 }
 export function filterBuildings(f){
   bFilter = f;
@@ -153,7 +200,7 @@ export function drawMap(){
       if (!T) S.map.addSource('b', { type:'geojson', data:{ type:'FeatureCollection', features: S.features } });
       S.map.addLayer({ id:'b', type:'fill-extrusion', ...(T ? { source:'city', 'source-layer':'b' } : { source:'b' }), paint:{
         'fill-extrusion-color':buildingColour(),
-        'fill-extrusion-height':['get', 'h'], 'fill-extrusion-base':['coalesce', ['get', 'base'], 0], 'fill-extrusion-opacity':0.95,
+        'fill-extrusion-height':['case', GONE, 0, ['get', 'h']], 'fill-extrusion-base':['case', GONE, 0, ['coalesce', ['get', 'base'], 0]], 'fill-extrusion-opacity':0.95,
         'fill-extrusion-vertical-gradient':true } });
       // the hatching on the roofs of buildings with something to read: a thin see-through slab just above the roof
       hatch();

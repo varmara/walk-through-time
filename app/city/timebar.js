@@ -1,7 +1,7 @@
 // Walk Through Time, city page: The year slider and Play.
 import { $, ERAS, MAX_YEAR, fmt } from './util.js';
 import { S } from './state.js';
-import { filterBuildings, setLand } from './map.js';
+import { endFast, fastYear, filterBuildings, setLand, startFast } from './map.js';
 
 // ================= Year slider =================
 // Piecewise scale: little was built before 1700, so the early centuries get a short stretch of the track.
@@ -21,26 +21,37 @@ export function updateYear(){
   const shown = ERAS.filter(e => !S.periodsOff.has(e[2]));
   const inPeriods = shown.length === ERAS.length ? true
     : ['any', false, ...shown.map(e => ['all', ['>=', ['get', 'y'], e[0]], ['<=', ['get', 'y'], e[1]]])];
-  const f = ['any', ['all', ['has', 'y'], ['<=', ['get', 'y'], Y], inPeriods]];
+  // (while the year moves, it is not in the filter: see startFast in map.js)
+  const f = ['any', ['all', ['has', 'y'], ...(S.fast ? [] : [['<=', ['get', 'y'], Y]]), inPeriods]];
   if (S.showUnknown) f.push(['!', ['has', 'y']]);
-  filterBuildings(f);
-  if (S.landTypes) setLand(S.landTypes, Y);       // old railways and canals: drawn from the year they opened
+  const key = JSON.stringify(f);
+  if (!S.fast || key !== lastFilter) { lastFilter = key; filterBuildings(f); }     // (while fast, set once)
+  fastYear(Y);
+  if (S.landTypes && !S.fast) setLand(S.landTypes, Y);   // old railways and canals: drawn from the year they opened
   // in the Map sheet, how many have a date: "2% have a date and 34% an estimate for their area"
   const pct = n => Math.round(n / S.stats.total * 100) + '%';
   $('dated').textContent = `Of ${fmt(S.stats.total)} buildings, ${pct(S.stats.known)} have a date`
     + (S.stats.estimated ? ` and ${pct(S.stats.estimated)} an estimate for their area.` : '.');
 }
 yearIn.addEventListener('input', updateYear);
+let lastFilter = null;
+// the slider dragged: the year moves fast, as in Play, until it is let go
+const letGo = () => { removeEventListener('pointerup', letGo); removeEventListener('pointercancel', letGo); endFast(); updateYear(); };
 
 // Play: the next year is drawn only once the map has finished drawing the last one, so the slider never runs
 // ahead of the buildings. A slow phone takes bigger steps instead of falling behind; the whole run lasts ~25 s.
 export const PLAY_MS = 25000;
-export function stopPlay(){ S.playing = null; $('play').textContent = '▶'; }
+export function stopPlay(){
+  const was = S.playing || S.fast;
+  S.playing = null; $('play').textContent = '▶';
+  if (was) { endFast(); updateYear(); }        // the year back in the filter: the still map exact
+}
 $('play').onclick = () => {
   if (S.playing) return stopPlay();
   if (+yearIn.value >= 1000) yearIn.value = 0;
   $('play').textContent = '❚❚';
   const run = S.playing = {};
+  startFast();
   let last = performance.now();
   const step = () => {
     if (S.playing !== run) return;
@@ -55,4 +66,8 @@ $('play').onclick = () => {
   };
   step();
 };
-yearIn.addEventListener('pointerdown', () => S.playing && stopPlay());
+yearIn.addEventListener('pointerdown', () => {
+  if (S.playing) { S.playing = null; $('play').textContent = '▶'; }      // (the year keeps moving fast, by hand)
+  startFast();
+  addEventListener('pointerup', letGo); addEventListener('pointercancel', letGo);
+});
