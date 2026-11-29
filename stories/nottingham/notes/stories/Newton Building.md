@@ -1,6 +1,5 @@
 ---
 type: story
-year: 1956..1958
 source: https://historicengland.org.uk/listing/the-list/list-entry/1323704
 check: Trent Polytechnic | 1952 | 1956-58 | Cecil Howitt
 quote:

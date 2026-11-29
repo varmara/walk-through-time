@@ -1,6 +1,5 @@
 ---
 type: story
-year: 1966..1968
 source:
   - https://en.wikipedia.org/wiki/Boots_Factory_Site
   - https://historicengland.org.uk/listing/the-list/list-entry/1268303

@@ -1,6 +1,5 @@
 ---
 type: story
-year: 1957..1959
 source: https://historicengland.org.uk/listing/the-list/list-entry/1254542
 check: 1957-59 | McMorran | Cyril Thomas Cripps
 quote:

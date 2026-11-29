@@ -1,6 +1,5 @@
 ---
 type: story
-year: 1975..1976
 source:
   - https://en.wikipedia.org/wiki/Chilwell_School
   - https://historicengland.org.uk/listing/the-list/list-entry/1441692
