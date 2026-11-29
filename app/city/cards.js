@@ -268,6 +268,15 @@ function fill(id, html){ const el = $(id); if (!el) return; el.hidden = !html; e
 
 // the stories on a building's, a person's or a plaque's card: each the same story card as in a thread, with its own
 // sources; several, after a line of their years to scale
+// a building's stories oldest first, by the year the timeline above them uses (the story's date, else the first year
+// in its words); undated ones after them, in the order they came
+function storyYear(s){
+  const y = yearOf(s.when || s.made || '') || yearOf(s.text || '');
+  return Number.isFinite(y) ? y : Infinity;
+}
+function byYear(stories){
+  return stories.map((s, i) => [storyYear(s), i, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+}
 function storiesHtml(stories, c){
   if (!stories.length) return '';
   const ys = stories.map(s => yearOf(s.when || s.made || '') || yearOf(s.text)).map(y => Number.isFinite(y) ? y : NaN);
@@ -475,8 +484,8 @@ function buildingCard(p, id){
 
   const near = nearby(id, J(p.xy));
   if (near.length) rows.push(['Nearby', near.map(o => `<a href="#" data-ref="${esc(o.ref)}">${esc(o.name)}</a> <span class="muted">${Math.round(o.m / 10) * 10 || 10} m</span>`).join('<br>')]);
-  const stories = withPeople((p.stories || []).map(storyOf)
-    .filter(s => !(s.tpl && archNames.has(s.who)))         // "Designed by …": the Architect row says it already
+  const stories = withPeople(byYear((p.stories || []).map(storyOf)
+    .filter(s => !(s.tpl && archNames.has(s.who))))        // "Designed by …": the Architect row says it already
     .map(s => ({ ...s, label: s.layer === 'people' && s.pin ? 'Plaque' : layerTitle(s.layer) })))
     // a story told in two places (Trent Bridge: West Bridgford and the Meadows) once, under both
     .reduce((out, s) => { const d = s.nm && out.find(o => o.nm === s.nm && o.text === s.text);
