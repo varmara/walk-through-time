@@ -13,7 +13,7 @@ The hill east of the Market Square was the site of the Saxon town, taken by the 
 - [[The Black Death, 1349]]
 - [[The alabaster carvers]]
 - [[The Long Row bellfounders]]
-- [[Bringing in the May, 1569]]
+- [[Bringing in the May, 1541]]
 - [[The body snatchers of Barker Gate, 1827]]
 - [[George Africanus]]
 - [[Weekday Cross]]

@@ -14,7 +14,7 @@ The great Market Place was where the town traded, held Goose Fair and gathered f
 - [[St Peter's Church]]
 - [[Goose Fair]]
 - [[Cuckstool Row]]
-- [[Bringing in the May, 1569]]
+- [[Bringing in the May, 1541]]
 - [[The frame-knitting town]]
 - [[The cheese riot, 1766]]
 - [[The Bell Inn]]
