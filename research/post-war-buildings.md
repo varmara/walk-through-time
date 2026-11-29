@@ -44,6 +44,17 @@ Not found: Historic England 1483831 (way/59429616, 1950), Sir Peter Mansfield Br
 New pipeline switch: `wikidata:inception = ignore` in `tags.md` drops only the Wikidata year and keeps the item and its
 Wikipedia text. Grace Church, Fig Tree School and the Museum of Archaeology were moved from `wikidata (remove)` to it.
 
+## Fourth batch (29 November 2026)
+
+| Building | App date | Result | Evidence |
+|---|---|---|---|
+| Swingate Water Tower, Kimberley (way/59429616) | 1950 | confirmed; name added | Built later 1940s, commissioned 1950, Ritchie and Partners; Grade II since 6 February 2023 (Historic England 1483831) |
+| Former Newcastle Arms, North Sherwood Street (way/188332576) | 2009 | date removed | The old pub building is now student apartments (Nottingham Post via inkl) |
+| Gooseberry Bush, Peel Street (way/294896124) | 1984 | confirmed | Built 1984 on part of the Women's Hospital site (Wetherspoon pub history; CAMRA) |
+| Clifton Cornerstone (way/219790818) | 2006 | confirmed | Opened April 2006, the city's first Joint Service Centre (nottinghamcity.gov.uk) |
+| Littlewick Medical Centre, Ilkeston (way/58664852) | 2010 | confirmed | Moved into a new purpose-built surgery on the old site in 2010 (practice leaflet, July 2025) |
+| Carlton le Willows (way/346045242) | 1954 | kept | Construction began 1952; teaching on site from September 1954; officially opened 30 June 1956 (Wikipedia) |
+
 ## Corrections made in `tags.md`
 
 | Building | Was | Now | Why and source |
@@ -80,4 +91,9 @@ Wikipedia text. Grace Church, Fig Tree School and the Museum of Archaeology were
 - **Jurys Inn.** At its opening in November 2005 the 264-room hotel was the largest in the East Midlands. Breaking Travel News.
 - **Sir Peter Mansfield Bridge.** The £1.4 million footbridge linking the QMC to its tram stop was named after the Nottingham Nobel laureate who helped invent MRI and died in February 2017. University of Nottingham newsroom, 24 July 2017.
 - **M1 near Nottingham.** The junction 25–26 length was built in two years for £4.75 million and opened on 25 August 1966; Trowell services followed in March 1967. Wikipedia, Trowell services.
+- **Swingate Water Tower.** Nearly 100 ft high, it was built when the failing reservoir at Watnall led the Corporation to bring Derwent Valley water to the area; out of use by 2022. Eastwood Advertiser; Historic England 1483831.
+- **Gooseberry Bush.** Named after where babies are said to be found: it stands on the Women's Hospital site, where the first patients came in January 1930 and the last baby was born in November 1981; renamed Varsity around 2002, then back. Wetherspoon pub history. CAMRA adds it was opened by Mansfield Brewery on the site of the boiler house and doctors' residences.
+- **Burrows Court.** Emptied by the council in 2005 because of low demand and drug dealing; renovation finished in 2021 (Wikipedia, Burrows Court); refurbished once before in 1994–95.
+- **Carlton le Willows.** The grammar school cost £173,793 and is claimed by the school as the first post-war grammar school in England (Wikipedia).
+- **Clifton Cornerstone.** Brought NHS, council and housing services under one roof in April 2006 (Nottingham City Council).
 - **Boots D90 West (Beeston).** Built 1966–8 by Skidmore, Owings and Merrill with Yorke Rosenberg Mardall; Grade II*. Historic England 1268303.
