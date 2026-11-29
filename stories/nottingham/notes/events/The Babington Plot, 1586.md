@@ -14,7 +14,7 @@ see:
 ---
 
 In 1586 a plot to kill Elizabeth I and put Mary, Queen of Scots on the throne was uncovered. Its leader, Anthony
-Babington, was a young Catholic squire who owned the Kingston on Soar estate, just upriver,[^neighbour] and he was
+Babington, was a young Catholic squire who owned the Kingston on Soar estate, a couple of miles to the south-west,[^neighbour] and he was
 executed on 20 September 1586. His neighbours here, the Powdrells, a Catholic family, lost Thrumpton for their part in
 it.[^wp] Parts of their house survive inside the hall: timbers in the walls, a priest's hiding hole, and a secret
 staircase up to what was the family's chapel; the Pigots took the estate over in 1605.[^hh] At Kingston, the
