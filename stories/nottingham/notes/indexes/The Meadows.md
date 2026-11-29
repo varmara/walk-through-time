@@ -15,6 +15,7 @@ The Meadows, the low ground between the city and the Trent, was built over with 
 - [[Statue of Robert Juckes Clifton]]
 - [[Statue of Queen Victoria]]
 - [[Wilford Suspension Bridge]]
+- [[Sir Robert Clifton's colliery]]
 - [[Meadow Lane]]
 - [[City War Memorial]]
 - [[Nottinghamshire Great War Memorial]]
