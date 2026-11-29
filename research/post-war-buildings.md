@@ -84,6 +84,16 @@ After the build, two Peel Street outlines fell back to their second OpenStreetMa
 (way/257769512) now shows 1929, the hospital's opening, and Canterbury Court (way/257769508) shows 1938, which fits
 the 38-bed extension that opened in 1939 (Nottingham Post, "Inside old maternity hospital").
 
+## Sixth batch (29 November 2026)
+
+| Building | Result | Evidence |
+|---|---|---|
+| M1 bridges near Sandiacre (way/667767482, way/667767483) | now 1966 | Kegworth–Sandiacre (J24–J25) and Sandiacre–Nuthall (J25–J26) both completed 1966 (roads.org.uk chronology); Markfield–Kegworth opened 3 December 1965 (Loughborough Echo) |
+| Partizan Tavern, 13–15 Manvers Street (way/136702431) | 1959 confirmed | Sneinton Magazine's list of named and dated buildings gives "9–15 Regent Buildings 1959" on Manvers Street (nottshistory.org.uk, Sneinton Magazine 18); No. 13 was William Hill's bookmakers (Sneinton Magazine 81) |
+| Gamston Lock (way/75062090) | 2014 confirmed | Destroyed by fire in late 2013, completely rebuilt and renamed; the earlier pub was a 1980s build (CAMRA WhatPub NOT/430) |
+| Charleston House (way/257769512) | 1929 confirmed | Hospital opened 5 November 1929; main building converted into flats, Charleston House, in 1982 (Wikipedia, Nottingham Women's Hospital) |
+| Canterbury Court (way/257769508) | 1938, plausible | The hospital's new wing, costing £30,000 (£25,000 from John Dane Player), opened in February 1939 (nottinghamhospitalshistory.co.uk); not proven to be this outline |
+
 ## Corrections made in `tags.md`
 
 | Building | Was | Now | Why and source |

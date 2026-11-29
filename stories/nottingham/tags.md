@@ -55,3 +55,7 @@ organisation was founded rather than when the building was built.
 | way/257769505 | start_date | (remove) | Charleston House: see way/257769512 |
 | way/257769485 | start_date | (remove) | Charleston House: see way/257769512 |
 | way/257769508 | start_date | (remove) | Canterbury Court, Peel Street: the outline carries the name Nottingham Women's Hospital, which closed in 1981 (see way/257769512), so 1983 is probably the conversion; the building's own date is not known |
+| way/667767482 | start_date | 1966 | M1 bridge near Sandiacre, between junctions 24 (Kegworth) and 25 (Sandiacre): both the Kegworth–Sandiacre and Sandiacre–Nuthall sections of the M1 were completed in 1966 (roads.org.uk motorway chronology, 1966, read 29 November 2026); the Markfield–Kegworth length had opened on 3 December 1965 with Kegworth–Sandiacre to follow in the spring (Loughborough Echo, read 29 November 2026) |
+| way/667767482 | start_date:source | roads.org.uk (motorway chronology, 1966) | M1 bridge: see the start_date row above |
+| way/667767483 | start_date | 1966 | The same bridge's other deck: see way/667767482 |
+| way/667767483 | start_date:source | roads.org.uk (motorway chronology, 1966) | M1 bridge: see way/667767482 |
