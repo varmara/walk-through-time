@@ -67,6 +67,19 @@ Wikipedia text. Grace Church, Fig Tree School and the Museum of Archaeology were
 
 Not found: Wollaton Park Community Centre (1968), Atos office on Technology Drive (2008), Radcliffe-on-Trent Sports Association pavilion (1996).
 
+## Earlier business names (rule agreed 29 November 2026)
+
+Rule: when an outline carries the name of an earlier business, and that business predates the OpenStreetMap
+date, the date is a fit-out, conversion or reopening, not a build date, and is removed.
+
+Removed: The Loxley (Hogshead, Major Oak), White Swan Old Basford (pub closed 2010), 54–60 Lower Parliament Street
+(Antibo), 50 Wigman Road (Trimmers), 15 Nottingham Road (Mr Fix It, Hobbs Burger Co, The Burger Co),
+165 Trent Boulevard (N&S Stores), Charleston House and Canterbury Court, Peel Street (Nottingham Women's Hospital, 1929–81).
+
+Kept: Morrisons, Ambleside (Safeway traded 1962–2005, so a 1992 Safeway store fits); Gamston Lock (The Bridge;
+rebuilt after a late-2013 fire); Trent House and Carlton le Willows (the earlier names are the same building or school).
+91 Derby Road and 117/119 Bath Street carry no earlier name, so their dates stay.
+
 ## Corrections made in `tags.md`
 
 | Building | Was | Now | Why and source |
