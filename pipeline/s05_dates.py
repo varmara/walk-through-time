@@ -94,6 +94,12 @@ def wikidata_year(info):
     return None
 
 
+def uses_inception(tags):
+    """False when the stories file says the linked item's inception is not this building's date
+    (often the year an organisation was founded): wikidata:inception=ignore keeps the item, drops the year."""
+    return tags.get("wikidata:inception") != "ignore"
+
+
 def info_for(b, i, wd, listing):
     """The building's Wikidata item: the one Historic England's list entry points to, else the outline's
     wikidata tag (unless a business occupies the outline: then the tag is often the company, not the building)."""
@@ -157,7 +163,7 @@ def main(city_id):
                 cands.append({"y": got[0], "f": got[1], "src": LISTING, "text": ld["text"]})
                 break
         cands += story_years.get(i, [])
-        w = wikidata_year(info_for(b, i, wd, listing))
+        w = wikidata_year(info_for(b, i, wd, listing)) if uses_inception(t) else None
         if w:
             cands.append({"y": w[0], "f": w[1], "src": "Wikidata"})
         if not cands:

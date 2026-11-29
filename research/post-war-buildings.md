@@ -30,6 +30,20 @@ university and company pages. The Nottinghamshire HER was not used.
 
 Not found: Historic England 1483831 (way/59429616, 1950), Sir Peter Mansfield Bridge (2017), Wollaton Park Community Centre (1968).
 
+## Third batch (29 November 2026)
+
+| Building | Was | Now | Evidence |
+|---|---|---|---|
+| St John the Evangelist (RC), Midland Avenue, Stapleford (way/58892936) | about 1955 | 1952 | Foundation stone 6 October 1951, first Mass 2 November 1952, architect J. W. M. Dudding (Taking Stock, taking-stock.org.uk/?p=6545); C20 Society gives completed 1952 |
+| Jurys Inn / Leonardo Hotel, Station Street (way/68589647) | 2006 | 2005 | Completed September 2005 (McAleer & Rushe); opened 29 November 2005 (Breaking Travel News) |
+| Sumac Centre (way/153628493) | 2001 | no date | 2001 still came from Wikidata after the OSM tag was removed; Wikidata year now ignored |
+| Nottinghamians RFC clubhouse (way/72496119) | 1971 | no date | 1971 is when the old boys' club opened to all (old-nottinghamians-society.org) |
+| M1 bridges near Sandiacre (way/667767482, way/667767483) | 1959 | no date | 1959 is the first M1 section (J5–J18); J25–J26 opened 25 August 1966 (Wikipedia, Trowell services) |
+| Sir Peter Mansfield Bridge, QMC (way/510837371) | 2017 | 2017 (confirmed) | Opened 28 July 2017 for the QMC's 40th anniversary (University of Nottingham newsroom; Notts TV) |
+
+New pipeline switch: `wikidata:inception = ignore` in `tags.md` drops only the Wikidata year and keeps the item and its
+Wikipedia text. Grace Church, Fig Tree School and the Museum of Archaeology were moved from `wikidata (remove)` to it.
+
 ## Corrections made in `tags.md`
 
 | Building | Was | Now | Why and source |
@@ -62,4 +76,8 @@ Not found: Historic England 1483831 (way/59429616, 1950), Sir Peter Mansfield Br
 - **Waterside Bridge.** An 87 m, £18 million walking and cycling bridge; the 160-tonne span was lifted into place on 10 November 2025. Nottingham Post via Reach PLC; transportnottingham.com.
 - **Bennerley Viaduct.** Completed in 1878, 60 m above the Erewash valley and the longest Victorian wrought-iron viaduct in the country (one of two left). Broxtowe Borough Council press release, February 2026.
 - **WWI memorial, Victoria Embankment.** The first Nottingham memorial to name the county's First World War dead together: 13,501 names. Newark Advertiser.
+- **St John the Evangelist, Stapleford.** Stapleford's Catholics first worshipped in a former furniture shop on Derby Road (1933); the 1952 church cost about £8,500 and its planned 40 ft tower was never built for lack of materials and money. Taking Stock.
+- **Jurys Inn.** At its opening in November 2005 the 264-room hotel was the largest in the East Midlands. Breaking Travel News.
+- **Sir Peter Mansfield Bridge.** The £1.4 million footbridge linking the QMC to its tram stop was named after the Nottingham Nobel laureate who helped invent MRI and died in February 2017. University of Nottingham newsroom, 24 July 2017.
+- **M1 near Nottingham.** The junction 25–26 length was built in two years for £4.75 million and opened on 25 August 1966; Trowell services followed in March 1967. Wikipedia, Trowell services.
 - **Boots D90 West (Beeston).** Built 1966–8 by Skidmore, Owings and Merrill with Yorke Rosenberg Mardall; Grade II*. Historic England 1268303.
