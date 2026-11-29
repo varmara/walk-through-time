@@ -18,6 +18,7 @@ William also made Sherwood a royal hunting forest, under forest laws, covering p
 - [[London's mayor at the castle, 1392]]
 - [[Edward IV's tower, 1476]]
 - [[The castle in decay]]
+- [[The Babington Plot, 1586]]
 
 ## The Civil War, 1642–1651
 The war grew out of a long struggle between the monarchy and Parliament for political and religious control. When the fighting began in August 1642, Charles left York for Nottingham, close to the Royalist Midlands.[^ecw]

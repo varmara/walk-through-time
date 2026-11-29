@@ -32,6 +32,7 @@ The Pierreponts lived at Holme from around 1280. They became Dukes of Kingston i
 
 ## Thrumpton
 Thrumpton passed from the Pigots to the Emertons and the Wescombs, then in 1843 to the Byrons, who kept it for a hundred years; the Seymours have owned it since 1949.[^thrumpton]
+- [[The Babington Plot, 1586]]
 - [[Thrumpton Hall]]
 - [[The staircase]]
 - [[An estate village]]
