@@ -31,6 +31,7 @@ The old village of West Bridgford grew up around St Giles' Church. The Musters f
 - [[Boots' research houses, West Bridgford]]
 - [[The 1947 flood]]
 - [[The first out-of-town superstore]]
+- [[Waterside Bridge]]
 
 ## Edwalton
 Edwalton was a small village with a medieval church, given a station on the new railway in 1880. The district of Compton Acres was built beside it in the 1990s.

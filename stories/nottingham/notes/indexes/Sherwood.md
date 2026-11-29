@@ -12,3 +12,4 @@ Sherwood grew up along Mansfield Road, the old main road north from Nottingham. 
 - [[Samuel Hall's Sherwood]]
 - [[Woodthorpe Grange]]
 - [[Sherwood tram depot]]
+- [[Church of the Good Shepherd]]

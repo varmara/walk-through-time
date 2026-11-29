@@ -59,7 +59,7 @@ The Toleration Act received royal assent on 24 May 1689. It let Protestant disse
 - [[Halifax Place Wesleyan Chapel]]
 - 1839: [[Broadway]]
 
-## Churches for new districts, 1812–1903
+## Churches for new districts, 1812–1964
 Parliament's Church Building Act of 1818 gave £1 million for new churches, mainly in growing industrial towns where people had outrun the churches, and a second grant of £500,000 followed in 1824.[^cba]
 - [[St Peter's, Radford]]
 - [[St Stephen's Church]]
@@ -70,6 +70,8 @@ Parliament's Church Building Act of 1818 gave £1 million for new churches, main
 - [[St Jude's, Mapperley]]
 - [[St Paul's, Carlton-in-the-Willows]]
 - [[Christ Church, Chilwell]]
+- [[St John the Evangelist's Church, Stapleford]]
+- [[Church of the Good Shepherd]]
 
 ## Missions and the Salvation Army, 1829–1909
 On one Sunday in 1851 the census counted everyone at worship across England and Wales: 10,896,066 attendances, out of a population of 17,927,609. Fewer than half were at the Church of England, and the count was never repeated.[^census]

@@ -22,12 +22,13 @@ From 1821 mechanics' institutes taught working men science and technical subject
 - [[Green's Windmill]]
 - [[Edward Joseph Lowe]]
 
-## Clean water, 1831–1884
+## Clean water, 1831–1950
 Cholera reached Britain in October 1831. The epidemic led in time to the Public Health Act of 1848.[^cholera]
 - [[Thomas Hawksley]]
 - [[Charles Blacker Vignoles]]
 - [[Marriott Ogle Tarbotton]]
 - [[Papplewick Pumping Station]]
+- [[Swingate Water Tower]]
 
 ## Hospitals and asylums, 1857–1880
 The Lunacy Act of 1845 made the mentally ill patients, many of whom had been held in gaol as prisoners, and the County Asylums Act of the same year built up a public network of asylums.[^lunacy]
@@ -40,13 +41,14 @@ The university began as an adult school founded in 1798 and lectures given from 
 - [[University College]]
 - [[Trent Building]]
 
-## Women in medicine, 1899–1930s
+## Women in medicine, 1899–1981
 From 11 August 1876 the Medical Act let every British medical authority license qualified applicants, women as well as men.[^1876]
 - [[Sarah Gray]]
 - [[Margaret Glen-Bott]]
 - [[Louisa May Long]]
+- [[Nottingham Women's Hospital]]
 
-## Discoveries, 1944–2018
+## Discoveries, 1944–2019
 Alexander Fleming found penicillin in 1928; Howard Florey and Ernst Chain's team at Oxford made it into a medicine, and the three shared the Nobel Prize in 1945. During the war it became an important part of the Allied effort, saving thousands of lives.[^pen]
 - [[Penicillin at Daleside Road, 1944]]
 - [[Boots' research houses, West Bridgford]]
@@ -54,7 +56,9 @@ Alexander Fleming found penicillin in 1928; Howard Florey and Ernst Chain's team
 - [[Ibuprofen]]
 - [[The MRI scanner]]
 - [[Queen's Medical Centre]]
+- [[Sir Peter Mansfield Bridge]]
 - [[A brain scanner you can wear, 2018]]
+- [[Dr Stewart Adams Bridge]]
 
 [^vol]: https://en.wikipedia.org/wiki/Voluntary_hospital — title: Voluntary hospital — check: public subscription | six in London
 [^mech]: https://en.wikipedia.org/wiki/Mechanics%27_Institutes — title: Mechanics' Institutes — check: working men | 1821 | over 700

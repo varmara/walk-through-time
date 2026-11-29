@@ -31,3 +31,6 @@ North of the old town lay open fields and common land until the 19th century. As
 - [[From inn to inn, 1755]]
 - [[The School of Art's stone, 1863]]
 - [[The Masonic Hall, Goldsmith Street]]
+- [[Nottingham Women's Hospital]]
+- [[Newton Building]]
+- [[The Gooseberry Bush]]

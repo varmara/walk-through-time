@@ -54,6 +54,7 @@ Britain's first modern street-running tramway opened in Manchester in 1992; unti
 - [[East Midlands Parkway]]
 - [[Trams to Wilford, 2015]]
 - [[No station for fifty years]]
+- [[Sir Peter Mansfield Bridge]]
 
 [^canal]: https://en.wikipedia.org/wiki/Canal_Mania — title: Canal Mania — check: 1790s | 1810s | mine owner
 [^mania]: https://en.wikipedia.org/wiki/Railway_Mania — title: Railway Mania — check: 1846 | 263

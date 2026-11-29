@@ -26,5 +26,7 @@ The hill east of the Market Square was the site of the Saxon town, taken by the 
 - [[Watson Fothergill's offices]]
 - [[Nottingham station]]
 - [[The Nottingham Blitz, 1941]]
+- [[Boots' printing works]]
 - 1970: [[Paul Smith]]
+- [[Loxley House]]
 - [[Nottingham Contemporary]]

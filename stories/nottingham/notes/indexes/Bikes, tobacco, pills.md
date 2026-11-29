@@ -16,7 +16,7 @@ Before the town's famous firms, its ground was its first industry: what lay unde
 - [[Mapperley bricks]]
 - [[Standhill brickworks]]
 
-## Boots, 1849–1961
+## Boots, 1849–2019
 Boots is now one of the largest retailers in the UK and Ireland, by its sales and by its number of shops.[^boots]
 - 1850: [[Jesse Boot]]
 - [[Boots on Goose Gate]]
@@ -28,8 +28,11 @@ Boots is now one of the largest retailers in the UK and Ireland, by its sales an
 - 1941: [[Vera Anderson]]
 - [[The Nottingham Blitz, 1941]]
 - [[Penicillin at Daleside Road, 1944]]
+- [[Boots' printing works]]
 - [[Boots' research houses, West Bridgford]]
 - [[Ibuprofen]]
+- [[Boots D90 West]]
+- [[Dr Stewart Adams Bridge]]
 
 ## Beer, sauce and soap, 1852–1895
 As the town grew, its pubs, kitchens and wash-houses were supplied from works on its edge.

@@ -36,3 +36,4 @@ From Lucy Hutchinson in the 17th century to the doctors, nurses and engineers of
 - [[Mary Kendrick]]
 - [[Laura Knight]]
 - [[Mary Potter]]
+- [[Nottingham Women's Hospital]]

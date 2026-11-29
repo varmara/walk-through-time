@@ -17,5 +17,7 @@ The Meadows, the low ground between the city and the Trent, was built over with 
 - [[Wilford Suspension Bridge]]
 - [[Meadow Lane]]
 - [[City War Memorial]]
+- [[Nottinghamshire Great War Memorial]]
 - [[The 1947 flood]]
 - [[The Meadows rebuilt]]
+- [[Waterside Bridge]]

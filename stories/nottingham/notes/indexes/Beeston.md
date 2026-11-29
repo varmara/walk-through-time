@@ -12,3 +12,5 @@ Beeston grew from a village into an industrial town in the 19th and 20th centuri
 - [[The Humber works]]
 - [[Building D10]]
 - [[Building D6]]
+- [[Boots D90 West]]
+- [[Dr Stewart Adams Bridge]]

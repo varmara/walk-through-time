@@ -33,10 +33,11 @@ In 1915 a shortage of artillery shells at the front became a political crisis, a
 - plaque: The Chilwell Explosion, 1st July 1918
 - [[The Chilwell explosion memorial]]
 
-## Remembering, 1921–1927
+## Remembering, 1921–2019
 After the war thousands of memorials went up across Britain and its empire. The national one, the Cenotaph in Whitehall, was unveiled by George V on 11 November 1920, and many towns modelled theirs on it.[^cenotaph]
 - 1921: [[Statue of Captain Albert Ball]]
 - [[City War Memorial]]
+- [[Nottinghamshire Great War Memorial]]
 
 ## Getting ready, 1939–1942
 Just before the Second World War the RAF built a system of air defence: radar reports went to a filter room, which sifted them into single plots before fighters were sent up. Its fighters were divided into groups, and 12 Group, covering the Midlands, was based at Hucknall and later at Watnall.[^dowding]

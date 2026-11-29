@@ -12,3 +12,5 @@ Stapleford is an old village west of the city with an Anglo-Saxon cross of about
 - [[Stapleford Cross]]
 - [[St Helen's, Stapleford]]
 - [[Sandiacre lock-up and pound]]
+- [[St John the Evangelist's Church, Stapleford]]
+- [[The M1 reaches Nottingham, 1966]]

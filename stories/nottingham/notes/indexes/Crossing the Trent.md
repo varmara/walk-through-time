@@ -39,9 +39,15 @@ In March 1947 snow that had lain all winter thawed fast over frozen ground and r
 - [[Clifton Bridge]]
 - [[National Watersports Centre]]
 
+## A new crossing, 2026
+For nearly seventy years after Clifton Bridge the city built no new bridge over the Trent.[^gap] The next was paid for from the government's Transforming Cities Fund, meant to make journeys greener, and was built for people walking and cycling, at a cost of £18 million.[^tcf][^gap]
+- [[Waterside Bridge]]
+
 [^trent]: https://en.wikipedia.org/wiki/River_Trent — title: River Trent — check: third-longest river | Northern England and Southern England
 [^floods]: https://en.wikipedia.org/wiki/River_Trent — title: River Trent — check: dramatic flooding | snowmelt
 [^five]: https://en.wikipedia.org/wiki/Five_Boroughs_of_the_Danelaw — title: Five Boroughs of the Danelaw — check: King Edward of Wessex | summer of 918
 [^chapel]: https://en.wikipedia.org/wiki/Bridge_chapel — title: Bridge chapel — check: spiritual needs of travellers | benefactors | 1545 | 1547
 [^health]: https://en.wikipedia.org/wiki/Public_Health_Act_1848 — title: Public Health Act 1848 — check: sewers | water | cholera
 [^1947]: https://en.wikipedia.org/wiki/Winter_of_1946%E2%80%9347_in_the_United_Kingdom — title: Winter of 1946–47 in the United Kingdom — check: snowmelt | frozen ground | More than 100,000 properties
+[^gap]: https://www.highwaysmagazine.co.uk/news/local-road-network/18m-complex-design-active-travel-bridge-nottingham — title: £18m complex design active travel bridge (Highways Magazine) — read: 2026-11-29
+[^tcf]: https://www.balfourbeatty.com/what-we-do/projects/bridging-communities-across-the-river-trent/ — title: Bridging communities across the River Trent (Balfour Beatty) — read: 2026-11-29

@@ -10,5 +10,6 @@ Gedling was a farming village east of the city, with a 13th-century church. From
 
 - [[All Hallows Church, Gedling]]
 - [[Gedling Colliery]]
+- [[Carlton le Willows Grammar School]]
 - [[Gedling station]]
 - [[Gedling House Woods]]

@@ -37,6 +37,8 @@ In these years the city centre gained two shopping centres. The Victoria Centre 
 - 1967: [[Nottingham Victoria station]]
 - 1960s: [[Drury Hill]]
 - 1970: [[The Black Boy Hotel]]
+- [[St Ann's rebuilt]]
+- [[The Meadows rebuilt]]
 - 1973: [[Forty Bridges]]
 - [[New Town]]
 
