@@ -136,3 +136,18 @@ the 38-bed extension that opened in 1939 (Nottingham Post, "Inside old maternity
 - **Carlton le Willows.** The grammar school cost £173,793 and is claimed by the school as the first post-war grammar school in England (Wikipedia).
 - **Clifton Cornerstone.** Brought NHS, council and housing services under one roof in April 2006 (Nottingham City Council).
 - **Boots D90 West (Beeston).** Built 1966–8 by Skidmore, Owings and Merrill with Yorke Rosenberg Mardall; Grade II*. Historic England 1268303.
+
+## Written up as stories (29 November 2026)
+
+New notes in `stories/nottingham/notes/`: Boots' printing works, Boots D90 West, Loxley House, Burrows Court, Church of
+the Good Shepherd, St John the Evangelist's Church (Stapleford), Nottingham Women's Hospital, The Gooseberry Bush,
+Nottinghamshire Great War Memorial, Waterside Bridge, Dr Stewart Adams Bridge, Sir Peter Mansfield Bridge, Newton
+Building, Cripps Hall, Carlton le Willows Grammar School, Chilwell Lower School, Swingate Water Tower, and the event
+The M1 reaches Nottingham, 1966. The Bennerley Viaduct story gained its visitor centre (18 July 2026).
+
+Each is in its place thread. Themes, with chapter years extended where the topic fits: Made in Nottingham (Boots,
+1849–2019), Science and health (Discoveries, 1944–2019; Women in medicine, 1899–1981; Clean water, 1831–1950),
+Soldiers and wars (Remembering, 1921–2019), Faith (Churches for new districts, 1812–1964), Women's lives (Work and care),
+Railways and roads (Coming back), Crossing the Trent (new chapter: A new crossing, 2026), and Lost Nottingham (The great
+clearances: St Ann's rebuilt and The Meadows rebuilt added). Place threads only: Burrows Court, Loxley House, Newton
+Building, Cripps Hall, Carlton le Willows, Chilwell Lower School, The Gooseberry Bush, the M1.
