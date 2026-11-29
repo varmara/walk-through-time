@@ -39,7 +39,7 @@ After the war thousands of memorials went up across Britain and its empire. The 
 - [[City War Memorial]]
 - [[Nottinghamshire Great War Memorial]]
 
-## Getting ready, 1939–1942
+## Getting ready, 1939–1944
 Just before the Second World War the RAF built a system of air defence: radar reports went to a filter room, which sifted them into single plots before fighters were sent up. Its fighters were divided into groups, and 12 Group, covering the Midlands, was based at Hucknall and later at Watnall.[^dowding]
 - 1940: [[Ruddington Depot]]
 - 1940: [[The filter room at Watnall]]
@@ -48,6 +48,7 @@ Just before the Second World War the RAF built a system of air defence: radar re
 - 1940s: [[Tollerton airfield]]
 - 1940s: [[The Guildhall caves]]
 - [[Chilwell's ordnance depot]]
+- 1944: [[The park at war, 1944]]
 
 ## Bombs and losses, 1941–1943
 The Blitz, the German bombing of British cities, ran from 7 September 1940 to 16 May 1941; more than 40,000 civilians were killed by bombing during the war.[^blitz] Nottingham's worst night came in its last fortnight.

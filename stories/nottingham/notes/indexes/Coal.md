@@ -9,6 +9,7 @@ Britain's coal output peaked in 1913, at 287 million tonnes;[^peak] its last dee
 
 ## Wagons and canals, 1603–1839
 The great age of canal building in England ran from the 1790s to the 1810s. The first canals were paid for by merchants, makers and mine owners who needed to ship their goods.[^canal]
+- c. 1500: [[Wollaton Old Hall]]
 - [[Wollaton Wagonway]]
 - [[The Nottingham Canal]]
 - [[The railway that began in a pub]]

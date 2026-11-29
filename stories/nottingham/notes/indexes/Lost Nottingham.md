@@ -10,6 +10,7 @@ Much of historic Nottingham has gone. Some buildings were cleared for road schem
 ## Lost villages, 1276–1779
 England has more than 3,000 deserted medieval villages. Many were once thought to have emptied when the Black Death killed their people, but the population was already falling by the early 14th century, and most villages seem to have been abandoned in the 15th; later, enclosure turned fields into sheep pasture and emptied hundreds more.[^dmv]
 - 1387: [[Keighton]]
+- 1588: [[Sutton Passeys]]
 - 1754: [[Crow Close]]
 - 1779: [[The lost church of Flawford]]
 

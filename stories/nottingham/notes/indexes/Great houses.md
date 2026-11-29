@@ -13,11 +13,13 @@ After 1066 all land in England belonged to the king, who granted its use in retu
 - [[Holme Pierrepont Hall]]
 - [[The manor of Wilford]]
 - [[Clifton Hall]]
+- c. 1500: [[Wollaton Old Hall]]
 
 ## Tudor and Stuart houses, 1523–1677
 Between about 1570 and 1620 courtiers and the very rich built "prodigy houses", large and showy, many of them to receive Elizabeth I and her court on their progresses around the country. Wollaton is one of them.[^prodigy]
 - 1523: [[Won at cards]]
 - [[Wollaton Hall]]
+- [[Francis Willughby]]
 - [[Cassandra Willoughby]]
 - [[Thrumpton Hall]]
 - [[The staircase]]

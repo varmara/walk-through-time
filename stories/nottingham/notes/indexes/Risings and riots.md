@@ -26,6 +26,7 @@ Peace with France in 1815 brought no relief. Industrial change, demobilised sold
 Parliament's seats had not been redrawn for population in many decades: some boroughs had a handful of voters, while Manchester had no MP at all. A bill to reform it passed the Commons in 1831, and its defeat in the Lords set off full-scale riots in Bristol and Derby as well as Nottingham.[^reform]
 - [[The castle burned, 1831]]
 - [[Colwick Hall, 1831]]
+- [[The rioters at Wollaton, 1831]]
 - [[Lowe's Silk Mill]]
 
 ## The Chartists, 1842–1847

@@ -11,6 +11,10 @@ A library and a hospital paid for by subscribers, a miller who taught himself ma
 By 1241 Nottingham's Hospital of St John the Baptist had a rule of life for its brothers and sisters, laid down by Walter de Grey, Archbishop of York;[^orb] it stood at the corner of today's Parliament Street and Glasshouse Street.[^nhh]
 - [[Plumptre Hospital]]
 
+## Naming the birds and fishes, 1662–1686
+In the 1660s Francis Willughby of Wollaton and his friend John Ray set out to describe and order every bird and fish they could find; Ray finished both books after Willughby's death.[^wil]
+- [[Francis Willughby]]
+
 ## Learning and healing, 1752–1821
 Hospitals of this time were voluntary: they were paid for by subscriptions, gifts and fundraising. By the middle of the 18th century there were six in London.[^vol]
 - [[Bromley House]]
@@ -60,6 +64,7 @@ Alexander Fleming found penicillin in 1928; Howard Florey and Ernst Chain's team
 - [[A brain scanner you can wear, 2018]]
 - [[Dr Stewart Adams Bridge]]
 
+[^wil]: https://en.wikipedia.org/wiki/Francis_Willughby — title: Francis Willughby — check: John Ray | Ornithologiae | Historia Piscium
 [^vol]: https://en.wikipedia.org/wiki/Voluntary_hospital — title: Voluntary hospital — check: public subscription | six in London
 [^mech]: https://en.wikipedia.org/wiki/Mechanics%27_Institutes — title: Mechanics' Institutes — check: working men | 1821 | over 700
 [^cholera]: https://en.wikipedia.org/wiki/1826%E2%80%931837_cholera_pandemic — title: 1826–1837 cholera pandemic — check: October 1831 | Public Health Act 1848
