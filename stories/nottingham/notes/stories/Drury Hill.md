@@ -1,7 +1,7 @@
 ---
 type: story
 when: "c. 1620"
-source: http://www.nottshistory.org.uk/books/whatnall1928/drury_hill.htm
+source: https://www.nottshistory.org.uk/whatnall1928/drury_hill.htm
 title: "Drury Hill (nottshistory.org.uk)"
 read: 2026-11-16
 at:
@@ -21,5 +21,5 @@ Stone was eased to become a main way into the town.[^old]
 At its narrowest the street was only 4 feet 10 inches wide, and a postern gate stood at its top when the town was
 walled. It was demolished in the 1960s, despite protests, for the Broad Marsh shopping centre.[^lion]
 
-[^old]: http://www.nottshistory.org.uk/books/whatnall1928/drury_hill.htm — title: Drury Hill (nottshistory.org.uk) — read: 2026-11-16
+[^old]: https://www.nottshistory.org.uk/whatnall1928/drury_hill.htm — title: Drury Hill (nottshistory.org.uk) — read: 2026-11-16
 [^lion]: https://leftlion.co.uk/legacy-content/street-tales-drury-hill-7551/ — title: Street Tales: Drury Hill (LeftLion) — read: 2026-11-15
