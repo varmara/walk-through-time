@@ -48,6 +48,13 @@ The Musters family won the West Bridgford estate in a game of cards in 1523, so 
 - 1523: [[Won at cards]]
 
 ## Halls north of the city
+Smaller country houses rose on the edge of the town; after the Industrial Revolution newly rich industrialists and bankers built mansions of their own.[^country]
+- [[Bulwell Hall]]
+- [[Papplewick Hall]]
+- [[Mapperley Hall and the Wrights]]
+- [[Bestwood Lodge]]
+- [[Woodthorpe Grange]]
+
 ## Halls south and west
 Many of the smaller halls were sold, divided or pulled down in the 20th century, when death duties made them too costly to keep.[^lost]
 - 1645: [[The storming of Shelford House]]
