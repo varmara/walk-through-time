@@ -80,6 +80,10 @@ Kept: Morrisons, Ambleside (Safeway traded 1962–2005, so a 1992 Safeway store 
 rebuilt after a late-2013 fire); Trent House and Carlton le Willows (the earlier names are the same building or school).
 91 Derby Road and 117/119 Bath Street carry no earlier name, so their dates stay.
 
+After the build, two Peel Street outlines fell back to their second OpenStreetMap date tag: Charleston House
+(way/257769512) now shows 1929, the hospital's opening, and Canterbury Court (way/257769508) shows 1938, which fits
+the 38-bed extension that opened in 1939 (Nottingham Post, "Inside old maternity hospital").
+
 ## Corrections made in `tags.md`
 
 | Building | Was | Now | Why and source |
