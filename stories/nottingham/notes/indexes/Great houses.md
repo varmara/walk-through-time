@@ -15,6 +15,7 @@ The Willoughbys grew rich on Wollaton's coal. Thomas Willoughby was made Baron M
 - 1588: [[Sutton Passeys]]
 - [[Francis Willughby]]
 - [[Cassandra Willoughby]]
+- [[The Camellia House]]
 - [[The rioters at Wollaton, 1831]]
 
 ## The Cliftons of Clifton

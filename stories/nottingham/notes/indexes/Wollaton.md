@@ -15,6 +15,7 @@ Wollaton was the village of the Willoughby family, who also worked coal here. Th
 - [[Wollaton Hall]]
 - [[Wollaton Wagonway]]
 - [[Francis Willughby]]
+- [[The Camellia House]]
 - [[Cassandra Willoughby]]
 - [[The rioters at Wollaton, 1831]]
 - [[The park at war, 1944]]
