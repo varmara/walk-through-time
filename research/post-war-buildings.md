@@ -17,6 +17,19 @@ university and company pages. The Nottinghamshire HER was not used.
 | Trent House (former Boots printing works) | 1952 | A plaque dated 1952 is on the wall (Inspire Picture Archive, image 30750). Wikipedia's article gives 1951 in one version and 1961 in another, so 1952 stays |
 | Cripps Hall | about 1958 | Listing says 1957–59 (Historic England 1254542); the hall opened in 1959 (Picture Nottingham, NTGM008933). The app's "about 1958" is the mid-point of the build |
 
+## Also confirmed (second batch, 29 November 2026)
+
+| Building | App date | Evidence |
+|---|---|---|
+| Church of the Good Shepherd, Woodthorpe (way/693300605) | 1964 | Listing says 1962–64 by Gerard Goalen (Historic England 1376603); opened 23 July 1964 (Wikipedia, Church of the Good Shepherd, Nottingham) |
+| Chilwell Lower School, now Chilwell Sixth Form (way/54913049) | about 1976 | Built 1975–76 by Nottinghamshire County Council Architects' Department (Michael Tempest, Roger Bearsmore); listed Grade II on 24 October 2018 (Historic England 1441692) |
+| Dr Stewart Adams Bridge (way/505631111) | 2019 | Opened 8 March 2019; named in 2020 (mynottinghamnews.co.uk; boots-uk.com newsroom, 9 March 2020) |
+| Waterside Bridge (way/1449397156) | 2026 | Opened 2 June 2026, the first new Trent crossing in the city since Clifton Bridge in 1958 (Nottingham Post via Reach PLC; Cycling UK) |
+| Bennerley Viaduct Visitor Centre (way/1451791871) | 2026 | Opened 18 July 2026 (Friends of Bennerley Viaduct, bennerleyviaduct.org.uk) |
+| Nottinghamshire WWI Centenary Memorial (way/688000181) | 2019 | Unveiled by the Duke of Kent in June 2019 (ITV News Central, 28 June 2019) |
+
+Not found: Historic England 1483831 (way/59429616, 1950), Sir Peter Mansfield Bridge (2017), Wollaton Park Community Centre (1968).
+
 ## Corrections made in `tags.md`
 
 | Building | Was | Now | Why and source |
@@ -44,4 +57,9 @@ university and company pages. The Nottinghamshire HER was not used.
 - **Clifton Bridge.** At 275 ft it was the longest pre-stressed concrete bridge in Britain when it opened in 1958. Nottingham Post.
 - **Trent House and Loxley House.** Capital One converted the semi-derelict Boots printworks between 1998 and 2000, then built Loxley House next door; Nottingham City Council bought Loxley House in 2009 for £22.5 million. Wikipedia; IPE Real Assets, "JLL brokers major transaction".
 - **Burrows Court.** A 21-floor block, empty from 2005 and refurbished after plans announced in 2018. Wikipedia, Burrows Court; Nottingham Post.
+- **Good Shepherd, Woodthorpe.** The architect Gerard Goalen's concrete church won a RIBA award in 1966; its dalle de verre glass is by Patrick Reyntiens; Grade II* since 1998. Wikipedia; Historic England 1376603.
+- **Chilwell Lower School.** A rare listed example of a CLASP system-built school; listed in 2018. Historic England 1441692 and the Nottinghamshire County Council listing summary.
+- **Waterside Bridge.** An 87 m, £18 million walking and cycling bridge; the 160-tonne span was lifted into place on 10 November 2025. Nottingham Post via Reach PLC; transportnottingham.com.
+- **Bennerley Viaduct.** Completed in 1878, 60 m above the Erewash valley and the longest Victorian wrought-iron viaduct in the country (one of two left). Broxtowe Borough Council press release, February 2026.
+- **WWI memorial, Victoria Embankment.** The first Nottingham memorial to name the county's First World War dead together: 13,501 names. Newark Advertiser.
 - **Boots D90 West (Beeston).** Built 1966–8 by Skidmore, Owings and Merrill with Yorke Rosenberg Mardall; Grade II*. Historic England 1268303.
