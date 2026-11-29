@@ -41,6 +41,7 @@ Enclosure turned land held in common into private property.[^encl] Nottingham's 
 ## The St Ann's riots, 1958
 St Ann's had been built after 1845 on the town's old Clay Fields, for the working poor, in terraces around courts; most of its houses had no inside toilet.[^stann] After the war people came from the Caribbean to work, in growing numbers from 1955, and met racism; by 1958 about one in ten of St Ann's people was not white.[^riot]
 - [[The St Ann's riots, 1958]]
+- 1962: [[Eric Irons]]
 
 [^hist]: https://en.wikipedia.org/wiki/History_of_Nottingham — title: History of Nottingham — check: 1730 | lace | worst slums
 [^dom]: https://en.wikipedia.org/wiki/Luddite — title: Luddite — check: precarious

@@ -10,6 +10,7 @@ Hockley lies below the Lace Market, where Nottingham's cloth workers gave the me
 
 - [[Walker Gate]]
 - [[Arkwright's first mill]]
+- [[Hargreaves's jenny mill]]
 - plaque: Hockley Methodist Chapel
 - [[Broadway]]
 - [[Boots on Goose Gate]]

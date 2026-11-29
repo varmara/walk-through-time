@@ -81,6 +81,12 @@ On one Sunday in 1851 the census counted everyone at worship across England and 
 - [[Mary Potter]]
 - [[Albert Hall]]
 
+## New congregations, 1954–1992
+From 1 January 1949 the British Nationality Act 1948 gave people across Britain's colonies one shared status, as citizens of the United Kingdom and Colonies.[^bna]
+- 1954: [[Shakespeare Street chapel and synagogue]]
+- 1976: [[The Islamic Centre, Curzon Street]]
+- 1980: [[Woodborough Road Baptist Church]]
+
 [^convert]: https://en.wikipedia.org/wiki/Christianisation_of_Anglo-Saxon_England — title: Christianisation of Anglo-Saxon England — check: 597 | Kent | Mercia | Penda | 655
 [^norman]: https://en.wikipedia.org/wiki/Norman_architecture — title: Norman architecture — check: 1066 | every English cathedral | monastic church | parish churches | semicircular
 [^gothic]: https://en.wikipedia.org/wiki/English_Gothic_architecture — title: English Gothic architecture — check: Early English | Decorated | Perpendicular | late 12th
@@ -88,4 +94,5 @@ On one Sunday in 1851 the census counted everyone at worship across England and 
 [^unif]: https://en.wikipedia.org/wiki/Act_of_Uniformity_1662 — title: Act of Uniformity 1662 — check: Book of Common Prayer | episcopal ordination | 2,000 | Great Ejection
 [^toler]: https://en.wikipedia.org/wiki/Toleration_Act_1688 — title: Toleration Act 1688 — check: 24 May 1689 | Baptists | Congregationalists | licensed | Roman Catholics
 [^cba]: https://en.wikipedia.org/wiki/Church_Building_Act_1818 — title: Church Building Act 1818 — check: £1 million | industrial towns | £500,000 | 1824
+[^bna]: https://en.wikipedia.org/wiki/British_Nationality_Act_1948 — title: British Nationality Act 1948 — check: Citizen of the United Kingdom and Colonies | 1 January 1949
 [^census]: https://en.wikipedia.org/wiki/1851_United_Kingdom_census — title: 1851 United Kingdom census — check: 10,896,066 | 17,927,609 | not repeated

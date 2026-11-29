@@ -14,5 +14,7 @@ St Ann's takes its name from a medieval well once thought to heal. Its hillside 
 - [[St Ann's Allotments]]
 - [[New Town]]
 - [[St Ann's Church]]
+- [[Woodborough Road Baptist Church]]
 - [[The St Ann's riots, 1958]]
+- [[The Islamic Centre, Curzon Street]]
 - [[St Ann's rebuilt]]

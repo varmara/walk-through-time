@@ -16,6 +16,7 @@ Wool was one of the most important parts of medieval England's economy, and Engl
 ## Cotton mills, 1768–1791
 In 1769 Richard Arkwright patented a spinning frame that twisted cotton into a strong yarn, fit for the warp threads that had been spun by hand, and it greatly reduced the cost of spinning.[^ark]
 - [[Arkwright's first mill]]
+- [[Hargreaves's jenny mill]]
 - [[The Leen cotton mills]]
 - [[Arnot Hill House]]
 
