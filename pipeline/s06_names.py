@@ -63,6 +63,12 @@ def where(t, xy, grid):
     return best and best[1]
 
 
+def names_building(entry):
+    """Whether a story's title may name the building it is pinned to: not a person's name, not an event's
+    ("The rioters at Wollaton, 1831" on Beeston Lodge), and not one marked names: no."""
+    return entry.get("layer") != "people" and entry.get("type") != "event" and entry.get("names", True)
+
+
 def main(city_id):
     buildings = load(city_id, "buildings")
     listing = load(city_id, "listing")
@@ -72,8 +78,7 @@ def main(city_id):
     hand, titles = cur.get("names", {}), cur.get("titles", {})
     story_name = {}
     for e in cur["entries"]:
-        # a person's name, or an event's (names: no), is not the building's
-        if e.get("layer") != "people" and e.get("names", True):
+        if names_building(e):
             story_name.setdefault(str(e["b"]), e["name"])
     fallback = dict(lay.get("names", {}))           # plaque addresses
     inside, named = {}, {}
