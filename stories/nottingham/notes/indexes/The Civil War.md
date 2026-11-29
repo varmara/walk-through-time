@@ -10,6 +10,7 @@ The war grew out of a long struggle between the monarchy and Parliament for poli
 ## The King's standard, 1642
 That year Parliament claimed command of the county militias, and Charles answered with commissions of his own. When the fighting began in August, both sides believed one battle would settle it.[^militia]
 - 1642: [[Charles I]]
+- [[Thurland Hall]]
 - [[Charles I raised his standard, 1642]]
 - 1642: [[Henry Ireton]]
 

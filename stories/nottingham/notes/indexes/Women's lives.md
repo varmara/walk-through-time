@@ -16,6 +16,7 @@ Nottingham had an active women's suffrage movement from the 1890s. Some women wo
 
 ## Work and care
 From Lucy Hutchinson in the 17th century to the doctors, nurses and engineers of the 20th, women in Nottingham wrote, ran businesses and schools, cared for the sick and wounded and led professional institutions, often as the first women to do so.
+- [[Cuckstool Row]]
 - [[Lucy Hutchinson]]
 - [[George Wells Almshouses]]
 - [[Cassandra Willoughby]]

@@ -36,6 +36,7 @@ Writers connected with Nottingham include Lucy Hutchinson in the 17th century, B
 
 ## Artists
 Painters and photographers have also come from the area, among them Richard Parkes Bonington, born in Arnold; today Nottingham Contemporary shows art in the city.
+- [[The alabaster carvers]]
 - [[Richard Parkes Bonington]]
 - [[Henry Dawson]]
 - [[Samuel Bourne]]

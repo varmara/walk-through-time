@@ -37,6 +37,8 @@ English Gothic is read in three styles: Early English, from the late 12th to the
 - [[St Giles' Church]]
 - [[St Wilfrid's Church]]
 - [[St Helen's, Stapleford]]
+- [[The alabaster carvers]]
+- [[The Long Row bellfounders]]
 
 ## The Reformation, 1535–1539
 When the Pope refused to end Henry VIII's marriage to Catherine of Aragon, Parliament abolished the Pope's authority in England and made the king supreme head of the Church of England. The break with Rome gave the Crown control of the Church, and then of its monasteries.[^reform]

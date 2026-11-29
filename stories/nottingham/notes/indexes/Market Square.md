@@ -13,6 +13,8 @@ The great Market Place was where the town traded, held Goose Fair and gathered f
 - [[Old Market Square]]
 - [[St Peter's Church]]
 - [[Goose Fair]]
+- [[Cuckstool Row]]
+- [[Bringing in the May, 1569]]
 - [[The frame-knitting town]]
 - [[The cheese riot, 1766]]
 - [[The Bell Inn]]
@@ -26,6 +28,7 @@ The great Market Place was where the town traded, held Goose Fair and gathered f
 
 ## Houses, hotels and halls
 As the town grew richer in the 18th and 19th centuries, the streets around the square filled with substantial buildings: a Georgian town house that became a subscription library, theatres, a hotel and music halls. Several have been put to new uses, as Rock City shows.
+- [[Thurland Hall]]
 - [[Bromley House]]
 - [[Theatre Royal]]
 - [[The Black Boy Hotel]]
