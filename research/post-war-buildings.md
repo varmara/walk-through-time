@@ -55,6 +55,18 @@ Wikipedia text. Grace Church, Fig Tree School and the Museum of Archaeology were
 | Littlewick Medical Centre, Ilkeston (way/58664852) | 2010 | confirmed | Moved into a new purpose-built surgery on the old site in 2010 (practice leaflet, July 2025) |
 | Carlton le Willows (way/346045242) | 1954 | kept | Construction began 1952; teaching on site from September 1954; officially opened 30 June 1956 (Wikipedia) |
 
+## Fifth batch (29 November 2026): shops, care homes, small buildings
+
+| Building | App date | Result | Evidence |
+|---|---|---|---|
+| Gedling Village Care Home, 73 Arnold Lane (way/474629641) | 2013 | confirmed | Purpose-built, opened 2013, 60 beds (caresourcer.com; carehome.co.uk) |
+| Aldi, Daleside Road (way/334210369) | 2015 | consistent, not dated | Opened as the 14th Aldi in Nottingham, the anchor of the new £10–12 million East Point retail park (Notts TV; Commercial News Media) |
+| Britannia Mills Bridge, Erewash Canal, Long Eaton (way/1512617049) | 2026 | consistent | Contractors still working on the new bridge in June 2026 (Canal & River Trust notice) |
+| The Bottle Top, 165 Trent Boulevard, Lady Bay (way/70971423) | 2022 | doubtful, kept | A café opening in a shop whose old name (N&S Stores) is on the outline, so 2022 is probably the café's opening; no source gives the building's date |
+| 91 Derby Road, Stapleford (Iceland), 15 Nottingham Road, 50 Wigman Road, 54–60 Lower Parliament Street, 117/119 Bath Street | 2014–2021 | doubtful, kept | Each outline carries the names of earlier businesses, which suggests the date is a fit-out, not a build; nothing found online either way |
+
+Not found: Wollaton Park Community Centre (1968), Atos office on Technology Drive (2008), Radcliffe-on-Trent Sports Association pavilion (1996).
+
 ## Corrections made in `tags.md`
 
 | Building | Was | Now | Why and source |
