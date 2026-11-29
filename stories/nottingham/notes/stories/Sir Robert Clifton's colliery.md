@@ -3,10 +3,10 @@ type: story
 source: https://en.wikipedia.org/wiki/Robert_Juckes_Clifton
 check: coal | 1868 | typhoid | 1869 | 1870
 at:
-  - Clifton Colliery, 52.9332, -1.1590, approximate
+  - Clifton Colliery, 52.9340, -1.1640, approximate
 names: no
 note: >-
-  a pin on the north bank west of the toll bridge, on what is now the Queens Drive industrial estate and Riverside
+  a pin on the north (here, west) bank, west of the toll bridge, between the Queens Drive industrial estate and the Riverside
   Retail Park, where Picture Nottingham (Nottingham Local Studies Library) puts the colliery. Picture Nottingham gives the opening as 1871.
 see:
   - "[[Clifton Hall]]"
