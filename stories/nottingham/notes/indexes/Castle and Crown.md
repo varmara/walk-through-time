@@ -38,7 +38,6 @@ In the Wars of the Roses the castle became a royal stronghold again, for Edward 
 - [[Richard III's castle of care, 1484]]
 - [[Henry VII before Stoke, 1487]]
 - [[The castle in decay]]
-- [[The Babington Plot, 1586]]
 
 ## The castle given away
 The Stuart kings no longer lived in the castle. James I stayed at Thurland Hall in the town, and in 1623 he granted the castle and its park to the Earl of Rutland.[^park]
@@ -66,7 +65,6 @@ William Cavendish had fought for the King and gone into exile. At the Restoratio
 ## The empty mansion
 The dukes soon lived elsewhere. In 1799 the Duchess began to think of selling the castle and park, and from 1807 land on Standard Hill was sold for houses.[^park]
 - [[The mansion let and left, 1750]]
-- [[Nottingham General Hospital]]
 - [[The castle burned, 1831]]
 
 ## The castle museum
