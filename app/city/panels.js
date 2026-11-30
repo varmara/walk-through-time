@@ -5,7 +5,7 @@ import { hasPins, isArea, isStorySet, kindOf, marksBuildings, parseRef, saveActi
 import { addNls, paintBuildings, setHills, setLand } from './map.js';
 import { curYear, updateYear } from './timebar.js';
 import { openRef } from './cards.js';
-import { clearPlaces, showGroups, showPlaces } from './places.js';
+import { clearPlaces, refreshRulers, showGroups, showPlaces } from './places.js';
 import { closeSheet } from './sheet.js';
 
 // places fold under their area's heading: all of an area's places together, the areas in the order their first
@@ -233,6 +233,19 @@ try { for (const k of JSON.parse(store.get('periods') || '[]')) S.periodsOff.add
 if (store.get('undated') === 'off') S.showUnknown = false;
 // the hills: on unless this visitor turned them off (a slow phone, say)
 toggle($('tHills'), on => { store.set('hills', on ? 'on' : 'off'); setHills(on); });
+// the rulers beside a thread's stories (monarchs…): on unless this visitor turned one off; what is kept is the
+// list of those turned off, so a track added later starts on
+try { for (const k of JSON.parse(store.get('rulers') || '[]')) S.rulersOff.add(k); } catch {}
+toggle($('tMonarchs'), on => {
+  on ? S.rulersOff.delete('monarchs') : S.rulersOff.add('monarchs');
+  store.set('rulers', JSON.stringify([...S.rulersOff]));
+  refreshRulers();
+});
+// the switch is shown only when some thread has them
+export function rulersNote(){
+  $('rulersRow').hidden = !(S.layers || []).some(L => (L.rulers || []).includes('monarchs') && S.data.rulers?.monarchs);
+  $('tMonarchs').setAttribute('aria-pressed', !S.rulersOff.has('monarchs'));
+}
 export function groundNote(){
   $('areaNote').hidden = !(S.stats && S.stats.estimated);     // only when some homes have an area estimate
   const G = S.data && S.data.ground;

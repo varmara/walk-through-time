@@ -7,6 +7,7 @@ import { groundAt, paintBuildings } from './map.js';
 import { closeSheet } from './sheet.js';
 import { openRef, openWho, refName } from './cards.js';
 import { chapterColour, footnotes, relatedOf, shareStory, storyCard, storyLink, yearOf } from './story.js';
+import { cardYear, groupCards, spansText } from './rulers.js';
 
 // A place's card in the strip: its name, date and the story that ties it to the set; a building whose card file
 // has not arrived yet shows its name (from the index) and fills in when the file comes (fillCard)
@@ -39,9 +40,11 @@ const src = s => s && s.url ? `<p class="psrc">${esc(s.kind || 'Source')}: <a hr
 function introHtml(P, card){
   const ch = card?.chapter;
   if (ch) {
-    const k = P.cards.indexOf(card), yrs = chapterYears(ch.title, chapterCards(P, k));
+    const k = P.cards.indexOf(card), cs = chapterCards(P, k), yrs = chapterYears(ch.title, cs);
+    const btn = c => `<button data-go="${P.cards.indexOf(c)}"><span class="snum" style="background:${c.colour}">${c.n}</span><span class="pdate">${esc(dateOf(c))}</span><span class="pname">${esc(c.hint?.name || refName(c.refs[0]))}</span></button>`;
+    const ruled = rulerList(P, ch.title, cs, btn);
     return `<p class="pmeta pchap" style="color:${ch.colour}">Chapter ${ch.j} of ${ch.m}${yrs ? ' · ' + yrs : ''}</p><h3 class="ptitle">${esc(splitTitle(ch.title)[0])}</h3>${ch.text ? citedText(ch.text, P.cites) : ''}
-      <div class="plist">${chapterCards(P, k).map(c => `<button data-go="${P.cards.indexOf(c)}"><span class="snum" style="background:${c.colour}">${c.n}</span><span class="pdate">${esc(dateOf(c))}</span><span class="pname">${esc(c.hint?.name || refName(c.refs[0]))}</span></button>`).join('')}</div>`;
+      <div class="plist">${ruled ? ruled.html : cs.map(btn).join('')}</div>${ruled ? ruled.source : ''}`;
   }
   const n = P.cards.filter(c => !c.intro).length;
   // a thread of chapters: its chapters to choose from, each with its years; else how many stories, and Start
@@ -49,6 +52,44 @@ function introHtml(P, card){
   return `<h3 class="ptitle">${esc(P.name)}</h3>${P.intro ? citedText(P.intro, P.cites) : ''}
     ${chaps.length ? `<div class="plist chaps">${chaps.map(([c, k]) => `<button data-go="${k}"><i style="background:${c.chapter.colour}"></i><span class="pdate">${esc(fromYear(chapterYears(c.chapter.title, chapterCards(P, k))))}</span><span class="pname">${esc(splitTitle(c.chapter.title)[0])}</span></button>`).join('')}</div>`
       : `<p class="pmeta">${n} ${n === 1 ? 'story' : 'stories'}</p><button class="textbtn pnext" data-first>Start</button>`}`;
+}
+// The rulers beside a chapter's stories (app/city/rulers.js; the thread's `rulers`, each track one the visitor has
+// not turned off in the Map sheet): the stories grouped under the ruler of their year, each group a row with a strip
+// and a header line, and the rulers with no story between them in one pale line. Null when the thread has no
+// rulers, or none of the chapter's stories falls in a reign.
+const CROWN = '<svg class="rcrown" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M1.5 4.5 5 8l3-5 3 5 3.5-3.5-1.2 8H2.7zM2.8 13.8h10.4v1.4H2.8z"/></svg>';
+const rulersOn = P => ((S.layers || []).find(x => x.id === P.thread)?.rulers || []).filter(id => S.data.rulers?.[id] && !S.rulersOff.has(id));
+function rulerList(P, title, cs, btn){
+  const ids = P.thread ? rulersOn(P) : [];
+  if (!ids.length) return null;
+  const T = S.data.rulers[ids[0]];       // (a second track would add a 4 px strip beside this one's: see strips())
+  const rows = groupCards(T.list, cs.map(c => cardYear(dateOf(c), c.hint?.y)), title);
+  if (!rows) return null;
+  // each row's strips, left to right: a ruler's own shade (alternating from one ruler to the next), pale for the
+  // rulers with no story and for a time with none, bare where a story has no year
+  const strips = (...cls) => `<span class="rstrips" aria-hidden="true">${cls.map(c => `<span class="rstrip ${c}"></span>`).join('')}</span>`;
+  const name = i => `${esc(T.list[i].name)} ${spansText(T.list[i])}`;
+  let shade = 0, prev = null;
+  const html = rows.map(row => {
+    if (row.rulers) return `<div class="rblock">${strips('rpale')}<div class="rbody"><p class="rhead rpale">${row.rulers.map(name).join(' · ')}</p></div></div>`;
+    const list = row.cards.map(k => btn(cs[k])).join('');
+    if (row.ruler == null) return `<div class="rblock">${strips('rnone')}<div class="rbody">${list}</div></div>`;
+    const r = T.list[row.ruler];
+    if (r.gap) return `<div class="rblock">${strips('rpale')}<div class="rbody"><p class="rhead rpale">No ${esc(T.label.toLowerCase())}: ${name(row.ruler)}</p>${list}</div></div>`;
+    if (prev != null && prev !== row.ruler) shade = 1 - shade;
+    prev = row.ruler;
+    return `<div class="rblock">${strips('r' + shade)}<div class="rbody"><p class="rhead">${CROWN}<b>${esc(r.name)}</b> <span>${spansText(r)}</span>${r.note ? ` · <span>${esc(r.note)}</span>` : ''}</p>${list}</div></div>`;
+  }).join('');
+  const links = [T.source, ...(T.sources || [])].map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ');
+  return { html, source: `<p class="rsrc muted">Reign dates: ${links}</p>` };
+}
+// the chapters' lists again, as the Map sheet's switch for the rulers changes them
+export function refreshRulers(){
+  const P = S.places; if (!P || P.page) return;
+  P.cards.forEach((c, k) => {
+    const el = c.chapter && $('pCards').querySelector(`.pcard[data-i="${k}"]`);
+    if (el && el.dataset.full) { el.innerHTML = cardHtml(c, numOf(P, k), P); wire(el); }
+  });
 }
 // a story's date in a list: the thread's, else its own (not a year the build took from its words: Addensburgh's
 // 1774 is its ferry, not its name)

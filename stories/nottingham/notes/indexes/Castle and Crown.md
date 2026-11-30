@@ -3,12 +3,13 @@ type: index
 order: 1
 id: crown
 sort: as listed
+rulers: monarchs
 ---
 
 After the Norman Conquest William the Conqueror built a castle at Nottingham and gave it into the keeping of William Peverel.[^nott] For six centuries it was the Crown's; then it was the dukes'; at last it was the town's.
 
 ## Norman and Angevin kings
-William the Conqueror's castle of 1068 was first of timber; Henry II rebuilt it in stone and spent Christmas 1178 here.[^tlc] William also put Sherwood under forest law as a royal hunting forest, covering perhaps a quarter of the county. 'Forest' was a legal word then: inside it lay oak and birch woods, open heath, fields and villages.[^forest] King John and Edward I hunted there.[^sher] The castle was the kings' house beside it, and in the civil wars of the 12th century the town below paid for it. Kings in this chapter: William I (1066–1087), William II (1087–1100), Henry I (1100–1135), Stephen (1135–1154, fighting the Empress Matilda for the crown), Henry II (1154–1189), Richard I (1189–1199).[^kings]
+William the Conqueror's castle of 1068 was first of timber; Henry II rebuilt it in stone and spent Christmas 1178 here.[^tlc] William also put Sherwood under forest law as a royal hunting forest, covering perhaps a quarter of the county. 'Forest' was a legal word then: inside it lay oak and birch woods, open heath, fields and villages.[^forest] King John and Edward I hunted there.[^sher] The castle was the kings' house beside it, and in the civil wars of the 12th century the town below paid for it.
 - [[Nottingham Castle]]
 - [[The town burned, 1140]]
 - [[The middle bailey wall]]
@@ -16,14 +17,14 @@ William the Conqueror's castle of 1068 was first of timber; Henry II rebuilt it 
 - [[Richard I's siege, 1194]]
 
 ## King John and the barons
-As king, John came back to Nottingham with his army in 1212. His son Henry III ordered the outer bailey, still a timber palisade, rebuilt in stone from 1252,[^tlc] and in the barons' war of the 1260s the castle changed hands. Kings in this chapter: John (1199–1216), Henry III (1216–1272), Edward I (1272–1307).[^kings]
+As king, John came back to Nottingham with his army in 1212. His son Henry III ordered the outer bailey, still a timber palisade, rebuilt in stone from 1252,[^tlc] and in the barons' war of the 1260s the castle changed hands.
 - [[The Welsh hostages, 1212]]
 - [[Statue of Robin Hood]]
 - [[The Barons' War, 1264]]
 - [[A royal hunting park]]
 
 ## The king's council
-Under Edward III and Richard II the castle was often where the king's council met, and where his enemies were held. Edward III added a new tower and prison in 1365, and Richard II held parliaments in Nottingham in 1386, 1394 and 1397.[^tlc] Kings in this chapter: Edward II (1307–1327), Edward III (1327–1377), Richard II (1377–1399), Henry IV (1399–1413), Henry V (1413–1422), Henry VI (1422–1461, and again 1470–1471).[^kings]
+Under Edward III and Richard II the castle was often where the king's council met, and where his enemies were held. Edward III added a new tower and prison in 1365, and Richard II held parliaments in Nottingham in 1386, 1394 and 1397.[^tlc]
 - [[Mortimer's Hole]]
 - [[The great council of 1336]]
 - [[Peter de la Mare imprisoned, 1376]]
@@ -32,7 +33,7 @@ Under Edward III and Richard II the castle was often where the king's council me
 - [[Joan of Navarre at the castle, 1403]]
 
 ## The Wars of the Roses and the Tudors
-In the Wars of the Roses the castle became a royal stronghold again, for Edward IV, Richard III and Henry VII. The Tudors still came, Henry VIII in 1511 and 1523, but they let it decay.[^tlc] Monarchs in this chapter: Edward IV (1461–1470 and 1471–1483), Edward V (1483), Richard III (1483–1485), Henry VII (1485–1509), Henry VIII (1509–1547), Edward VI (1547–1553), Mary I (1553–1558), Elizabeth I (1558–1603).[^kings]
+In the Wars of the Roses the castle became a royal stronghold again, for Edward IV, Richard III and Henry VII. The Tudors still came, Henry VIII in 1511 and 1523, but they let it decay.[^tlc]
 - [[Edward IV's tower, 1476]]
 - [[Richard III's castle of care, 1484]]
 - [[Henry VII before Stoke, 1487]]
@@ -63,7 +64,6 @@ From 1845 Parliament let boroughs of 10,000 people or more raise a halfpenny rat
 - [[Statue of Captain Albert Ball]]
 
 [^nott]: https://en.wikipedia.org/wiki/Nottingham — title: Nottingham — check: William the Conqueror built a castle | William Peverel
-[^kings]: https://en.wikipedia.org/wiki/List_of_English_monarchs — title: List of English monarchs — check: William the Conqueror | Stephen | Empress Matilda | Edward V | Elizabeth I
 [^tlc]: https://en.wikipedia.org/wiki/Timeline_of_Nottingham — title: Timeline of Nottingham — check: 1178 | 1252 | timber palisade | 1365 | 1386 | 1394 | 1397 | 1511 | 1523
 [^forest]: https://www.nottinghamshire.gov.uk/culture-leisure/country-parks/history-of-sherwood-forest-robin-hood-and-major-oak — title: History of Sherwood Forest, Robin Hood and Major Oak (Nottinghamshire County Council) — read: 2026-11-30
 [^sher]: https://en.wikipedia.org/wiki/Sherwood_Forest — title: Sherwood Forest — check: Royal Hunting Forest | forest laws | quarter | King John | Edward I

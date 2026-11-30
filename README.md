@@ -71,7 +71,8 @@ app/city/*.js             the shared city page, as modules: cards.js (one card l
                           plaques), map.js, panels.js (Layers and Map sheets), places.js, timebar.js, data.js,
                           state.js (what every module shares), util.js, main.js (start-up, links, the graph's
                           opening), graph.js (the graph over the map, loaded the first time it opens),
-                          graphlayout.js (the graph's layout, shared with the build)
+                          graphlayout.js (the graph's layout, shared with the build), rulers.js (who reigned when,
+                          beside a thread's stories; pipeline/rulers.py is its twin)
 app/city.css              the city page's layout
 app/graph.css             the graph's layout (read inside its shadow root, so it reaches only the graph)
 sw.js                     keeps what the map has loaded on the phone: repeat visits load little, and streets

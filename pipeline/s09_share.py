@@ -19,6 +19,7 @@ import shutil
 import urllib.parse
 from pathlib import Path
 
+from . import rulers
 from .pages import site_url
 from .common import city, load, log
 from .texts import story_text
@@ -74,8 +75,9 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 
 # the Survey sheet look of the map page (app/theme.css): survey paper, sepia ink, carmine links; Public Sans
 STYLE = """:root{--bg:#f4f2ec;--ink:#2a231d;--muted:#6d6459;--line:#d3cec2;--link:#7c1d2b;
+--r0:#8f897e;--r1:#bdb7aa;--rpale:#e4e0d6;
 --sans:"Public Sans",system-ui,-apple-system,sans-serif;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#2a2521;--ink:#ece6dc;--muted:#a59b8e;--line:#3d3631;--link:#eb8b95;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--bg:#2a2521;--ink:#ece6dc;--muted:#a59b8e;--line:#3d3631;--link:#eb8b95;--r0:#8f877b;--r1:#5d554d;--rpale:#3a342f;color-scheme:dark}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--sans)}
 main{max-width:640px;margin:0 auto;padding:24px 16px 64px}
 a{color:var(--link);text-decoration-color:color-mix(in srgb,var(--link) 40%,transparent);text-underline-offset:2px}
@@ -88,6 +90,11 @@ article p{margin:6px 0} .src{font:13px/1.4 var(--sans);color:var(--muted)} .here
 .go{font:500 15px/1.4 var(--sans);margin-top:10px} ul.layers{padding:0;list-style:none}
 ul.layers li{border-top:1px solid var(--line);padding:14px 0} ul.layers b{font:600 20px/1.3 var(--sans)}
 ul.layers .n{font:14px var(--sans);color:var(--muted)}
+/* the rulers beside a thread's stories (app/city.css): a strip down each ruler's stories, and a thin line over them */
+.rblock{display:flex;gap:10px} .rstrip{width:8px;flex:none;background:var(--r0)} .rstrip.r1{background:var(--r1)}
+.rstrip.rpale{background:var(--rpale)} .rstrip.rnone{background:none} .rbody{flex:1;min-width:0}
+.rhead{margin:0;padding:10px 0 0;font:12px/1.3 var(--sans);color:var(--muted)} .rhead b{font-weight:600;color:var(--ink)}
+.rhead.rpale{font-size:11px} .rsrc{margin:8px 0 0;font:12px/1.4 var(--sans);color:var(--muted)}
 footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font:13px/1.5 var(--sans);color:var(--muted)}"""
 
 
@@ -116,6 +123,34 @@ def ref_key(r):
 def unmarked(text):
     """A story's words without its footnote marks ([^s1]): the page gives each story's source below it."""
     return re.sub(r"\[\^[\w-]+\]", "", str(text or ""))
+
+
+def ruled(track, rows, arts):
+    """A chapter's stories (arts: each one's HTML) as the rows rulers.group made: a strip and a line for each ruler, as
+    the page's chapter cards have them (app/city/places.js rulerList)."""
+    lst, e = track["list"], lambda t: html.escape(str(t), quote=False)  # noqa: E731
+    name = lambda i: f"{e(lst[i]['name'])} {rulers.spans_text(lst[i])}"  # noqa: E731
+    out, shade, prev = [], 0, None
+    for row in rows:
+        body = "".join(arts[k] for k in row.get("cards", []))
+        if "rulers" in row:
+            out.append(f'<div class="rblock"><span class="rstrip rpale"></span><div class="rbody">'
+                       f'<p class="rhead rpale">{" · ".join(name(i) for i in row["rulers"])}</p></div></div>')
+        elif "ruler" not in row:
+            out.append(f'<div class="rblock"><span class="rstrip rnone"></span><div class="rbody">{body}</div></div>')
+        elif lst[row["ruler"]].get("gap"):
+            out.append(f'<div class="rblock"><span class="rstrip rpale"></span><div class="rbody"><p class="rhead rpale">'
+                       f'No {e(track["label"].lower())}: {name(row["ruler"])}</p>{body}</div></div>')
+        else:
+            r = lst[row["ruler"]]
+            if prev is not None and prev != row["ruler"]:
+                shade = 1 - shade
+            prev = row["ruler"]
+            note = f" · {e(r['note'])}" if r.get("note") else ""
+            out.append(f'<div class="rblock"><span class="rstrip r{shade}"></span><div class="rbody"><p class="rhead">'
+                       f'<b>{e(r["name"])}</b> {rulers.spans_text(r)}{note}</p>{body}</div></div>')
+    src = ", ".join(f'<a href="{html.escape(s["url"])}">{e(s["title"])}</a>' for s in [track["source"], *track.get("sources", [])])
+    return "".join(out) + f'<p class="rsrc">Reign dates: {src}</p>'
 
 
 def layer_pages(data, city_id, city_name, site, out):
@@ -150,11 +185,12 @@ def layer_pages(data, city_id, city_name, site, out):
         if L["kind"] not in ("stories", "people", "topics"):
             continue
         sections, image, n = [], None, 0
+        track = next((data.get("rulers", {})[r] for r in L.get("rulers", []) if r in data.get("rulers", {})), None)
         for g in L["groups"]:
             items = [it for it in g.get("items", []) if it and it[1]]
             if not items:
                 continue
-            arts = []
+            arts, years = [], []
             for name, refs, *hint in items:
                 hint = hint[0] if hint else {}
                 # a topic's story is the one its line names (a story's layer, a person's, a plaque's own words)
@@ -202,8 +238,13 @@ def layer_pages(data, city_id, city_name, site, out):
                                       + (f'<p class="here">{e(s["here"])}</p>' if s.get("here") else "")
                                       + src_html(s.get("source")) for s in stories[:4])
                             + f'<p class="go"><a href="{html.escape(link)}">Show on the map</a></p></article>')
+                # the year it is placed at, by the thread's date for it or its own (rulers.card_year)
+                years.append(rulers.card_year(hint.get("when") or next((s.get("when") for s in stories if s.get("when")), ""), hint.get("y")))
                 n += 1
             if arts:
+                rows = rulers.group(track["list"], years, g["title"]) if track else None
+                if rows:
+                    arts = [ruled(track, rows, arts)]
                 head = f"<h2>{e(g['title'])}</h2>" if len(L["groups"]) > 1 else ""
                 if head and g.get("intro"):
                     head += f'<p class="intro">{e(unmarked(g["intro"]))}</p>'      # (a thread's chapter: its own introduction)

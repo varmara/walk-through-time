@@ -350,6 +350,14 @@ def main(city_id):
                 except Exception as ex:  # noqa: BLE001
                     arts[c["source"]] = None
                     log(f"    {c['source']}: {ex}")
+    for t in T.get("RULERS") or []:        # a rulers note's pages (notes/rulers/): its dates' source, and its footnotes'
+        for r in [t["source"], *(c["source"] for c in t["cites"].values())]:
+            if r not in arts and not r.startswith("web:"):
+                try:
+                    arts[r] = article(r)
+                except Exception as ex:  # noqa: BLE001
+                    arts[r] = None
+                    log(f"    {r}: {ex}")
     for L in layers:   # list entries that could not be fetched: check against the quoted passages instead
         for e in L["entries"]:
             for ref in refs_of(e):
@@ -508,7 +516,7 @@ def main(city_id):
         log(f"    dropped {d['layer']} / {d['name']}: {d['why']}")
     # an introduction's footnotes, each checked for its own words as a story's are; one that fails is left out (its
     # mark with it), and the log says so
-    def intro_cites(L):
+    def intro_cites(L, what="introduction's footnote"):
         out = {}
         for k, c in (L.get("cites") or {}).items():
             why = None
@@ -521,13 +529,24 @@ def main(city_id):
             elif missing := [f for f in c.get("check", ()) if f.lower() not in p["text"]]:
                 why = "its page does not mention: " + ", ".join(missing)
             if why:
-                log(f"    dropped {L['id']} / introduction's footnote [^{k}]: {why}")
+                log(f"    dropped {L['id']} / {what} [^{k}]: {why}")
             else:
                 out[k] = {"title": p["title"], "url": p["url"], "kind": p["kind"], **({"read": p["read"]} if p.get("read") else {})}
         return out
     for L in intro_sets:
         if L.get("cites"):
             L["cites"] = intro_cites(L)
+    # a rulers track's pages, each checked for its own words: the track's dates' page, then its footnotes'. One that
+    # fails drops the track (the log says so): a list of reigns nobody checked is not shown
+    rulers = {}
+    for t in T.get("RULERS") or []:
+        pages = {"dates": {"source": t["source"], "check": t["facts"], "read": t.get("read"), "title": t.get("title")}, **t["cites"]}
+        got = intro_cites({"id": "rulers", "title": t["id"], "cites": pages}, f"{t['id']}'s source")
+        if len(got) == len(pages):
+            first, *more = got.values()
+            link = lambda p: {"title": p["title"], "url": p["url"]}  # noqa: E731
+            rulers[t["id"]] = {"label": t["label"], "source": link(first), **({"sources": [link(p) for p in more]} if more else {}),
+                               "list": t["list"]}
     meta = []
     for L in layers:
         m = {k: L[k] for k in ("id", "title", "intro", "kind", "groups", "area", "asListed", "cites") if k in L}
@@ -535,7 +554,7 @@ def main(city_id):
             used = {e["group"] for e in entries if e["layer"] == L["id"]}
             m["groups"] = [["people-" + k, t] for k, t, _ in PEOPLE_GROUPS if "people-" + k in used]
         meta.append(m)
-    save(city_id, "curated", {"layers": meta, "entries": entries, "dropped": dropped,
+    save(city_id, "curated", {"layers": meta, "entries": entries, "dropped": dropped, "rulers": rulers,
                               **{k.lower(): T.get(k) or default for k, default in (
                                   ("WIKIPEDIA", {}), ("PLAQUES", {}), ("PLAQUE_PEOPLE", {}), ("TOPICS", []),
                                   ("NOTES", {}),

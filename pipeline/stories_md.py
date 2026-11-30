@@ -51,7 +51,7 @@ def load(folder):
     folder = Path(folder)
     from . import notes
     n = notes.load(folder / "notes")
-    out = {"CURATED": n["layers"], "TOPICS": n["topics"], "NOTES": {"people": n["people"], "names": n["names"]}}
+    out = {"CURATED": n["layers"], "TOPICS": n["topics"], "RULERS": n["rulers"], "NOTES": {"people": n["people"], "names": n["names"]}}
     f = folder / "wikipedia.md"
     out["WIKIPEDIA"] = {r["name on plaque"]: r["wikipedia article"] for r in table(f)} if f.exists() else {}
     for name, key in (("names.md", "NAMES"), ("titles.md", "TITLES")):

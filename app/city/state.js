@@ -21,6 +21,7 @@ export const S = {
   pins: {},              // marker key -> maplibregl.Marker, for the places strip
   playing: null,         // Play running
   showUnknown: true,     // buildings with no date shown
+  rulersOff: new Set(),  // rulers tracks (monarchs…) turned off beside a thread's stories: the Map sheet
   periodsOff: new Set(), // periods (their labels) hidden from the map: the Map sheet's legend
   cardFiles: {},         // card file number -> Promise
   osmIds: null,          // OpenStreetMap id of every building, loaded for links that name one

@@ -13,7 +13,7 @@ import { S } from './state.js';
 import { areaOf, byOsm, cardFileOf, fromIndex, isStorySet, loadCard, loadCardFile, parseRef, pinOf, refOf, saveActive, tiled } from './data.js';
 import { drawMap } from './map.js';
 import { stopPlay, updateYear } from './timebar.js';
-import { applyLayers, drawLegend, groundNote, renderLayers } from './panels.js';
+import { applyLayers, drawLegend, groundNote, renderLayers, rulersNote } from './panels.js';
 import { openRef, selectBuilding, showPerson, showPin } from './cards.js';
 import { goToCard, showGroups, showPlaces } from './places.js';
 
@@ -129,6 +129,7 @@ function setLayers(){
   S.active = new Set([...S.active].filter(k => S.groups.has(k) && !isStorySet(k)));
   saveActive();
   renderLayers();
+  rulersNote();
 
 }
 

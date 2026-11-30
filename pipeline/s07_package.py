@@ -254,7 +254,9 @@ def main(city_id):
                         place_names[r] = [pn.get("name"), None, where({}, [pn["x"], pn["y"]], grid)]
     extra["placeNames"] = place_names
     out = {"city": city_id, "built": built, "stats": stats, "layers": lay["meta"], "nature": fc(nature), "pins": fc(pins),
-           "people": lay.get("people", {}), "templates": TEMPLATES, "credits": cur.get("credits", {}),
+           "people": lay.get("people", {}),
+           "rulers": cur.get("rulers", {}),       # the rulers tracks the threads show beside their stories (notes/rulers/)
+           "templates": TEMPLATES, "credits": cur.get("credits", {}),
            **extra, "buildings": fc(feats), "roads": fc(base["roads"]), "water": fc(base["water"]), "parks": fc(base["parks"])}
     Path("data").mkdir(exist_ok=True)
     save(city_id, "package", out)

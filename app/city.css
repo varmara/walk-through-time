@@ -342,6 +342,18 @@ p.slbl,.slbl{margin:6px 0 2px;font:600 11px/1.3 var(--sans);color:var(--muted);t
 .plist i{flex:none;width:9px;height:9px;border-radius:50%}
 .plist .pdate{flex:none;width:72px;font:600 14px var(--sans);color:var(--muted)}
 .plist .pname{flex:1;min-width:0;font:16px/1.3 var(--sans)}
+/* the rulers beside a chapter's stories (app/city/rulers.js): a row for each ruler, a strip down its side (two greys that
+   alternate; pale for rulers with no story; bare for a story with no year) and a thin line over it */
+.rblock{display:flex;gap:10px}
+.rstrips{display:flex;gap:2px;flex:none}
+.rstrip{width:8px;flex:none}
+.rstrip.r0{background:var(--r0)}.rstrip.r1{background:var(--r1)}.rstrip.rpale{background:var(--rpale)}
+.rbody{flex:1;min-width:0;display:grid}
+.pcard .rhead{margin:0;padding:6px 0 2px;font:400 12px/1.3 var(--sans);color:var(--muted)}
+.pcard .rhead b{font-weight:600;color:var(--ink)}
+.pcard .rhead.rpale{font-size:11px;padding:4px 0}
+.rcrown{vertical-align:-1px;margin-right:4px}
+.pcard .rsrc{margin:8px 0 0;font:400 12px/1.4 var(--sans)}
 /* Contents: chapters by a line, their year by it; a chapter opens into its full text */
 .contents{padding:12px 14px 24px}
 .contents .chd{display:flex;align-items:center;gap:8px;margin:4px 0 8px}

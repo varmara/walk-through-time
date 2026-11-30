@@ -320,6 +320,7 @@ def topic_layers(topics, entries, people, out, buildings, bname, story_layers):
             groups.insert(0, [tid, "Other"])
         meta.append({"id": tid, "title": T["title"], "intro": T.get("intro", ""), "section": "Threads", "kind": "topics",
                      **({"cites": T["cites"]} if T.get("cites") else {}),
+                     **({"rulers": T["rulers"]} if T.get("rulers") else {}),       # (the tracks to show beside its stories)
                      **({"asListed": True} if T.get("asListed") else {}), **({"place": True} if T.get("place") else {}),
                      "groups": [{"key": k, "title": t, "count": len({r for it in items.get(k, []) for r in it[1]}),
                                  "items": items.get(k, []),

@@ -54,7 +54,7 @@ MIN_Z, MAX_Z = 10, 15         # zoomed out (10-11) the smallest buildings are le
 # edited does not change the tiles, which phones keep until they change
 TILE_PROPS = ("y", "f", "h", "base")
 # the index's parts the map draws without (in <city>-more.json, fetched once the map's first view is in): see main() below
-MORE = ("people", "placeNames", "land", "near", "pins", "layers")
+MORE = ("people", "placeNames", "land", "near", "pins", "layers", "rulers")
 # a shed or a garage under this many square metres is drawn only close up (zoom 15), as are the smallest
 # outlines: zoomed out they are specks that make the tiles bigger and slower to draw
 SMALL_M2, SHED_M2 = 30, 60

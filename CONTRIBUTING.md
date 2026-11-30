@@ -225,6 +225,28 @@ A thread tells nothing new: each card shows the story, plaque or person as its o
 source. The build stops on a line that finds nothing or more than one thing (a plaque two places share), naming
 the note and line.
 
+### Rulers beside a thread's stories
+
+A thread can show who reigned when beside each chapter's stories: its stories are grouped under the ruler of their year,
+each group with a thin line (name and reign) and a strip down its side in alternating greys, and the rulers with no
+story between them in one pale line. Give the index `rulers: monarchs` (a list, for more than one track later). The list
+of rulers is a note in `notes/rulers/` (`type: rulers`, an `id`, a `label`, a `source` page checked for its `check:` words,
+and footnotes for other pages), one line for each ruler:
+
+```markdown
+- William I: 1066–1087
+- Stephen: 1135–1154 (war with the Empress Matilda)       a bracketed note, shown with the name
+- Henry VI: 1422–1461, 1470–1471                           a reign in parts (Edward IV's fit between them)
+- Edward V: 1483                                           a reign within one year
+- (Commonwealth, no monarch): 1649–1660                    a time with no ruler
+- Charles III: 2022–                                       still reigning
+```
+
+A reign runs from its first year up to the year the next began. A story is placed at its year (the thread's date for it, or
+its own); a ruler who began that year takes it (1483: Richard III), else the one reigning at its start (1087: William
+II). A story dated as a century, a decade or a span has no year and stands in the list without a ruler. Visitors can turn
+the strips off in the Map sheet.
+
 ### Date order
 
 Every set of numbered cards runs in date order, and each card shows its date: a place's groups, a thread, a

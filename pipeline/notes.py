@@ -31,9 +31,11 @@ from pathlib import Path
 
 import yaml
 
+from . import rulers
 from .stories_md import architects, slug
 
 TYPES = ("person", "event", "story", "index")
+RULERS_PROPS = ("type", "id", "label", "source", "check", "read", "title")
 OSM = re.compile(r"^https?://(?:www\.)?openstreetmap\.org/(way|node|relation)/(\d+)")
 NHLE = re.compile(r"^https?://historicengland\.org\.uk/listing/the-list/list-entry/(\d+)")
 WIKI = re.compile(r"^https?://([a-z]+)\.(?:m\.)?wikipedia\.org/wiki/([^#?]+)")
@@ -216,7 +218,10 @@ def index_layer(name, props, body):
          # "sort: as listed": its stories in the order written, not by date (Wilford: the Roman ford, found in 1900,
          # tells of the earliest times, and comes first)
          **({"asListed": True} if str(props.get("sort") or "").strip().lower() == "as listed" else {}),
-         **({"kind": str(props["kind"])} if props.get("kind") else {}), "entries": [], "members": []}
+         **({"kind": str(props["kind"])} if props.get("kind") else {}),
+         # the rulers shown beside its stories (rulers: monarchs): the ids of notes/rulers/ notes, checked in load()
+         **({"rulers": [x.strip() for x in ",".join(listed(props["rulers"])).split(",") if x.strip()]} if props.get("rulers") else {}),
+         "entries": [], "members": []}
     if props.get("section") is not None:
         raise NoteError(f"{name}: section: is no longer used: a place is a thread with an area:, a theme one without")
     intro, group, groups, gintro, cites = [], None, [], {}, {}
@@ -273,18 +278,43 @@ def topic(L, kinds):
             "groups": [t for _, t in L.get("groups", [])], "keys": {t: k for k, t in L.get("groups", [])},
             **({"intros": L["groupIntros"]} if L.get("groupIntros") else {}),
             **({"cites": L["cites"]} if L.get("cites") else {}),
+            **({"rulers": L["rulers"]} if L.get("rulers") else {}),
             "members": [{**m, "kind": ("story" if kinds.get(m["name"]) in ("story", "event") else "person")
                          if m["kind"] == "note" else m["kind"]} for m in L["members"]]}
+
+
+def ruler_track(name, props, body):
+    """A rulers note (type: rulers, notes/rulers/): one track of rulers, as pipeline/rulers.py reads its lines.
+    Properties: id, label (what one is called: Monarch), source (the page its dates are read from, checked for
+    the words in check:), and footnotes ([^k]: page — title: … — check: …) for other pages it also rests on."""
+    if bad := [k for k in props if k not in RULERS_PROPS]:
+        raise NoteError(f"{name}: {', '.join(bad)}: not used in a rulers note ({', '.join(RULERS_PROPS)})")
+    for k in ("id", "label", "source"):
+        if not props.get(k):
+            raise NoteError(f"{name}: a rulers note needs {k}:")
+    notes_ = {}
+    for line in body.splitlines():
+        if m := FOOTNOTE_DEF.match(line.strip()):
+            notes_[m[1]] = footnote(m, name)
+    try:
+        lst = rulers.parse_list(body, name)
+    except rulers.RulersError as e:
+        raise NoteError(str(e)) from e
+    return {"id": str(props["id"]), "label": str(props["label"]), "note": name, "source": ref(props["source"]),
+            "facts": checks(props.get("check")), "cites": notes_, "list": lst,
+            **({"read": str(props["read"])} if props.get("read") else {}),
+            **({"title": str(props["title"])} if props.get("title") else {})}
 
 
 def load(folder):
     """The notes under the folder as the build's layers. Returns {"layers": the Places indexes (with the People
     layer), each with its notes' entries; "topics": the Threads indexes, for s06_layers.topic_layers;
-    "people": {name: {"wikipedia": title | False, "group"}}; "names": [note names]}. Raises NoteError naming the
+    "people": {name: {"wikipedia": title | False, "group"}}; "rulers": the rulers tracks (ruler_track);
+    "names": [note names]}. Raises NoteError naming the
     note for anything it cannot read, and for a story or event no Places index lists (or two do)."""
     folder = Path(folder)
     if not folder.is_dir():
-        return {"layers": [], "topics": [], "people": {}, "names": []}
+        return {"layers": [], "topics": [], "people": {}, "rulers": [], "names": []}
     notes = read_notes(folder)
     problems = []
     # pins first: a note may name a pin another note made
@@ -307,6 +337,18 @@ def load(folder):
                 indexes.append(index_layer(name, props, body))
             except NoteError as e:
                 problems.append(str(e))
+    tracks = []
+    for name, props, body in notes:
+        if props.get("type") == "rulers":
+            try:
+                tracks.append(ruler_track(name, props, body))
+            except NoteError as e:
+                problems.append(str(e))
+    for L in indexes:
+        for r in L.get("rulers", []):
+            if r not in {t["id"] for t in tracks}:
+                problems.append(f"{L['note']}: rulers: {r!r} is not a rulers note's id "
+                                f"({', '.join(t['id'] for t in tracks) or 'there are none'}; notes/rulers/)")
     indexes.sort(key=lambda L: (L["order"] if isinstance(L["order"], int) else 999, L["note"]))
     home = {}
     for L in indexes:
@@ -329,7 +371,7 @@ def load(folder):
     people_layer = next((L for L in layers if L.get("kind") == "people"), None)
     info = {}
     for name, props, body in notes:
-        if props.get("type") == "index":
+        if props.get("type") in ("index", "rulers"):
             continue
         try:
             kind = props.get("type")
@@ -403,4 +445,4 @@ def load(folder):
         raise NoteError("notes: " + "; ".join(problems))
     for L in layers:
         L.pop("members", None)
-    return {"layers": layers, "topics": topics, "people": info, "names": [n for n, _, _ in notes]}
+    return {"layers": layers, "topics": topics, "people": info, "rulers": tracks, "names": [n for n, _, _ in notes]}
