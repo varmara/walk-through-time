@@ -8,15 +8,22 @@ sort: as listed
 After the Norman Conquest William the Conqueror built a castle at Nottingham and gave it into the keeping of William Peverel.[^nott] For six centuries it was the Crown's; then it was the dukes'; at last it was the town's.
 
 ## The royal castle, 1068–1600
-William also made Sherwood a royal hunting forest, under forest laws, covering perhaps a quarter of the county; King John and Edward I hunted there.[^sher] The castle was the kings' house beside it.
+William also put Sherwood under forest law as a royal hunting forest, covering perhaps a quarter of the county. 'Forest' was a legal word then: inside it lay oak and birch woods, open heath, fields and villages.[^forest] King John and Edward I hunted there.[^sher] The castle was the kings' house beside it.
 - [[Statue of Robin Hood]]
+- [[The town burned, 1140]]
 - [[The middle bailey wall]]
+- [[Earl Ferrers sacks the town, 1174]]
 - [[Richard I's siege, 1194]]
 - [[The Welsh hostages, 1212]]
+- [[The Barons' War, 1264]]
 - [[A royal hunting park]]
 - [[Mortimer's Hole]]
+- [[The judges' questions, 1387]]
 - [[London's mayor at the castle, 1392]]
+- [[Joan of Navarre at the castle, 1403]]
 - [[Edward IV's tower, 1476]]
+- [[Richard III's castle of care, 1484]]
+- [[Henry VII before Stoke, 1487]]
 - [[The castle in decay]]
 - [[The Babington Plot, 1586]]
 
@@ -44,6 +51,7 @@ From 1845 Parliament let boroughs of 10,000 people or more raise a halfpenny rat
 - [[Statue of Captain Albert Ball]]
 
 [^nott]: https://en.wikipedia.org/wiki/Nottingham — title: Nottingham — check: William the Conqueror built a castle | William Peverel
+[^forest]: https://www.nottinghamshire.gov.uk/culture-leisure/country-parks/history-of-sherwood-forest-robin-hood-and-major-oak — title: History of Sherwood Forest, Robin Hood and Major Oak (Nottinghamshire County Council) — read: 2026-11-30
 [^sher]: https://en.wikipedia.org/wiki/Sherwood_Forest — title: Sherwood Forest — check: Royal Hunting Forest | forest laws | quarter | King John | Edward I
 [^ecw]: https://en.wikipedia.org/wiki/First_English_Civil_War — title: First English Civil War — check: political and religious control | August 1642 | left York for Nottingham
 [^cav]: https://en.wikipedia.org/wiki/William_Cavendish,_1st_Duke_of_Newcastle — title: William Cavendish, 1st Duke of Newcastle — check: exile | estates | 1665

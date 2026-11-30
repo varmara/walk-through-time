@@ -10,6 +10,8 @@ The hill east of the Market Square was the site of the Saxon town, taken by the 
 
 - [[The Danes in Nottingham, 868]]
 - [[St Mary's Church, Nottingham]]
+- [[The town burned, 1140]]
+- [[Earl Ferrers sacks the town, 1174]]
 - [[The Black Death, 1349]]
 - [[The alabaster carvers]]
 - [[The Long Row bellfounders]]
