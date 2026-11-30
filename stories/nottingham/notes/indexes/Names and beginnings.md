@@ -8,8 +8,9 @@ sort: as listed
 Before anything here was written down, people left their names on the land and their things in the ground.
 
 ## Before the English, c. 1000 BC–AD 400
-The Roman road called the Fosse Way was built in the first and second centuries AD, from Exeter in the south-west to Lincoln in the north-east, and crossed this county with a stopping place at Castle Hill near Bingham.[^fosse]
+The Roman road called the Fosse Way was built in the first and second centuries AD, from Exeter in the south-west to Lincoln in the north-east. It passed about 12 km east of Nottingham, with a stopping place at Castle Hill near Bingham.[^fosse][^margi]
 - [[Bronze Age finds, 1937]]
+- [[Margidunum]]
 - [[The Roman ford]]
 - [[Roman Broxtowe]]
 - [[Roman Calverton]]
@@ -47,6 +48,7 @@ After the Norman Conquest some places gained a second part to their name, the na
 - [[Barton in the Beans]]
 - [[Goat home to Gotham City]]
 
+[^margi]: https://cambridge.org/core/services/aop-cambridge-core/content/view/FF195506A027FB737D6318FD8EBF54D8/S0068113X23000235a.pdf/agriculture-and-population-occupation-and-burials-in-the-extramural-area-of-margidunum-on-the-fosse-way-in-nottinghamshire.pdf — title: Agriculture and population: occupation and burials in the extramural area of Margidunum on the Fosse Way in Nottinghamshire (Britannia, 2023) — read: 2026-11-30
 [^fosse]: https://en.wikipedia.org/wiki/Fosse_Way — title: Fosse Way — check: first and second centuries | Exeter | Lincoln | Castle Hill near Bingham
 [^oe]: https://en.wikipedia.org/wiki/Toponymy_of_England — title: Toponymy of England — check: Old English in origin | personal names
 [^snot]: https://en.wikipedia.org/wiki/Nottingham — title: Nottingham — check: Snotingaham | Snotingas | Snot
