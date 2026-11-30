@@ -36,3 +36,5 @@ The hill east of the Market Square was the site of the Saxon town, taken by the 
 - 1970: [[Paul Smith]]
 - [[Loxley House]]
 - [[Nottingham Contemporary]]
+- [[Nottingham, a garrison town, 1643]]
+- [[The Royalists take the town, 1643]]
