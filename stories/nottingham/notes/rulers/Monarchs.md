@@ -3,7 +3,7 @@ type: rulers
 id: monarchs
 label: Monarch
 source: https://en.wikipedia.org/wiki/List_of_English_monarchs
-check: William the Conqueror | Empress Matilda | Edward V | Elizabeth I
+check: William the Conqueror | Jane | Empress Matilda | Edward V | Elizabeth I
 ---
 Who reigned when, for the rulers strips beside a thread's stories (a thread turns them on with `rulers: monarchs`). A reign runs from its first year up to the year the next began; each line is one monarch, in order.
 
@@ -28,6 +28,7 @@ Who reigned when, for the rulers strips beside a thread's stories (a thread turn
 - Henry VII: 1485–1509
 - Henry VIII: 1509–1547
 - Edward VI: 1547–1553
+- Lady Jane Grey: 1553 (nine days in July, her claim disputed)
 - Mary I: 1553–1558
 - Elizabeth I: 1558–1603
 - James I: 1603–1625
