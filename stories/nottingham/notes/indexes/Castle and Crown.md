@@ -54,6 +54,7 @@ The war grew out of a long struggle between the monarchy and Parliament for poli
 - [[Hutchinson's garrison]]
 - 1643: [[St Nicholas' Church]]
 - [[Royalist raids on Nottingham]]
+- [[The castle pulled down, 1651]]
 - [[Lucy Hutchinson]]
 
 ## Building the mansion

@@ -39,6 +39,7 @@ The sandstone rock at the western end of the old town has been the site of Notti
 - [[Henry VII before Stoke, 1487]]
 - [[The castle in decay]]
 - [[The Earl of Rutland's castle, 1623]]
+- [[The castle pulled down, 1651]]
 - [[The mansion let and left, 1750]]
 - [[The castle reopened, 2021]]
 - [[The trust collapses, 2022]]

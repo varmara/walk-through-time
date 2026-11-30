@@ -33,7 +33,7 @@ The enemy was close. Newark, where the Great North Road met the Fosse Way and cr
 When the war ended, Parliament made many castles useless, slighting them so that they could not be held against it again.[^slight] The last fight in the county came in 1648, the year of the second war, when a Royalist force was beaten at Willoughby-on-the-Wolds, south of the town, on 5 July.[^vn]
 - [[The storming of Shelford House]]
 - [[The siege in the tower]]
-- 1651: [[Nottingham Castle]]
+- [[The castle pulled down, 1651]]
 - [[Lucy Hutchinson]]
 
 [^ecw]: https://en.wikipedia.org/wiki/First_English_Civil_War — title: First English Civil War — check: political and religious control
