@@ -100,7 +100,7 @@ export function relatedHtml(rel){
 }
 
 // ================= The card =================
-// o: { n (its number in a thread), colour, chapter (a label above it), title, meta, s (the story: text, source,
+// o: { n (its number in a thread), colour, chapter (a label above it), title, meta, ruler (html: its ruler's line), s (the story: text, source,
 // sources, place, cites, whenSrc), who (a person's opening line: { text, url, title, life }), rel, share (a link),
 // extra (html: buttons under it), N (footnotes, else its own) }
 export function storyCard(o){
@@ -118,7 +118,7 @@ export function storyCard(o){
   const num = o.n ? `<span class="snum" style="background:${o.colour || 'var(--hl)'}">${o.n}</span>` : '';
   const share = o.share ? `<button class="sshare" data-share="${esc(o.share)}" data-title="${esc(o.title)}" aria-label="Share this story" title="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-6 6"/><path d="M20 10h-8a8 8 0 0 0-8 8"/></svg></button>` : '';
   return `${o.chapter ? `<p class="schap" style="color:${o.colour || 'var(--muted)'}">${esc(o.chapter)}</p>` : ''}
-    <div class="shead2">${num}<h3 class="stitle">${esc(o.title || '')}</h3>${share}</div>${meta}${who}${body}${here}
+    <div class="shead2">${num}<h3 class="stitle">${esc(o.title || '')}</h3>${share}</div>${meta}${o.ruler || ''}${who}${body}${here}
     ${o.rel ? relatedHtml(o.rel) : ''}${o.N ? '' : N.html()}${o.extra || ''}`;
 }
 // a share link for a story in a thread (?layer=…&story=…), else its place's

@@ -7,7 +7,7 @@ import { groundAt, paintBuildings } from './map.js';
 import { closeSheet } from './sheet.js';
 import { openRef, openWho, refName } from './cards.js';
 import { chapterColour, footnotes, relatedOf, shareStory, storyCard, storyLink, yearOf } from './story.js';
-import { cardYear, groupCards, spansText } from './rulers.js';
+import { cardYear, groupCards, rulerOf, spansText } from './rulers.js';
 
 // A place's card in the strip: its name, date and the story that ties it to the set; a building whose card file
 // has not arrived yet shows its name (from the index) and fills in when the file comes (fillCard)
@@ -83,11 +83,23 @@ function rulerList(P, title, cs, btn){
   const links = [T.source, ...(T.sources || [])].map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(', ');
   return { html, source: `<p class="rsrc muted">Reign dates: ${links}</p>` };
 }
-// the chapters' lists again, as the Map sheet's switch for the rulers changes them
+// a story card's ruler, as its chapter's list heads it: "Henry II 1154–1189" under its date, in a thread with rulers
+// and only for a story with a plain year
+function rulerLine(P, c){
+  const ids = P.thread ? rulersOn(P) : [];
+  if (!ids.length) return '';
+  const T = S.data.rulers[ids[0]], y = cardYear(dateOf(c), c.hint?.y);
+  const i = y == null ? -1 : rulerOf(T.list, y);
+  if (i < 0) return '';
+  const r = T.list[i];
+  return r.gap ? `<p class="sruler">No ${esc(T.label.toLowerCase())}: ${esc(r.name)} <span>${spansText(r)}</span></p>`
+    : `<p class="sruler">${CROWN}<b>${esc(r.name)}</b> <span>${spansText(r)}</span></p>`;
+}
+// the chapters' lists and the stories' ruler lines again, as the Map sheet's switch for the rulers changes them
 export function refreshRulers(){
   const P = S.places; if (!P || P.page) return;
   P.cards.forEach((c, k) => {
-    const el = c.chapter && $('pCards').querySelector(`.pcard[data-i="${k}"]`);
+    const el = $('pCards').querySelector(`.pcard[data-i="${k}"]`);
     if (el && el.dataset.full) { el.innerHTML = cardHtml(c, numOf(P, k), P); wire(el); }
   });
 }
@@ -156,7 +168,7 @@ function cardHtml(card, n, P){
   const about = refs.map(r => `<button class="textbtn" data-open="${r}">About ${esc(refName(r))} ›</button>`).join('');
   return storyCard({ n, colour: card.colour, title,
     chapter: ch ? `Chapter ${hint.ch + 1} of ${P.chapterList.length} · ${splitTitle(ch.title).filter(Boolean).join(' · ')}` : '',
-    meta: meta.join(' · '), s: st, who: who?.text ? { text: who.text, url: who.url, title: who.title } : null,
+    meta: meta.join(' · '), ruler: rulerLine(P, card), s: st, who: who?.text ? { text: who.text, url: who.url, title: who.title } : null,
     rel: relatedOf(st, refs, { title, thread: P.thread, self: hint?.person ? name : null }),
     share: P.thread ? storyLink(P.thread, title) : '',
     extra: `<div class="pbtns">${about}<button class="textbtn pmap" data-map>Show on the map</button></div>` });
