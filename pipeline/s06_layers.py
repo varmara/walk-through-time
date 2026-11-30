@@ -284,6 +284,10 @@ def topic_layers(topics, entries, people, out, buildings, bname, story_layers):
                     problems.append(f"{where}: no story with the heading {name!r}")
                     continue
                 item = [hits[0]["name"], list(dict.fromkeys(e["b"] for e in hits)), {"layer": hits[0]["layer"]}]
+                # the story's own date, for a chapter's list before its building's card has loaded (Calvretone,
+                # far out in Calverton, would show no year)
+                if hits[0].get("when"):
+                    item[2]["w"] = hits[0]["when"]
             elif kind == "person":
                 hit = persons.get(name.lower())
                 if not hit:

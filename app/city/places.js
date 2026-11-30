@@ -107,7 +107,7 @@ export function refreshRulers(){
 // 1774 is its ferry, not its name)
 function dateOf(c){
   const t = ready(c.refs) ? told(c.refs[0], S.places.name, c.hint) : {};
-  return c.hint?.when || t.when || '';
+  return c.hint?.when || t.when || c.hint?.w || '';   // (w: the story's own, from the build, for one not loaded yet)
 }
 // a chapter's years: those its title ends with ("The Reform riots, 1831"), else its stories'
 function chapterYears(title, cs){
@@ -345,7 +345,7 @@ export function showGroups(keys, title){
       const rs = typeof it[0] === 'number' ? [it[0]] : it[1], name = typeof it[0] === 'number' ? it[1] : it[0];
       const h = it[2] || {}, layer = h.layer || (g.layer.kind === 'stories' ? g.layer.id : h.person || h.plaque ? 'people' : null);
       for (const r of rs.map(x => typeof x === 'number' ? x : parseRef(String(x))))
-        if (!seen.has(r + '|' + name)) { seen.add(r + '|' + name); refs.push(r); hints.push({ name, layer, when: h.when, y: h.y, person: h.person, ch }); }
+        if (!seen.has(r + '|' + name)) { seen.add(r + '|' + name); refs.push(r); hints.push({ name, layer, when: h.when, w: h.w, y: h.y, person: h.person, ch }); }
     }
   }
   if (!refs.length) return false;
