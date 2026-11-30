@@ -9,11 +9,14 @@ at:
 names: no
 ---
 
-On 18 September 1643 Royalists from Newark took the town and shut Hutchinson's men up in the castle. A history of
-Hucknall tells it as a night raid by Sir Richard Byron with 600 men, which caught about two-thirds of the castle's
-soldiers asleep in their beds in the town. Byron sent his cousin a demand to surrender; Hutchinson answered that he
-had so much of a Byron's blood in him that he would scorn to betray a trust.[^huck] The Royalists began a fort at Trent
-Bridge, but with regiments sent by Sir John Gell from Derby Hutchinson took the town back, though Gell's men
-plundered as they went.
+On 18 September 1643 Royalists from Newark took the town and shut Hutchinson's men up in the castle. Lucy
+Hutchinson says they came under Sir Richard Byron, Hutchinson's cousin, and were let in by treachery: Alderman
+Toplady, who had the watch, opened the town to them and no alarm reached the castle. They held the town for five
+days, firing on the castle from St Nicholas' steeple, until Major Hutchinson drove them out on 23 September; then
+Sir John Gell's men from Derby plundered Toplady's house. The Royalists left a fort at the Trent bridges with
+Captain Hacker and eighty men, who later stole away, breaking two arches behind them.[^mem] Earlier Byron had sent a
+message urging his cousin to give up the castle; Hutchinson answered that he had "so much of a Byron's blood in him"
+that he would never betray his trust.[^mem2]
 
-[^huck]: https://www.nottshistory.org.uk/books/hucknall1909/hucknall12.htm — title: Hucknall Torkard (1909), chapter 12 (nottshistory.org.uk) — read: 2026-11-30
+[^mem]: https://archive.org/stream/memoirsoflifeofc00hutc_1/memoirsoflifeofc00hutc_1_djvu.txt — title: Lucy Hutchinson, Memoirs of the Life of Colonel Hutchinson (Everyman edition, J. M. Dent, on archive.org), pp. 139–149 — read: 2026-11-30
+[^mem2]: https://archive.org/stream/memoirsoflifeofc00hutc_1/memoirsoflifeofc00hutc_1_djvu.txt — title: Lucy Hutchinson, Memoirs of the Life of Colonel Hutchinson (Everyman edition, J. M. Dent, on archive.org), p. 137 — read: 2026-11-30
