@@ -17,6 +17,8 @@ The sandstone rock at the western end of the old town has been the site of Notti
 - [[Ye Olde Trip to Jerusalem]]
 - [[Statue of Robin Hood]]
 - [[Mortimer's Hole]]
+- [[The great council of 1336]]
+- [[Peter de la Mare imprisoned, 1376]]
 - [[The judges' questions, 1387]]
 - [[London's mayor at the castle, 1392]]
 - [[Joan of Navarre at the castle, 1403]]
