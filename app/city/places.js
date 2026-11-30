@@ -364,16 +364,25 @@ function contents(P){
   const groups = [];                       // [{ chapter card index or -1, its cards }]
   P.cards.forEach((c, k) => { if (c.intro) { if (c.chapter) groups.push({ k, c, cards: [] }); } else { if (!groups.length) groups.push({ k: -1, c: null, cards: [] }); groups[groups.length - 1].cards.push([c, k]); } });
   const row = ([c, k]) => `<button class="crow${k === P.i ? ' here' : ''}" data-go="${k}"><span class="snum" style="background:${c.colour}">${c.n}</span><span class="pname">${esc(c.hint?.name || refName(c.refs[0]))}</span>${k === P.i ? '<span class="muted">you are here</span>' : ''}</button>`;
+  // a closed chapter's stories, grouped under the ruler of their year when the thread has rulers (as its card's list)
+  const srcs = [];
+  const list = g => {
+    const ruled = g.c && rulerList(P, g.c.chapter.title, g.cards.map(([c]) => c), c => row([c, P.cards.indexOf(c)]));
+    if (ruled) srcs.push(ruled.source);
+    return ruled ? ruled.html : g.cards.map(row).join('');
+  };
   const full = g => (g.c?.chapter.text ? citedText(g.c.chapter.text, P.cites) : '') + g.cards.map(([c, k]) => `<article class="cstory" data-i="${k}">${ready(c.refs) ? cardHtml(c, c.n, P) : '<p class="pwait">Loading…</p>'}</article>`).join('');
   const html = groups.map((g, j) => {
     const open = P.open.has(j) || !g.c, yrs = g.c ? chapterYears(g.c.chapter.title, g.cards.map(([c]) => c)) : span(g.cards.map(([c]) => c));
     const colour = g.c ? g.c.chapter.colour : 'var(--hl)';
     return `<section class="cchap"><b class="cyr" style="color:${colour}">${esc(fromYear(yrs))}</b><i class="cdot" style="background:${colour}"></i>
       <div class="cbody">${g.c ? `<button class="chead" data-chap="${j}" aria-expanded="${open}"><span>${esc(splitTitle(g.c.chapter.title)[0])}</span><span class="chev">${open ? '▾' : '▸'}</span></button>` : ''}
-      ${open ? full(g) : g.cards.map(row).join('')}</div></section>`;
+      ${open ? full(g) : list(g)}</div></section>`;
   }).join('');
+  // the reign dates' sources once, under the list, when any chapter's stories were grouped under their rulers
+  const src = srcs.find(Boolean) || '';
   $('pCards').innerHTML = `<div class="contents"><div class="chd"><b>${esc(P.name)}</b>${groups.some(g => g.c) ? `<button class="textbtn" data-chap="-1">${P.open.size === groups.length ? 'Close all' : 'Open all'}</button>` : ''}</div>
-    ${P.intro ? citedText(P.intro, P.cites) : ''}${html}</div>`;
+    ${P.intro ? citedText(P.intro, P.cites) : ''}${html}${src}</div>`;
   wire($('pCards'));
   $('pCards').querySelectorAll('.cstory').forEach(wire);
 }
