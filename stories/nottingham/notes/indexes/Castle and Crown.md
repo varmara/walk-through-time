@@ -40,6 +40,11 @@ In the Wars of the Roses the castle became a royal stronghold again, for Edward 
 - [[The castle in decay]]
 - [[The Babington Plot, 1586]]
 
+## The castle given away
+The Stuart kings no longer lived in the castle. James I stayed at Thurland Hall in the town, and in 1623 he granted the castle and its park to the Earl of Rutland.[^park]
+- 1614: [[Thurland Hall]]
+- [[The Earl of Rutland's castle, 1623]]
+
 ## The Civil War, 1642–1651
 The war grew out of a long struggle between the monarchy and Parliament for political and religious control. When the fighting began in August 1642, Charles left York for Nottingham, close to the Royalist Midlands.[^ecw]
 - 1642: [[Charles I]]
@@ -51,19 +56,32 @@ The war grew out of a long struggle between the monarchy and Parliament for poli
 - [[Royalist raids on Nottingham]]
 - [[Lucy Hutchinson]]
 
-## The dukes' mansion, 1663–1831
-William Cavendish had fought for the King and gone into exile. At the Restoration he came home and won back most of his estates, and in 1665 he was made Duke of Newcastle.[^cav]
+## Building the mansion
+William Cavendish had fought for the King and gone into exile. At the Restoration he came home and won back most of his estates, and in 1665 he was made Duke of Newcastle.[^cav] He began a mansion on the castle rock in 1674, and his son finished it in 1679.[^park]
 - [[The castle's deer park]]
 - 1670s: [[Nottingham Castle]]
 - [[Princess Anne at Nottingham, 1688]]
+
+## The empty mansion
+The dukes soon lived elsewhere. In 1799 the Duchess began to think of selling the castle and park, and from 1807 land on Standard Hill was sold for houses.[^park]
+- [[The mansion let and left, 1750]]
+- [[Nottingham General Hospital]]
 - [[The castle burned, 1831]]
 
-## The castle museum, 1878
+## The castle museum
 From 1845 Parliament let boroughs of 10,000 people or more raise a halfpenny rate to set up museums.[^mus]
 - [[Nottingham Castle Museum]]
 - [[Statue of Captain Albert Ball]]
+- [[True Brit at the castle]]
+
+## Closed and reopened
+After 140 years as the town's museum, the castle closed in 2018 for a £30 million renovation.[^itv]
+- [[The castle reopened, 2021]]
+- [[The trust collapses, 2022]]
 
 [^nott]: https://en.wikipedia.org/wiki/Nottingham — title: Nottingham — check: William the Conqueror built a castle | William Peverel
+[^park]: https://nottingham.ac.uk/manuscriptsandspecialcollections/exhibitions/online/park/timeline.aspx — title: Nottingham Park: a timeline (Manuscripts and Special Collections, University of Nottingham) — read: 2026-11-30
+[^itv]: https://itv.com/news/central/2023-06-26/nottingham-castle-reopens-the-uprisings-and-the-downfalls-over-1000-years — title: Nottingham Castle reopens (ITV News Central, 26 June 2023) — read: 2026-11-30
 [^tlc]: https://en.wikipedia.org/wiki/Timeline_of_Nottingham — title: Timeline of Nottingham — check: 1178 | 1252 | timber palisade | 1365 | 1386 | 1394 | 1397 | 1511 | 1523
 [^forest]: https://www.nottinghamshire.gov.uk/culture-leisure/country-parks/history-of-sherwood-forest-robin-hood-and-major-oak — title: History of Sherwood Forest, Robin Hood and Major Oak (Nottinghamshire County Council) — read: 2026-11-30
 [^sher]: https://en.wikipedia.org/wiki/Sherwood_Forest — title: Sherwood Forest — check: Royal Hunting Forest | forest laws | quarter | King John | Edward I

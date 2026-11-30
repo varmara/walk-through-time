@@ -9,6 +9,7 @@ sort: as listed
 The Park began as the castle's deer park. From the 1820s the Dukes of Newcastle developed it as a private estate of villas for the well-to-do, many designed by T. C. Hine, and its streets are still lit by gas.
 
 - [[The castle's deer park]]
+- [[Nottingham General Hospital]]
 - [[Park Terrace]]
 - [[Columns Cave]]
 - [[Tower House]]

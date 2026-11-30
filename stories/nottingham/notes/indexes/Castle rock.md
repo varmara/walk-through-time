@@ -38,4 +38,8 @@ The sandstone rock at the western end of the old town has been the site of Notti
 - [[Richard III's castle of care, 1484]]
 - [[Henry VII before Stoke, 1487]]
 - [[The castle in decay]]
+- [[The Earl of Rutland's castle, 1623]]
+- [[The mansion let and left, 1750]]
+- [[The castle reopened, 2021]]
+- [[The trust collapses, 2022]]
 - [[The Sherwood Foresters]]

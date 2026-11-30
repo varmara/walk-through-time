@@ -1,5 +1,6 @@
 ---
 type: event
+when: "1831"
 source: https://en.wikipedia.org/wiki/1831_reform_riots
 check: 8 October 1831 | Duke of Newcastle | hanged | burnt shell
 at:
