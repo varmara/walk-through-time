@@ -11,6 +11,7 @@ Wilford is a village on the south bank of the Trent, linked to Nottingham for ce
 ## Ford, manor and church
 Wilford's history begins at the river: remains of a Roman ford were found here in 1900. The manor is recorded in Domesday Book, and the church of St Wilfrid was founded in the 14th century.
 - [[The Roman ford]]
+- [[Willesforde]]
 - [[The manor of Wilford]]
 - [[St Wilfrid's Church]]
 

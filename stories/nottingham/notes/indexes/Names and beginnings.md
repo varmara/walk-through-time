@@ -37,7 +37,7 @@ In 1085 the king sent his agents to survey every shire in England, to record wha
 - [[Carentune]]
 - [[Tilchestune]]
 - [[St Laurence's, Long Eaton]]
-- [[The manor of Wilford]]
+- [[Willesforde]]
 
 ## Names given since, 1285–1807
 After the Norman Conquest some places gained a second part to their name, the name of the family that now held them,[^manor] but England's place-names have changed little since the early Norman period.[^stable] The new names went to streets, districts and springs.
