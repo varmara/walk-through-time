@@ -4,9 +4,9 @@ when: "1st century"
 source: https://en.wikipedia.org/wiki/Margidunum
 check: Fosse Way | Castle Hill | Bingham | Scheduled Monument | Stukeley | 1722 | Oswald | 1968
 at:
-  - Margidunum, 52.9672, -0.9597, approximate
+  - Margidunum, 52.96767, -0.95637, approximate
 names: no
-note: "a pin at Wikipedia's coordinates for the site, beside the A46 roundabout"
+note: "the pin is OpenStreetMap's point for the site, node/3414732528"
 see:
   - "[[Roman Broxtowe]]"
 ---
