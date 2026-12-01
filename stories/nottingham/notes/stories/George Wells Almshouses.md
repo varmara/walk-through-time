@@ -4,8 +4,10 @@ when: "1709"
 source: https://en.wikipedia.org/wiki/Listed_buildings_in_Nottingham_(Clifton_South_ward)
 check: George Wells Almshouses | 1709
 at:
-  - George Wells Almshouses, 52.9081, -1.1893
-note: "a pin on Clifton Green; which outline is the almshouses is not known. Facts from the walk appendix (no notice)"
+  - https://www.openstreetmap.org/way/1091376473
+  - https://www.openstreetmap.org/way/257328824
+  - https://www.openstreetmap.org/way/1091376472
+note: "the three outlines OpenStreetMap tags as George Wells Almshouses (nos 1, 3 and 5 Clifton Green). Facts from the walk appendix (no notice)"
 ---
 
 Their datestone reads "George Wells, Anno 1709", though Wells's will was written in 1712. The almshouses were for six
