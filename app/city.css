@@ -356,6 +356,8 @@ p.slbl,.slbl{margin:6px 0 2px;font:600 11px/1.3 var(--sans);color:var(--muted);t
 .pcard .rhead.rpale,.contents .rhead.rpale{font-size:11px;padding:4px 0}
 .rcrown{vertical-align:-1px;margin-right:4px}
 /* a story card's ruler, under its date, as the chapter list heads its stories */
+/* a related story that is in the thread being read: its number, as on its card */
+.srel .rnum{font:600 11px var(--sans);color:var(--muted)}
 p.sruler{margin:2px 0 0;font:400 12px/1.3 var(--sans);color:var(--muted)} p.sruler b{font-weight:600;color:var(--ink)}
 .pcard .rsrc,.contents .rsrc{margin:8px 0 0;font:400 12px/1.4 var(--sans)}
 /* Contents: chapters by a line, their year by it; a chapter opens into its full text */

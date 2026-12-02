@@ -169,7 +169,8 @@ function cardHtml(card, n, P){
   return storyCard({ n, colour: card.colour, title,
     chapter: ch ? `Chapter ${hint.ch + 1} of ${P.chapterList.length} · ${splitTitle(ch.title).filter(Boolean).join(' · ')}` : '',
     meta: meta.join(' · '), ruler: rulerLine(P, card), s: st, who: who?.text ? { text: who.text, url: who.url, title: who.title } : null,
-    rel: relatedOf(st, refs, { title, thread: P.thread, self: hint?.person ? name : null }),
+    rel: relatedOf(st, { title, thread: P.thread, self: hint?.person ? name : null }),
+    at: n => { const k = P.cards.findIndex(c => !c.intro && (c.hint?.name || refName(c.refs[0])) === n); return k < 0 ? null : { k, n: P.cards[k].n }; },
     share: P.thread ? storyLink(P.thread, title) : '',
     extra: `<div class="pbtns">${about}<button class="textbtn pmap" data-map>Show on the map</button></div>` });
 }

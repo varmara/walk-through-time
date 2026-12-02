@@ -293,7 +293,7 @@ function storyCardOf(s, c){
   const m = info?.text && /^(.{25,}?[a-z0-9)’'"])\.(?=\s|$)/.exec(info.text);
   return storyCard({ title, meta, s: { ...s, cites: J(s.cites), sources: J(s.sources), weblinks: J(s.weblinks), see: J(s.see), links: J(s.links) },
     who: person && info?.text && !s.own ? { text: m ? m[1] + '.' : info.text, url: info.url, title: info.title } : null,
-    rel: relatedOf({ ...s, see: J(s.see), links: J(s.links), weblinks: J(s.weblinks) }, [], { title: c.title, self: person ? s.who : null }),
+    rel: relatedOf({ ...s, see: J(s.see), links: J(s.links), weblinks: J(s.weblinks) }, { title: c.title, self: person ? s.who : null }),
     extra: (person ? `<p class="go"><a href="#" class="who" data-who="${esc(s.who)}">All about ${esc(s.who)}</a></p>` : '')
       + (s.pin ? `<p class="go"><a href="#" data-ref="${esc(s.pin)}">See the plaque on the map</a></p>` : '') });
 }

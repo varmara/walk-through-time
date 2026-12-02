@@ -59,6 +59,15 @@ class Parse(unittest.TestCase):
         self.assertNotIn("see", third)          # the same building: already on its card
         self.assertTrue(all("_story" not in e for e in es))
 
+    def test_events_marked(self):
+        # an event linked from a story is marked, so the card lists it under Events, not Places
+        a, b = {"text": "A"}, {"text": "B"}
+        es = [{"layer": "x", "name": "Castle", "b": 1, "see": ["Riot, 1831", "Mill"], "_story": a},
+              {"layer": "x", "name": "Riot, 1831", "b": 2, "type": "event", "_story": b},
+              {"layer": "x", "name": "Mill", "b": 3, "_story": {}}]
+        cross_links(es, {"x"})
+        self.assertEqual(a["see"], [["Riot, 1831", "2", "e"], ["Mill", "3"]])
+
 
 if __name__ == "__main__":
     unittest.main()

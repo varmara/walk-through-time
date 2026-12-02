@@ -204,7 +204,8 @@ def main(city_id):
 
 def cross_links(entries, story_layers, persons=()):
     """A story's "see also" (a note's see: and [[links]]): each named story, found by its note's name, its name, or layer/name,
-    becomes [heading, where it is] on the story ("123" a building, "p4" a pin), which the card links to; a person
+    becomes [heading, where it is] on the story ("123" a building, "p4" a pin; then "e" if it is an event), which the card
+    links to; a person
     (persons: the People layer's and person notes' names) becomes [name, "who"], opening their card."""
     placed = [e for e in entries if e["layer"] in story_layers and "_story" in e]
     by_name, by_full, by_note = {}, {}, {}
@@ -228,7 +229,8 @@ def cross_links(entries, story_layers, persons=()):
                 continue
             ref = str(hits[0]["b"])
             if ref != str(e["b"]):          # another story on the same building is on the same card already
-                see.append([hits[0]["name"], ref])
+                # an event is marked "e": the card lists it under Events, a place's story under Places
+                see.append([hits[0]["name"], ref, *(["e"] if hits[0].get("type") == "event" else [])])
         if see:
             e["_story"]["see"] = see
     for e in entries:

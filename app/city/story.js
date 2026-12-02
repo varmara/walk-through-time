@@ -6,7 +6,7 @@
 // the Related entry).
 import { CITY_ID, esc } from './util.js';
 import { S } from './state.js';
-import { isB, isThread, parseRef, refOf } from './data.js';
+import { isThread } from './data.js';
 
 // ================= Colours: a thread's chapters take the era washes in turn, oldest first =================
 export function chapterColour(j, m){
@@ -61,17 +61,11 @@ export function threadsOf(name){
   }
   return [...(THREADS.get(name) || [])];
 }
-// a place's name in Related: its own name, else its address (the build's place names), else what the map calls it
-function placeName(r){
-  const n = (S.data.placeNames || {})[String(r)];
-  if (n && (n[0] || n[1])) return n[0] || n[1];
-  if (isB(r)) return S.features[r]?.properties.name || 'A building';
-  return refOf(r)?.properties?.name || 'A place';
-}
-// people: the notes it links to who are people, and the people its words name in full; places: its own (unless
-// shown as its title already), then the places of the stories it links to; events: those stories; threads: the
-// theme threads it is in (not the one being read)
-export function relatedOf(s, refs, opts = {}){
+// people: the notes it links to who are people, and the people its words name in full; places and events: the
+// stories it links to, a place's story under Places and an event under Events, each once. Not the buildings those
+// events happened at (the event's own link opens it there), nor its own building (the card's "About …" button);
+// threads: the theme threads it is in (not the one being read)
+export function relatedOf(s, opts = {}){
   const text = String(s.text || ''), names = peopleNames(), known = new Set(names);
   const words = new Map((J(s.weblinks) || []).filter(([, u]) => String(u).startsWith('note:')).map(([w, u]) => [u.slice(5), w]));
   const people = [];
@@ -82,18 +76,20 @@ export function relatedOf(s, refs, opts = {}){
   const see = (J(s.see) || []).filter(([, r]) => r && r !== 'who');
   const seeWho = (J(s.see) || []).filter(([, r]) => r === 'who').map(([n]) => n);
   seeWho.forEach(add);
-  const places = [];
-  const addPlace = r => { const k = String(r); if (!places.some(p => String(p) === k)) places.push(r); };
-  (refs || []).forEach(r => { if (placeName(r) !== opts.title) addPlace(r); });
-  see.forEach(([, r]) => addPlace(typeof r === 'number' ? r : parseRef(String(r))));
+  const events = see.filter(x => x[2] === 'e'), places = see.filter(x => x[2] !== 'e');
   const threads = threadsOf(s.nm || opts.title).filter(id => id !== opts.thread);
-  return { people, places, events: see, threads };
+  return { people, places, events, threads };
 }
-export function relatedHtml(rel){
+// at(name): a linked story's card in the thread being read, if it is in it ({ k, n }): its link goes to that card, with
+// its number, and the reader stays in the thread
+export function relatedHtml(rel, at = () => null){
   const line = (k, xs) => xs.length ? `<p><span class="rk">${k}:</span> ${xs.join(' · ')}</p>` : '';
+  const story = ([n, r]) => { const c = at(n);
+    return c ? `<a href="#" data-go="${c.k}">${esc(n)}</a>${c.n ? ` <span class="rnum">${c.n}</span>` : ''}`
+      : `<a href="#" data-ref="${esc(String(r))}">${esc(n)}</a>`; };
   const html = line('People', rel.people.map(([n, w]) => `<a href="#" data-who="${esc(n)}">${esc(w)}</a>`))
-    + line('Places', rel.places.map(r => `<a href="#" data-ref="${esc(String(r))}">${esc(placeName(r))}</a>`))
-    + line('Events', rel.events.map(([n, r]) => `<a href="#" data-ref="${esc(String(r))}">${esc(n)}</a>`))
+    + line('Places', rel.places.map(story))
+    + line('Events', rel.events.map(story))
     + line('Threads', rel.threads.map(id => S.layers.find(L => L.id === id)).filter(Boolean)
       .map(L => `<a href="#" data-thread="${esc(L.id)}">${esc(L.title)}</a>`));
   return html ? `<div class="srel"><p class="slbl">Related</p>${html}</div>` : '';
@@ -101,7 +97,8 @@ export function relatedHtml(rel){
 
 // ================= The card =================
 // o: { n (its number in a thread), colour, chapter (a label above it), title, meta, ruler (html: its ruler's line), s (the story: text, source,
-// sources, place, cites, whenSrc), who (a person's opening line: { text, url, title, life }), rel, share (a link),
+// sources, place, cites, whenSrc), who (a person's opening line: { text, url, title, life }), rel, at (relatedHtml's),
+// share (a link),
 // extra (html: buttons under it), N (footnotes, else its own) }
 export function storyCard(o){
   const N = o.N || footnotes(), s = o.s || {};
@@ -119,7 +116,7 @@ export function storyCard(o){
   const share = o.share ? `<button class="sshare" data-share="${esc(o.share)}" data-title="${esc(o.title)}" aria-label="Share this story" title="Share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-6 6"/><path d="M20 10h-8a8 8 0 0 0-8 8"/></svg></button>` : '';
   return `${o.chapter ? `<p class="schap" style="color:${o.colour || 'var(--muted)'}">${esc(o.chapter)}</p>` : ''}
     <div class="shead2">${num}<h3 class="stitle">${esc(o.title || '')}</h3>${share}</div>${meta}${o.ruler || ''}${who}${body}${here}
-    ${o.rel ? relatedHtml(o.rel) : ''}${o.N ? '' : N.html()}${o.extra || ''}`;
+    ${o.rel ? relatedHtml(o.rel, o.at) : ''}${o.N ? '' : N.html()}${o.extra || ''}`;
 }
 // a share link for a story in a thread (?layer=…&story=…), else its place's
 export function storyLink(thread, name){
