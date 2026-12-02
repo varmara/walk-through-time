@@ -368,7 +368,7 @@ export function pageView(on){
   P.page = on;
   $('placesbar').classList.toggle('page', on);
   $('pPage').setAttribute('aria-pressed', String(on));
-  $('pPage').setAttribute('aria-label', on ? 'Back to the cards' : 'Contents');
+  $('pPage').title = on ? 'Back to the cards' : 'Contents';
   if (on) { P.open = P.open || new Set(); loadAround(0); contents(P); $('pCards').scrollTop = 0; }
   else { strip(P); goToCard(P.i, false); }
 }
@@ -476,7 +476,10 @@ export function setPlace(k, fly = true){
   const from = P.i;
   P.i = k;
   const c = P.cards[k], n = P.cards.filter(x => !x.intro).length;
-  $('pCount').textContent = c.intro ? (c.chapter ? `Chapter ${c.chapter.j} of ${c.chapter.m}` : `${n} ${n === 1 ? 'story' : 'stories'}`) : `${numOf(P, k)} of ${n}`;
+  // short, so the title keeps the bar's width ("3/39"); the words for a screen reader
+  const said = c.intro ? (c.chapter ? `Chapter ${c.chapter.j} of ${c.chapter.m}` : `${n} ${n === 1 ? 'story' : 'stories'}`) : `${numOf(P, k)} of ${n}`;
+  $('pCount').textContent = c.intro ? (c.chapter ? `Ch ${c.chapter.j}/${c.chapter.m}` : `${n}`) : `${numOf(P, k)}/${n}`;
+  $('pCount').setAttribute('aria-label', said);
   if (S.selectedId != null) fstate(S.selectedId, { sel:false });
   S.selectedId = !c.intro && isB(c.refs[0]) ? c.refs[0] : null;
   if (S.selectedId != null) fstate(S.selectedId, { sel:true });

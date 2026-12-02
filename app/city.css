@@ -164,11 +164,13 @@ a.fab{display:grid;place-items:center;text-decoration:none;color:inherit}
 
 /* places strip: one person or story with several buildings */
 .placesbar{grid-template-columns:minmax(0,1fr);position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:5;display:grid;gap:6px}
-.phead{margin:0 10px;display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px 4px 4px 12px;box-shadow:var(--shadow-1)}
-.phead b{font:600 17px var(--sans);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pcount{display:flex;align-items:center;gap:2px;font:500 14px var(--sans);font-variant-numeric:tabular-nums}
-.parrow{border:0;background:transparent;width:32px;height:36px;font-size:22px;cursor:pointer;color:var(--ink)}
-.phead .close{width:36px;height:36px}
+.phead{margin:0 10px;display:flex;align-items:center;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:2px 2px 2px 4px;box-shadow:var(--shadow-1)}
+/* the thread's title is its contents button, the icon before it: the bar gives the title most of its width */
+.ptitle{flex:1;min-width:0;display:flex;align-items:center;gap:4px;border:0;background:transparent;color:var(--ink);padding:0 4px;height:36px;border-radius:10px;cursor:pointer;text-align:left}
+.phead b{font:600 16px var(--sans);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcount{display:flex;align-items:center;gap:0;font:500 13px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.parrow{border:0;background:transparent;width:26px;height:36px;font-size:22px;cursor:pointer;color:var(--ink)}
+.phead .close{width:32px;height:36px}
 .close.share{display:grid;place-items:center;color:var(--ink)}
 .close.share svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* the place picker: the cross in the middle of the map, and its bar where the year is */
@@ -223,9 +225,9 @@ a.fab{display:grid;place-items:center;text-decoration:none;color:inherit}
 .pcard .pmap{display:none}
 .pintro h3.ptitle{margin-left:0;font-size:20px}
 .pintro .pchap{margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em;font-size:11px}
-.pview{display:grid;place-items:center}
-.pview svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-.pview[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-radius:8px}
+
+.pview svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;color:var(--muted)}
+.pview[aria-pressed="true"] svg{color:var(--ink)} .pview[aria-pressed="true"]{background:var(--line)}
 /* the set as a page: the same cards, one under another, filling the screen above the bar's head */
 .placesbar.page{top:calc(env(safe-area-inset-top,0px) + 10px);grid-template-rows:auto minmax(0,1fr)}
 .placesbar.page .pcount{visibility:hidden}

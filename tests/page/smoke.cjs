@@ -29,12 +29,14 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
     && errors.push('could not load ' + r.url().slice(BASE.length) + ' (' + r.failure()?.errorText + ')'));
   page.on('response', r => r.url().startsWith(BASE) && r.status() >= 400 && !/\.pbf/.test(r.url()) && errors.push(`${r.status()} ${r.url().slice(BASE.length)}`));
   const text = async sel => ((await page.textContent(sel)) || '').replace(/\s+/g, ' ').trim();
+  // the counter shows "3/39"; its words ("3 of 39") are for a screen reader
+  const said = async sel => ((await page.getAttribute(sel, 'aria-label')) || '').replace(/\s+/g, ' ').trim();
   // a card's counter changes once the strip has settled on the next card, which can take longer than a fixed pause
   // when the map flies far between pins: wait for the change (up to 10 s), not a set time
   const counterAfter = async action => {
-    const before = await text('#pCount');
+    const before = await said('#pCount');
     await action();
-    await page.waitForFunction(b => (document.getElementById('pCount')?.textContent || '').replace(/\s+/g, ' ').trim() !== b,
+    await page.waitForFunction(b => (document.getElementById('pCount')?.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim() !== b,
       before, { timeout: 10000 }).catch(() => {});
     await page.waitForTimeout(200);
   };
@@ -66,14 +68,14 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   if (fold) { await fold.click(); await page.waitForTimeout(200); }
   const place = await page.$('#stSections details.area[open] [data-set]');
   if (place) { await place.click(); await page.waitForTimeout(3000); }
-  check(/^\d+ stor(y|ies)$/.test(await text('#pCount')), "a place's stories open on their opening card");
+  check(/^\d+ stor(y|ies)$/.test(await said('#pCount')), "a place's stories open on their opening card");
   await page.click('#pClose'); await page.waitForTimeout(300);
   await page.click('#bStories'); await page.waitForTimeout(300);
   const many = await page.$('#stSections .linfo .item .cnt');
   if (many) {
     await page.evaluate(el => el.closest('.item').click(), many);
     await page.waitForTimeout(2500);
-    check(/^1 of \d+$/.test(await text('#pCount')), 'a person with several places opens the places strip');
+    check(/^1 of \d+$/.test(await said('#pCount')), 'a person with several places opens the places strip');
     // a person's card: who they were and their places (the People layer's first person)
     const name = await page.evaluate(async () => {
       const { S } = await import(new URL('../app/city/state.js', location.href).href);
@@ -101,13 +103,13 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   if (thread) {
     await thread.click();
     await page.waitForTimeout(3000);
-    const n = +(/^(\d+) stor/.exec(await text('#pCount')) || [])[1];
+    const n = +(/^(\d+) stor/.exec(await said('#pCount')) || [])[1];
     // (a thread of several chapters has a card for each chapter too, unnumbered, before its stories)
     const intros = (await page.$$('#pCards .pintro')).length;
     check(n > 0 && intros > 0 && (await page.$$('#pCards .pcard')).length === n + intros, "a thread opens on its opening card, then a card for each story (and each chapter)");
-    if (intros > 1) { await counterAfter(() => page.click('#pNext')); check(/^Chapter 1 of \d+$/.test(await text('#pCount')) && /^Chapter 1 of/.test(await text('#pCards .pintro.on')), 'a thread of several chapters opens its first chapter on a card of its own'); }
-    for (let i = 0; i < intros && !/^1 of /.test(await text('#pCount')); i++) { await counterAfter(() => page.click('#pNext')); }
-    check(await text('#pCount') === `1 of ${n}`, "the next card is its first story, numbered");
+    if (intros > 1) { await counterAfter(() => page.click('#pNext')); check(/^Chapter 1 of \d+$/.test(await said('#pCount')) && /^Chapter 1 of/.test(await text('#pCards .pintro.on')), 'a thread of several chapters opens its first chapter on a card of its own'); }
+    for (let i = 0; i < intros && !/^1 of /.test(await said('#pCount')); i++) { await counterAfter(() => page.click('#pNext')); }
+    check(await said('#pCount') === `1 of ${n}`, "the next card is its first story, numbered");
     // Contents: the thread's chapters and stories down a line; a chapter's heading opens its full text; a story
     // there goes back to its card
     await page.click('#pPage'); await page.waitForTimeout(500);
@@ -117,11 +119,11 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
     const k2 = await page.evaluate(async () => (await import(new URL('../app/city/state.js', location.href).href)).S.places.cards.findIndex(c => !c.intro && c.n === 2));
     const back = await page.$(`#pCards .crow[data-go="${k2}"], #pCards .cstory[data-i="${k2}"] [data-map]`);
     if (back) { await counterAfter(() => back.click()); }
-    check(!(await page.$eval('#placesbar', el => el.classList.contains('page'))) && await text('#pCount') === `2 of ${n}`, '"Show on the map" goes back to its card');
+    check(!(await page.$eval('#placesbar', el => el.classList.contains('page'))) && await said('#pCount') === `2 of ${n}`, '"Show on the map" goes back to its card');
   }
   // a link to a place opens its cards, not a tickbox
   await open('?layer=castle');
-  check(/^\d+ stor(y|ies)$/.test(await text('#pCount')), "a link to a place opens its cards");
+  check(/^\d+ stor(y|ies)$/.test(await said('#pCount')), "a link to a place opens its cards");
 
   await page.click('#bMap').catch(() => {});
   await open('');
