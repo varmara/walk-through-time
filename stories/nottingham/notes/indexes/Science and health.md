@@ -26,16 +26,22 @@ From 1821 mechanics' institutes taught working men science and technical subject
 - [[Green's Windmill]]
 - [[Edward Joseph Lowe]]
 
-## Clean water, 1831–1950
+## Clean water, 1824–1950
 Cholera reached Britain in October 1831. The epidemic led in time to the Public Health Act of 1848.[^cholera]
+- [[The Northern Waterworks, 1824]]
+- [[Scotholme springs, 1830]]
 - [[Thomas Hawksley]]
 - [[The Trent Bridge waterworks, 1831]]
+- [[Cholera, 1832]]
 - [[Charles Blacker Vignoles]]
 - [[Sion Hill pumping station]]
+- [[Belle Vue reservoir, 1851]]
 - [[Bagthorpe works, 1857]]
 - [[Marriott Ogle Tarbotton]]
 - [[Bestwood Pumping Station]]
+- [[Stoke Bardolph sewage farm, 1880]]
 - [[Papplewick Pumping Station]]
+- [[Burton Joyce boreholes, 1898]]
 - [[Castle Works, 1900]]
 - [[Wilford Suspension Bridge]]
 - [[Swingate Water Tower]]
