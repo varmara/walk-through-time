@@ -24,6 +24,7 @@ In 1769 Richard Arkwright patented a spinning frame that twisted cotton into a s
 The years 1810 to 1812 brought high unemployment and inflation, made worse by the cost of the wars with Napoleon, to a trade in which work was already notoriously precarious.[^hard]
 - [[The first Luddites]]
 - [[Framework Knitters' Museum]]
+- 1829: [[The Parkers' yard]]
 - [[Lowe's Silk Mill]]
 
 ## The Victorian trade, 1840–1865
