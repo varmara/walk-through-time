@@ -1,7 +1,7 @@
 // Walk Through Time, city page: Places: a thread, a place or a person with several buildings, as numbered pins and
 // cards that swipe sideways one at a time, or the same cards one under another as a page.
 import { $, RIGHT_COLUMN, citedText, dateText, esc, flightPace, sheetSpace, wide, whenText } from './util.js';
-import { S } from './state.js';
+import { S, armBack } from './state.js';
 import { fstate, isB, isThread, loadCard, loadSet, parseRef, refCentre, refOf, storyFor, tiled } from './data.js';
 import { groundAt, paintBuildings } from './map.js';
 import { closeSheet } from './sheet.js';
@@ -273,7 +273,7 @@ export function showPlaces(name, bs, hints, intro, set, chapters, cites, thread)
       properties:{ approx: refOf(b).properties.approx }, geometry:{ type:'Point', coordinates: refCentre(b) } }))) });
   $('pName').textContent = name;
   strip(P);
-  $('placesbar').hidden = false; $('timebar').hidden = true;
+  $('placesbar').hidden = false; $('timebar').hidden = true; armBack();
   $('placesbar').classList.remove('page'); $('pPage').setAttribute('aria-pressed', 'false');
   $('pCards').scrollLeft = 0;
   setPlace(0, false);

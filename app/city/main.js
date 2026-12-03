@@ -9,13 +9,14 @@ import './cards.js';
 import './places.js';
 import { openAt, watchPresses } from './pick.js';
 import { $, CITY_ID, fetchData, fetchJSON, progress, setPeriods } from './util.js';
-import { S } from './state.js';
+import { S, armBack } from './state.js';
 import { areaOf, byOsm, cardFileOf, fromIndex, isStorySet, loadCard, loadCardFile, parseRef, pinOf, refOf, saveActive, tiled } from './data.js';
 import { drawMap } from './map.js';
 import { stopPlay, updateYear } from './timebar.js';
 import { applyLayers, drawLegend, groundNote, renderLayers, rulersNote } from './panels.js';
 import { openRef, selectBuilding, showPerson, showPin } from './cards.js';
-import { goToCard, showGroups, showPlaces } from './places.js';
+import { clearPlaces, goToCard, pageView, showGroups, showPlaces } from './places.js';
+import { closeSheet } from './sheet.js';
 
 export async function main(){
   progress(5, 'loading map data…');
@@ -261,7 +262,20 @@ $('bGraph').addEventListener('click', e => {
 addEventListener('popstate', e => {
   syncGraph();
   if (!graphWanted() && e.state && e.state.link) mapDone.then(() => openLink(new URLSearchParams(location.search)));   // Forward
+  if (graphWanted() || (e.state && (e.state.layer || e.state.link))) return;
+  backLayer();
 });
+// Back with something open on the map (state.js, armBack): the top of it closed, a card's sheet first, then a thread's
+// contents, then the thread; the entry put back while anything is still open. With nothing open (closed by its own
+// button), Back goes on past the page's entry, so one press still leaves.
+function backLayer(){
+  const armed = S.backArmed; S.backArmed = false;
+  if (!$('sheet').hidden) closeSheet();
+  else if (S.places?.page) pageView(false);
+  else if (S.places) clearPlaces(true);
+  else { if (armed) history.back(); return; }
+  if (!$('sheet').hidden || S.places) armBack();
+}
 addEventListener('hashchange', syncGraph);
 
 // The map's first view complete (it reports idle: every tile it asked for is in), or 20 s on, for a map kept moving

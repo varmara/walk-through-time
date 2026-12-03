@@ -120,6 +120,12 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
     const back = await page.$(`#pCards .crow[data-go="${k2}"], #pCards .cstory[data-i="${k2}"] [data-map]`);
     if (back) { await counterAfter(() => back.click()); }
     check(!(await page.$eval('#placesbar', el => el.classList.contains('page'))) && await said('#pCount') === `2 of ${n}`, '"Show on the map" goes back to its card');
+    // the phone's Back: the contents closed first, then the thread, and the page stays
+    await page.click('#pPage'); await page.waitForTimeout(300);
+    await page.evaluate(() => history.back()); await page.waitForTimeout(500);
+    check(!(await page.$eval('#placesbar', el => el.hidden || el.classList.contains('page'))), 'Back closes the contents, the thread still open');
+    await page.evaluate(() => history.back()); await page.waitForTimeout(500);
+    check(await page.$eval('#placesbar', el => el.hidden) && !!(await page.$('#map')), 'Back again closes the thread and stays on the map');
   }
   // a link to a place opens its cards, not a tickbox
   await open('?layer=castle');

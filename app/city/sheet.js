@@ -1,6 +1,6 @@
 // Walk Through Time, city page: The sheet that slides up for layers, map options and cards; sharing a building.
 import { $, CITY_ID } from './util.js';
-import { S } from './state.js';
+import { S, armBack } from './state.js';
 import { fstate } from './data.js';
 import { unlight } from './cards.js';
 import { setPlace } from './places.js';
@@ -15,6 +15,7 @@ export function openSheet(kind, title){
   ['pStories', 'pLayers', 'pMap', 'pCard'].forEach(id => $(id).hidden = true);
   $({ stories:'pStories', layers:'pLayers', map:'pMap', card:'pCard' }[kind]).hidden = false;
   sheet.hidden = false; sheet.scrollTop = 0;
+  armBack();
   $('bStories').setAttribute('aria-expanded', kind === 'stories');
   $('bLayers').setAttribute('aria-expanded', kind === 'layers');
   $('bMap').setAttribute('aria-expanded', kind === 'map');
