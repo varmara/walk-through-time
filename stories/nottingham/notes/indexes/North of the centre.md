@@ -9,6 +9,7 @@ sort: as listed
 North of the old town lay open fields and common land until the 19th century. As Nottingham expanded, the area was used for public parks and cemeteries, a Catholic cathedral, a college and a great railway station. It is now part of the city centre.
 
 - [[Nottingham General Hospital]]
+- [[The waterwheel on the Leen, 1696]]
 - [[The Northern Waterworks, 1824]]
 - [[Forest Recreation Ground]]
 - [[The Leavers lace machine]]

@@ -20,6 +20,7 @@ The great Market Place was where the town traded, held Goose Fair and gathered f
 - [[The Bell Inn]]
 - [[Malt Cross]]
 - [[The Exchange]]
+- [[Town pumps and higglers, 1815]]
 - [[Cholera, 1832]]
 - [[Sturge and Walter, 1842]]
 - [[Three seats for Nottingham, 1885]]

@@ -26,8 +26,10 @@ From 1821 mechanics' institutes taught working men science and technical subject
 - [[Green's Windmill]]
 - [[Edward Joseph Lowe]]
 
-## Clean water, 1824–1950
-Cholera reached Britain in October 1831. The epidemic led in time to the Public Health Act of 1848.[^cholera]
+## Water companies, 1696–1880
+Cholera reached Britain in October 1831. The epidemic led in time to the Public Health Act of 1848.[^cholera] In 1845 the town's three water companies merged into one, the Nottingham Waterworks Company, with Thomas Hawksley as its engineer.[^cw]
+- [[The waterwheel on the Leen, 1696]]
+- [[Town pumps and higglers, 1815]]
 - [[The Northern Waterworks, 1824]]
 - [[Scotholme springs, 1830]]
 - [[Thomas Hawksley]]
@@ -37,13 +39,17 @@ Cholera reached Britain in October 1831. The epidemic led in time to the Public 
 - [[Sion Hill pumping station]]
 - [[Belle Vue reservoir, 1851]]
 - [[Bagthorpe works, 1857]]
-- [[Marriott Ogle Tarbotton]]
 - [[Bestwood Pumping Station]]
+
+## The Corporation's water, 1880–1974
+In 1880 the Corporation took over the water supply; in 1974 it passed to the new Severn Trent Water Authority.[^cw]
+- [[Marriott Ogle Tarbotton]]
 - [[Stoke Bardolph sewage farm, 1880]]
 - [[Papplewick Pumping Station]]
 - [[Burton Joyce boreholes, 1898]]
 - [[Castle Works, 1900]]
 - [[Wilford Suspension Bridge]]
+- [[Water from the Derwent, 1917]]
 - [[Swingate Water Tower]]
 
 ## Hospitals and asylums, 1857–1880
@@ -86,3 +92,4 @@ Alexander Fleming found penicillin in 1928; Howard Florey and Ernst Chain's team
 [^pen]: https://en.wikipedia.org/wiki/History_of_penicillin — title: History of penicillin — check: Fleming | Florey | Chain | 1945 Nobel Prize | saving thousands of lives
 [^orb]: https://the-orb.arlima.net/encyclop/culture/towns/florilegium/community/cmreli15.html — title: Rules of St John's Hospital, Nottingham, 1241 (Florilegium Urbanum, ORB) — read: 2026-11-27
 [^nhh]: https://www.nottinghamhospitalshistory.co.uk/?p=25 — title: Nottingham hospitals history — read: 2026-11-27
+[^cw]: https://en.wikipedia.org/wiki/City_of_Nottingham_Water_Department — title: City of Nottingham Water Department — check: 1845 | Hawksley | 1880 | 1974 | Severn Trent
