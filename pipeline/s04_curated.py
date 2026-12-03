@@ -372,6 +372,12 @@ def main(city_id):
                     arts[ref] = {"text": "", "title": f"List entry {num}", "read": e["checked"],
                                  "url": f"https://historicengland.org.uk/listing/the-list/list-entry/{num}",
                                  "qid": None, "coords": None, "nhle": [num], "kind": "Historic England"}
+            for c in (e.get("cites") or {}).values():   # a footnote to a list entry, with the date it was read
+                r = c["source"]
+                if arts.get(r) is None and r.startswith("he:") and c.get("read"):
+                    arts[r] = {"text": "", "title": f"List entry {r[3:]}", "read": c["read"],
+                               "url": f"https://historicengland.org.uk/listing/the-list/list-entry/{r[3:]}",
+                               "qid": None, "coords": None, "nhle": [r[3:]], "kind": "Historic England"}
     nhle = nhle_of(sorted({a["qid"] for a in arts.values() if a and a["qid"]}))
     person_qids = sorted({arts[e["source"]]["qid"] for L in layers if L.get("kind") == "people"
                           for e in L["entries"] if arts.get(e["source"]) and arts[e["source"]]["qid"]})
