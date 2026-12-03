@@ -23,9 +23,11 @@ The southern end of Trent Bridge has been defended and settled since the 10th ce
 - [[Forest's European Cups, 1979 and 1980]]
 
 ## Bridgford & Lady Bay
-The old village of West Bridgford grew up around St Giles' Church. The Musters family held the estate from 1523, and when they sold land for building the suburb spread, reaching Lady Bay by the river, where bombs fell in 1941 and floods in 1947.
+The old village of West Bridgford grew up around St Giles' Church. The Musters family held the estate from about 1675, and when they sold land for building the suburb spread, reaching Lady Bay by the river, where bombs fell in 1941 and floods in 1947.[^tl]
 - [[St Giles' Church]]
 - [[Won at cards]]
+- [[Bridgford Hall]]
+- [[Bridgford Park, 1923]]
 - [[Lady Bay Bridge]]
 - [[The Lady Bay bombs]]
 - [[Boots' research houses, West Bridgford]]
@@ -38,3 +40,5 @@ Edwalton was a small village with a medieval church, given a station on the new 
 - [[Church of the Holy Rood]]
 - [[Edwalton station]]
 - [[Compton Acres]]
+
+[^tl]: https://www.bridgfordhistory.org/west-bridgford-timeline — title: West Bridgford timeline (West Bridgford and District Local History Society) — read: 2026-12-03

@@ -46,8 +46,10 @@ The 1st Duke of Newcastle bought the ruined castle and its deer park in 1663. Th
 - [[Sold, saved and run by its residents]]
 
 ## The Musters of West Bridgford
-The Musters family won the West Bridgford estate in a game of cards in 1523, so the story goes, and set strict rules when they let it be built on.[^bridgford]
-- 1523: [[Won at cards]]
+Millicent Musters won the West Bridgford estate at cards from the Marquess of Dorchester about 1675, and her family built Bridgford Hall a century later;[^bwt] they set strict rules when they let the estate be built on.[^bridgford]
+- [[Won at cards]]
+- [[Bridgford Hall]]
+- [[Bridgford Park, 1923]]
 
 ## Halls north of the city
 Smaller country houses rose on the edge of the town; after the Industrial Revolution newly rich industrialists and bankers built mansions of their own.[^country]
@@ -76,4 +78,5 @@ Many of the smaller halls were sold, divided or pulled down in the 20th century,
 [^holme]: https://en.wikipedia.org/wiki/Holme_Pierrepont_Hall — title: Holme Pierrepont Hall — check: 1280 | 1715 | Manvers | Thoresby | 1968
 [^thrumpton]: https://en.wikipedia.org/wiki/Thrumpton_Hall — title: Thrumpton Hall — check: Pigot | Emerton | Wescomb | 1843 | Byron | 1949
 [^park]: https://en.wikipedia.org/wiki/The_Park_Estate — title: The Park Estate — check: 1663 | 1822 | 1938 | Nuffield
-[^bridgford]: https://en.wikipedia.org/wiki/West_Bridgford — title: West Bridgford — check: 1523 | cards | strict planning regulations
+[^bridgford]: https://en.wikipedia.org/wiki/West_Bridgford — title: West Bridgford — check: strict planning regulations
+[^bwt]: https://www.bridgfordhistory.org/west-bridgford-timeline — title: West Bridgford timeline (West Bridgford and District Local History Society) — read: 2026-12-03
