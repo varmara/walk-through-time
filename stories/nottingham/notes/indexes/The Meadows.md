@@ -9,6 +9,7 @@ sort: as listed
 The Meadows, the low ground between the city and the Trent, was built over with terraced housing before the First World War. The area was protected by the Victoria Embankment, is home to Notts County's ground, and was largely rebuilt in the 1970s.
 
 - [[Trent Bridge]]
+- [[The Trent Bridge waterworks, 1831]]
 - [[The oldest professional club]]
 - [[Lady Bay Bridge]]
 - [[Victoria Embankment]]

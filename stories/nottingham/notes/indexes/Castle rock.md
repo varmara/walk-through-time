@@ -31,6 +31,7 @@ The sandstone rock at the western end of the old town has been the site of Notti
 - [[Brewhouse Yard]]
 - [[Marshal Tallard at Newdigate House, 1705]]
 - [[The castle burned, 1831]]
+- [[Castle Works, 1900]]
 - [[Statue of Captain Albert Ball]]
 - [[Nottingham Castle Museum]]
 - [[True Brit at the castle]]

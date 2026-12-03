@@ -2,7 +2,7 @@
 type: story
 when: "1940"
 source: https://en.wikipedia.org/wiki/Ruddington_Hall
-check: 1931 | Forman-Hardy | 1938 | September 1940 | Red Cross | 75 | 1980 | 1992
+check: 1931 | Forman-Hardy | 1938 | September 1940 | Red Cross | convalescent | 1980 | 1992
 at:
   - https://www.openstreetmap.org/way/104127373
 see:

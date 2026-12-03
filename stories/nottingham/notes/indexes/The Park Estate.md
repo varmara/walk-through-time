@@ -11,6 +11,7 @@ The Park began as the castle's deer park. From the 1820s the Dukes of Newcastle 
 - [[The castle's deer park]]
 - [[Nottingham General Hospital]]
 - [[Park Terrace]]
+- [[Sion Hill pumping station]]
 - [[Columns Cave]]
 - [[Tower House]]
 - [[Hine's Park]]

@@ -11,6 +11,7 @@ Basford, recorded in Domesday Book, lay along the River Leen. In the 19th centur
 - [[Baseford]]
 - [[Festus at Old Basford]]
 - [[The bleachers of Basford]]
+- [[Bagthorpe works, 1857]]
 - [[Shipstones' Star Brewery]]
 - [[St Leodegarius, Basford]]
 - 1890: [[George Brough]]
