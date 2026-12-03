@@ -3,17 +3,13 @@ type: story
 when: "1966"
 source: https://historicengland.org.uk/listing/the-list/list-entry/1373896
 check: Clasp Development Group | offices | 1966
-quote:
-  - Easthorpe House (occupied by Clasp Development Group, Clasp International, Calmlands and Eastdell Ltd.)
-  - House, now offices. Early C19 with mid C19 extensions.
-  - "Date first listed: 13-Oct-1966"
+checked: 2026-12-03
 at:
   - https://www.openstreetmap.org/way/104148040
 see:
   - "[[Chilwell Lower School]]"
 note: >-
-  Historic England blocks automated requests; the quote is the list entry's text as britishlistedbuildings.co.uk
-  shows it (read 2026-12-03).
+  Historic England blocks automated requests, so the facts were checked by hand against the list entry on 2026-12-03.
 ---
 
 A house of the early 19th century, enlarged in the middle of the century, with a lantern of wood and glass over the

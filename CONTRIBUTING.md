@@ -108,7 +108,8 @@ When the Lords threw out the Bill, a crowd burned the castle of the
 - **Sources.** A Wikipedia or Historic England page is checked: the build reads it and drops the note if a check
   word is missing. Another site's page is written from by hand: give `read:` (the date it was read) and keep
   facts and links only; the build does not read it. Historic England blocks the build, so a note resting on a
-  list entry also gives `quote:`, the passages copied from it, which the check words are found in instead.
+  list entry gives `checked:` (the date its facts were checked by hand against the entry) and is not checked
+  automatically. Prefer a source the build can read where one has the same facts; copy no text from the entry.
   Which sites may be used, and how: [SOURCES.md](SOURCES.md).
 - **Footnotes** (`[^name]`) let one sentence or paragraph rest on its own page, checked for its own words, or
   `— read: 2026-11-14` for another site's.

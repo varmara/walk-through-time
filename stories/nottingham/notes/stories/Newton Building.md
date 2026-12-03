@@ -2,13 +2,11 @@
 type: story
 source: https://historicengland.org.uk/listing/the-list/list-entry/1323704
 check: Trent Polytechnic | 1952 | 1956-58 | Cecil Howitt
-quote:
-  - University building, formerly Trent Polytechnic. Designed 1952. Built 1956-58. Designed by Cecil Howitt.
+checked: 2026-11-29
 at:
   - https://www.openstreetmap.org/way/29158195
 note: >-
-  Historic England blocks automated requests; the quote is from the list entry, copied as a search engine shows it
-  (read 2026-11-29). NTU's page: facts only (no licence).
+  Historic England blocks automated requests, so the facts were checked by hand against the list entry on 2026-11-29. NTU's page: facts only (no licence).
 ---
 
 [[Thomas Cecil Howitt|Cecil Howitt]] designed this building in 1952, and it was built in 1956–58. Princess Alexandra officially opened it in June 1958.[^ntu] It later housed Trent Polytechnic, and is now

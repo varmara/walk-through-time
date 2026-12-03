@@ -16,7 +16,7 @@ source is licensed, and links the page it rests on.
 | **Wikipedia** (CC BY-SA) | Facts, retold. The first source to try for any story. | Read by the build: each note's `check:` words must be on the page, or the note is dropped. |
 | **Openly licensed sites** (CC BY 4.0, the Open Government Licence), such as the History of Parliament | Facts, retold, with the licence named in the note's `note:` | Not read by the build: `read:` gives the date it was read. |
 | **Sites with copyright and no open licence**, whose terms allow it: council walk leaflets, local history pages, a firm's own news page | Facts only, retold, with a link and the date read. Say so in `note:`, e.g. "facts only (no notice)". | Not read by the build. Read once, by hand. |
-| **Historic England list entries** | Facts, from passages a person copies from the entry into `quote:` | Historic England blocks automated reading, so the check words are found in `quote:` instead. |
+| **Historic England list entries** | Facts, retold, with a link; no text copied from the entry | Historic England blocks automated reading: `checked:` gives the date a person checked the facts against the entry. |
 | **Picture Nottingham** and other picture collections | Links only, listed in `collections.md` | Never copied. |
 | **CAMRA** | Facts and links only | Not read by the build. |
 

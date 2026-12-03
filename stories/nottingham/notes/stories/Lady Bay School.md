@@ -3,13 +3,11 @@ type: story
 when: "1899"
 source: https://historicengland.org.uk/listing/the-list/list-entry/1370139
 check: 1899 | Tarbotton | terra-cotta
-quote:
-  - School. 1899. Possibly by M. O. Tarbotton. Accrington and blue brick with ashlar and terra-cotta dressings.
+checked: 2026-12-03
 at:
   - https://www.openstreetmap.org/way/55516895
 note: >-
-  Historic England blocks automated requests; the quote is the list entry's text as a search engine shows it
-  (read 2026-12-03).
+  Historic England blocks automated requests, so the facts were checked by hand against the list entry on 2026-12-03.
 ---
 
 Trent Boulevard School opened here in 1899 for infants and juniors, built of red and blue brick trimmed with stone

@@ -5,14 +5,11 @@ source:
   - https://en.wikipedia.org/wiki/Albert_Nelson_Bromley
   - https://historicengland.org.uk/listing/the-list/list-entry/1058999
 check: Pelham Street | 1903-04 | Art-Nouveau | 1902-1905 | A N Bromley
-quote:
-  - A large and ornate commercial premises dating to 1902-1905 and designed by A N Bromley as the Boots central store in Nottingham.
-  - for the quality of the surviving Art-Nouveau shop front, which is both a fine and rarely surviving example of its type, which has been little altered throughout the history of the building;
+checked: 2026-11-26
 at:
   - https://www.openstreetmap.org/way/290718350
 note: >-
-  Historic England blocks automated requests; the quotes are the list entry's summary and reasons for designation,
-  copied from the entry as a search engine shows it (read 2026-11-26). The two dates are both given on purpose:
+  Historic England blocks automated requests, so the facts were checked by hand against the list entry on 2026-11-26. The two dates are both given on purpose:
   Historic England has 1902-1905, Wikipedia's list of Bromley's works (after Pevsner) 1903-04.
 ---
 

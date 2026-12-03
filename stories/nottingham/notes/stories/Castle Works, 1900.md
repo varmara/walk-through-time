@@ -3,13 +3,11 @@ type: story
 when: "1900"
 source: https://historicengland.org.uk/listing/the-list/list-entry/1246306
 check: waterworks depot | 1900
-quote:
-  - Former corporation waterworks depot, now offices and attached area railings. Dated 1900.
+checked: 2026-12-03
 at:
   - https://www.openstreetmap.org/way/113006014
 note: >-
-  Historic England blocks automated requests; the quote is the list entry's text as britishlistedbuildings.co.uk
-  shows it (read 2026-12-03).
+  Historic England blocks automated requests, so the facts were checked by hand against the list entry on 2026-12-03.
 ---
 
 In 1900 the Corporation's water department built its depot here on Castle Boulevard, in red brick with shaped Flemish

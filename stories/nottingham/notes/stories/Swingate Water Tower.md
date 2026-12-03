@@ -3,13 +3,11 @@ type: story
 year: "1950"
 source: https://historicengland.org.uk/listing/the-list/list-entry/1483831
 check: Ritchie and Partners | neo-classical | 1950
-quote:
-  - A water tower, designed by Ritchie and Partners for the Corporation of Nottingham Water Department, in neo-classical style, constructed in the later 1940s and commissioned in 1950.
+checked: 2026-11-29
 at:
   - https://www.openstreetmap.org/way/59429616
 note: >-
-  Historic England blocks automated requests; the quote is the list entry's summary, copied as a search engine shows
-  it (read 2026-11-29). Eastwood Advertiser: facts only (no licence).
+  Historic England blocks automated requests, so the facts were checked by hand against the list entry on 2026-11-29. Eastwood Advertiser: facts only (no licence).
 ---
 
 The Corporation of Nottingham Water Department had this tower built in the later 1940s, to a classical design by

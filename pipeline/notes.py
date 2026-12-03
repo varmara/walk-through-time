@@ -400,6 +400,8 @@ def load(folder):
                     **({"made": when(props["made"], name, "made")} if props.get("made") else {}),
                     # passages copied from a Historic England list entry, which blocks automated requests
                     **({"quote": listed(props.get("quote"))} if props.get("quote") else {}),
+                    # or, instead, the date it was checked by hand against the list entry: no automatic check
+                    **({"checked": str(props["checked"])} if props.get("checked") else {}),
                     # other stories to link from this one, as see: in a story file (also [[links]] in its text)
                     **({"see": [WIKILINK.sub(lambda m: m[1], s) for s in listed(props.get("see"))]} if props.get("see") else {}),
                     **({"names": False} if props.get("names") is False or str(props.get("names")).lower() == "no" else {}),

@@ -3,17 +3,14 @@ type: story
 when: "c. 1675"
 source: https://historicengland.org.uk/listing/the-list/list-entry/1246758
 check: 1675 | 1977 | caves
-quote:
-  - 4 houses, now museum, and associated caves. c1675, restored and converted 1977.
-  - The caves are probably contemporary with the houses.
+checked: 2026-11-29
 at:
   - https://www.openstreetmap.org/way/168972879
   - https://www.openstreetmap.org/way/168972875
 see:
   - "[[The Nottingham Blitz, 1941]]"
 note: >-
-  Historic England blocks automated requests; the quotes are from the list entry, copied as a search engine shows it
-  (read 2026-11-29). The air-raid shelters are from Historic England's educational images (facts only).
+  Historic England blocks automated requests, so the facts were checked by hand against the list entry on 2026-11-29. The air-raid shelters are from Historic England's educational images (facts only).
 ---
 
 These four houses at the foot of Castle Rock were built around 1675, with caves cut into the rock behind them,

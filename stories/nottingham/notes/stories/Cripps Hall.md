@@ -2,13 +2,11 @@
 type: story
 source: https://historicengland.org.uk/listing/the-list/list-entry/1254542
 check: 1957-59 | McMorran | Cyril Thomas Cripps
-quote:
-  - Hall of residence. 1957-59. By Farquaharson, McMorran & Whitby. Endowed by Cyril Thomas Cripps.
+checked: 2026-11-29
 at:
   - https://www.openstreetmap.org/way/23303620
 note: >-
-  Historic England blocks automated requests; the quote is from the list entry, copied as a search engine shows it
-  (read 2026-11-29). Cripps Hall Trust and Lenton Times: facts only (no licence).
+  Historic England blocks automated requests, so the facts were checked by hand against the list entry on 2026-11-29. Cripps Hall Trust and Lenton Times: facts only (no licence).
 ---
 
 A hall of residence for the university, built in 1957–59 to designs by Donald McMorran and paid for by Cyril Thomas

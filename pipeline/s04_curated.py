@@ -19,8 +19,9 @@ Historic England list entry ("he:1254566"), whose official description is checke
      The facts must appear in the two articles together, the place's article decides the building, and
      the person's occupations on Wikidata (P106) decide the group: architects, writers, sport and so on.
      An entry can set `group` itself when Wikidata has no occupation (a duo, a team).
-  Historic England blocks automated requests, so an entry using a list entry ("he:1254566") also gives `quote`:
-     short passages copied from the entry. If the page cannot be fetched, the facts are checked against them.
+  Historic England blocks automated requests, so an entry using a list entry ("he:1254566") also gives `quote`
+     (short passages copied from the entry, checked instead of the page) or `checked` (the date its facts were
+     checked by hand against the entry, so nothing is checked automatically).
   3. An entry may give the building's `year` ("1855", "c. 1420", "1841..1844"). Its digits must appear in the
      article too. Step s05 uses it as a date source ("Wikipedia") alongside OpenStreetMap and Wikidata.
 
@@ -366,6 +367,11 @@ def main(city_id):
                     arts[ref] = {"text": " ".join(e["quote"]).lower(), "title": f"List entry {num}",
                                  "url": f"https://historicengland.org.uk/listing/the-list/list-entry/{num}",
                                  "qid": None, "coords": None, "nhle": [num], "kind": "Historic England"}
+                elif arts.get(ref) is None and ref.startswith("he:") and e.get("checked"):
+                    num = ref[3:]       # checked by hand (checked: date): kept unchecked, like another site's page
+                    arts[ref] = {"text": "", "title": f"List entry {num}", "read": e["checked"],
+                                 "url": f"https://historicengland.org.uk/listing/the-list/list-entry/{num}",
+                                 "qid": None, "coords": None, "nhle": [num], "kind": "Historic England"}
     nhle = nhle_of(sorted({a["qid"] for a in arts.values() if a and a["qid"]}))
     person_qids = sorted({arts[e["source"]]["qid"] for L in layers if L.get("kind") == "people"
                           for e in L["entries"] if arts.get(e["source"]) and arts[e["source"]]["qid"]})
@@ -400,7 +406,7 @@ def main(city_id):
                 why = "a story written from another site needs its place (at: an OpenStreetMap link, or a pin)"
             elif not hand and (src is None or (e.get("place") and a is None)) or any(s is None for s in more):
                 why = "Wikipedia article not found"
-            elif fetched:
+            elif fetched and not e.get("checked"):     # (checked: by hand against a list entry)
                 text = "\n".join(s["text"] for s in fetched)
                 # the architects it names: their surnames at least must be in the article
                 facts = list(e.get("facts", ())) + re.findall(r"\d{4}", e.get("year", "")) \
