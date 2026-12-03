@@ -29,9 +29,15 @@ From 1821 mechanics' institutes taught working men science and technical subject
 ## Clean water, 1831–1950
 Cholera reached Britain in October 1831. The epidemic led in time to the Public Health Act of 1848.[^cholera]
 - [[Thomas Hawksley]]
+- [[The Trent Bridge waterworks, 1831]]
 - [[Charles Blacker Vignoles]]
+- [[Sion Hill pumping station]]
+- [[Bagthorpe works, 1857]]
 - [[Marriott Ogle Tarbotton]]
+- [[Bestwood Pumping Station]]
 - [[Papplewick Pumping Station]]
+- [[Castle Works, 1900]]
+- [[Wilford Suspension Bridge]]
 - [[Swingate Water Tower]]
 
 ## Hospitals and asylums, 1857–1880
