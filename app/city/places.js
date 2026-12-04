@@ -301,7 +301,10 @@ function chapterCards(P, k){
 // the room the cards leave for the map: one padding for every card, so going from card to card never shifts it
 // (a wide screen: the thread's cards on the right, by the buttons; a building's card, if open, on the left)
 const cardPad = () => wide() ? { top: 70, left: $('sheet').hidden ? 16 : sheetSpace(), right: RIGHT_COLUMN + $('placesbar').offsetWidth + 16, bottom: 16 }
-  : { top: 70, left: 16, right: 60, bottom: $('placesbar').offsetHeight + 24 };
+  : { top: 80, left: 28, right: toolsRoom(), bottom: $('placesbar').offsetHeight + 24 };
+// (a phone: the room the column of buttons takes on the right, and half a pin more, so no pin of the chapter goes
+// under it)
+const toolsRoom = () => { const f = document.querySelector('.fabs'); const r = f?.getBoundingClientRect(); return r?.width ? Math.max(60, S.map.getCanvas().clientWidth - r.left + 28) : 60; };
 function fitAll(card){
   const P = S.places; if (!P) return;
   // (a chapter's card takes the map to that chapter's places)
@@ -591,7 +594,7 @@ export function clearPlaces(showTime){
   if (showTime) $('timebar').hidden = false;
 }
 // the pins carry their stories' numbers. Pins too close to tell apart join as one, which shows one number (the open
-// card's, if it is one of them, else the first) and a dot with how many more it holds; tapped, it lists them to
+// card's, if it is one of them; on a chapter's opening card, the first of that chapter's; else the first) and a dot with how many more it holds; tapped, it lists them to
 // choose from, the open one marked
 export function drawPins(){
   if (!S.map || !S.map.getSource('places')) return;
@@ -613,7 +616,7 @@ export function drawPins(){
     seen.add(key);
     const nums = cl ? [...new Set(String(pr.ns || '').split(',').filter(Boolean).map(Number))].sort((a, b) => a - b) : [pr.n];
     if (!nums.length) nums.push(pr.lo);
-    const mine = cur != null && nums.includes(cur), shown = mine ? cur : nums[0], more = nums.length - 1;
+    const mine = cur != null && nums.includes(cur), shown = mine ? cur : (chap && nums.find(x => chap.has(x))) ?? nums[0], more = nums.length - 1;
     if (!S.pins[key]) {
       const el = document.createElement('button');
       S.pins[key] = new maplibregl.Marker({ element: el }).setLngLat(f.geometry.coordinates).addTo(S.map);
