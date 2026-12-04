@@ -54,7 +54,10 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px;margin:0}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);
   border-radius:16px 16px 0 0;padding:6px 16px calc(env(safe-area-inset-bottom,0px) + 16px);
   box-shadow:var(--shadow-sheet);max-height:72vh;overflow-y:auto;overscroll-behavior:contain}
-.sheet .grip{width:40px;height:4px;border-radius:2px;background:var(--line);margin:4px auto 8px}
+.sheet .grip{display:block;width:72px;height:22px;margin:-4px auto 2px;padding:0;border:0;background:none;cursor:grab;touch-action:none}
+.sheet .grip::before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto}
+.sheet.tall{max-height:calc(100dvh - 64px)}
+@media (max-width:759px){ .sheet .shead{touch-action:none} }
 .shead{display:flex;align-items:center;gap:10px;position:sticky;top:-6px;background:var(--paper);padding:4px 0 8px;z-index:1}
 .shead h2{font:600 22px/1.15 var(--sans);margin:0;flex:1;min-width:0;text-wrap:balance}
 .close{border:1px solid var(--line);background:transparent;border-radius:8px;width:40px;height:40px;cursor:pointer;flex:0 0 auto}
@@ -152,6 +155,7 @@ a.fab{display:grid;place-items:center;text-decoration:none;color:inherit}
    a thread's cards in its place, on the right, clear of the buttons' column (12 px in, 46 wide, 16 between) */
 @media (min-width:760px){
   .timebar{left:auto;right:74px;width:min(max(400px,30vw),calc(50vw - 100px));bottom:16px}
+  .sheet .grip{display:none}
   .sheet{left:16px;right:auto;top:calc(env(safe-area-inset-top,0px) + 70px);bottom:16px;width:min(max(380px,30vw),calc(50vw - 60px));max-height:none;
     border-radius:14px;border:1px solid var(--line)}
   .maplibregl-ctrl-bottom-right{bottom:0}

@@ -158,6 +158,22 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
     check(!(await page.$eval('#placesbar', el => el.hidden)) && await said('#pCount') === startAt, 'Back five times comes back through them to the card before');
     await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false }); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   }
+  // the sheet's grip: a tap makes it taller, a drag down closes it
+  await open('');
+  await page.click('#bStories'); await page.waitForTimeout(400);
+  await page.click('#sGrip'); await page.waitForTimeout(200);
+  check(await page.$eval('#sheet', el => el.classList.contains('tall')), "a tap on the sheet's grip makes it taller");
+  {
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+    const g0 = await page.$eval('#sGrip', el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: g0.x, y: g0.y }] });
+    for (let dy = 20; dy <= 220; dy += 40) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: g0.x, y: g0.y + dy }] }); await page.waitForTimeout(16); }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(500);
+    check(await page.$eval('#sheet', el => el.hidden), 'dragged down by its grip, the sheet closes');
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+  }
   // a link to a place opens its cards, not a tickbox
   await open('?layer=castle');
   check(/^\d+ stor(y|ies)$/.test(await said('#pCount')), "a link to a place opens its cards");

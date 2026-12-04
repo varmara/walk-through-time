@@ -42,6 +42,7 @@ $('sShare').onclick = async () => {
 };
 export function closeSheet(){
   sheet.hidden = true; S.sheetKind = null;
+  sheet.classList.remove('tall'); sheet.style.transform = sheet.style.transition = '';
   layerClosed('sheet');
   unlight();
   $('bStories').setAttribute('aria-expanded', false);
@@ -61,3 +62,43 @@ $('bZoomIn').onclick = () => S.map && S.map.zoomIn({ duration: 300 });
 $('bZoomOut').onclick = () => S.map && S.map.zoomOut({ duration: 300 });
 // the needle points to north as the map turns
 export const turnNeedle = () => { $('needle').style.transform = `rotate(${-S.map.getBearing()}deg)`; };
+
+// The grip (and, on a phone, the sheet's heading): a tap makes the sheet taller or shorter; dragged up, taller;
+// dragged down, the sheet follows the finger and, let go far enough or fast enough, closes
+let drag = null;
+const startDrag = e => {
+  if (sheet.hidden || (e.pointerType === 'mouse' && e.currentTarget.id !== 'sGrip')) return;
+  if (e.currentTarget.id !== 'sGrip' && e.target.closest('button, a, input')) return;
+  drag = { id: e.pointerId, y: e.clientY, t: e.timeStamp, moved: false, grip: e.currentTarget.id === 'sGrip' };
+  try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
+};
+const moveDrag = e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dy = e.clientY - drag.y;
+  if (!drag.moved && Math.abs(dy) < 6) return;
+  drag.moved = true;
+  if (dy < -30) sheet.classList.add('tall');
+  sheet.style.transition = 'none';
+  sheet.style.transform = dy > 0 ? `translateY(${dy}px)` : '';
+};
+const endDrag = (e, done) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  const dy = e.clientY - d.y, v = dy / Math.max(1, e.timeStamp - d.t);
+  if (!d.moved) { if (done && d.grip) sheet.classList.toggle('tall'); return; }
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (done && dy > 0 && (dy > 110 || v > 0.6)) {
+    sheet.style.transition = still ? 'none' : 'transform .18s ease-in';
+    sheet.style.transform = 'translateY(100%)';
+    setTimeout(closeSheet, still ? 0 : 180);
+  } else {
+    sheet.style.transition = still ? 'none' : 'transform .18s ease-out';
+    sheet.style.transform = '';
+  }
+};
+for (const el of [$('sGrip'), sheet.querySelector('.shead')]) {
+  el.addEventListener('pointerdown', startDrag);
+  el.addEventListener('pointermove', moveDrag);
+  el.addEventListener('pointerup', e => endDrag(e, true));
+  el.addEventListener('pointercancel', e => endDrag(e, false));
+}
