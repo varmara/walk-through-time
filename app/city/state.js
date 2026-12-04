@@ -64,6 +64,8 @@ export function layerCard(k){
 let tapped = 0;
 const tappedNow = () => tapped && performance.now() - tapped < 4000;
 for (const ev of ['click', 'keydown']) addEventListener(ev, () => { tapped = performance.now(); }, true);
+// a swipe of the cards that the page moved itself (places.js): it ends in pointerup, which Chrome counts as a tap
+export function tapNow(){ tapped = performance.now(); }
 export function layerClosed(name){
   const e = [...S.backStack].reverse().find(x => x.name === name && x.open);
   if (e) e.open = false;

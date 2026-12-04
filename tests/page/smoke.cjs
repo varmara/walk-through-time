@@ -134,18 +134,29 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
     check(!(await page.$eval('#placesbar', el => el.hidden)) && await said('#pCount') !== at, 'Back goes to the card before');
     for (let i = 0; i < 30 && !(await page.$eval('#placesbar', el => el.hidden)); i++) { await page.evaluate(() => history.back()); await page.waitForTimeout(700); }
     check(await page.$eval('#placesbar', el => el.hidden) && !!(await page.$('#map')), 'Back from the first card closes the thread and stays on the map');
-    // swipes (no tap between them) are one step: Back from a run of them goes to the card before the run
+    // fast swipes by touch: the page moves the cards (so Chrome counts each swipe as a tap), each card swiped to is a
+    // step of its own, and Back comes back through all of them
     await thread.click().catch(() => {}); await page.waitForTimeout(2500);
     if (await page.$eval('#placesbar', el => el.hidden)) { await page.click('#bStories'); await page.waitForTimeout(400); await page.click('#stSections .section:has(.seclbl:text-is("Themes")) [data-set]'); await page.waitForTimeout(2500); }
     await counterAfter(() => page.click('#pNext'));
-    const tappedTo = await said('#pCount');
-    for (let i = 0; i < 3; i++) {
-      await page.evaluate(() => { const c = document.getElementById('pCards'), cs = c.querySelectorAll('.pcard'); c.scrollTo({ left: c.scrollLeft + (cs[1].offsetLeft - cs[0].offsetLeft) }); });
-      await page.waitForTimeout(400);
+    const startAt = await said('#pCount'), depth0 = await page.evaluate(() => history.state && history.state.layer);
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+    const box = await page.$eval('#pCards', el => { const r = el.getBoundingClientRect(); return { y: r.top + Math.min(60, r.height / 2) }; });
+    const seen = [];
+    for (let i = 0; i < 5; i++) {
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 330, y: box.y }] });
+      for (const x of [300, 240, 170, 110]) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: box.y }] }); await page.waitForTimeout(8); }
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      await page.waitForTimeout(150);
+      seen.push(await said('#pCount'));
     }
-    const depth = await page.evaluate(() => history.state && history.state.layer);
-    await page.evaluate(() => history.back()); await page.waitForTimeout(1500);
-    check(!(await page.$eval('#placesbar', el => el.hidden)) && await said('#pCount') !== tappedTo && depth >= 2, 'swipes add no entries of their own; Back goes to the card before them');
+    await page.waitForTimeout(800);
+    const depth5 = await page.evaluate(() => history.state && history.state.layer);
+    check(new Set(seen).size === 5 && depth5 - depth0 === 5, `five fast swipes, five cards and five steps (${seen.join(', ')}; ${depth0} → ${depth5})`);
+    for (let i = 0; i < 5; i++) { await page.evaluate(() => history.back()); await page.waitForTimeout(700); }
+    check(!(await page.$eval('#placesbar', el => el.hidden)) && await said('#pCount') === startAt, 'Back five times comes back through them to the card before');
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false });
   }
   // a link to a place opens its cards, not a tickbox
   await open('?layer=castle');

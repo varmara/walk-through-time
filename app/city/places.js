@@ -1,7 +1,7 @@
 // Walk Through Time, city page: Places: a thread, a place or a person with several buildings, as numbered pins and
 // cards that swipe sideways one at a time, or the same cards one under another as a page.
 import { $, RIGHT_COLUMN, citedText, dateText, esc, flightPace, sheetSpace, wide, whenText } from './util.js';
-import { S, layerCard, layerClosed, layerOpen } from './state.js';
+import { S, layerCard, layerClosed, layerOpen, tapNow } from './state.js';
 import { fstate, isB, isThread, loadCard, loadSet, parseRef, refCentre, refOf, storyFor, tiled } from './data.js';
 import { groundAt, paintBuildings } from './map.js';
 import { closeSheet } from './sheet.js';
@@ -524,6 +524,48 @@ $('pCards').addEventListener('scroll', () => {
     if (S.places && k !== S.places.i && k < S.places.cards.length) setPlace(k);
   }, 120);
 });
+// A swipe across the cards, moved by the page, not left to the browser (.pcards: touch-action pan-y). The browser's own
+// scrolling ends a touch in pointercancel, which Chrome does not count as a tap, so a history entry added for the card
+// swiped to would be skipped by the phone's Back (state.js, layerCard). Moved here, it ends in pointerup, a tap: each
+// swipe is a step Back comes back through. Up and down is still the browser's.
+let drag = null;
+const pc = $('pCards');
+pc.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' || !S.places || S.places.page) return;
+  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: pc.scrollLeft, on: false, lx: e.clientX, lt: e.timeStamp, v: 0 };
+});
+pc.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.on) {
+    if (Math.abs(dx) < 8) return;
+    if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+    drag.on = true; pc.classList.add('drag');
+    try { pc.setPointerCapture(e.pointerId); } catch {}
+  }
+  const dt = e.timeStamp - drag.lt;
+  if (dt > 0) drag.v = 0.7 * ((e.clientX - drag.lx) / dt) + 0.3 * drag.v;   // px/ms, smoothed
+  drag.lx = e.clientX; drag.lt = e.timeStamp;
+  pc.scrollLeft = drag.left - dx;
+});
+const endDrag = (e, done) => {
+  if (!drag || e.pointerId !== drag.id) return;
+  const d = drag; drag = null;
+  if (!d.on) return;
+  pc.classList.remove('drag');
+  const cs = pc.querySelectorAll('.pcard'); if (cs.length < 2 || !S.places) return;
+  const w = cs[1].offsetLeft - cs[0].offsetLeft, from = Math.round(d.left / w), dx = e.clientX - d.x;
+  let k = from;
+  if (done) { if (dx < -w * 0.18 || d.v < -0.35) k = from + 1; else if (dx > w * 0.18 || d.v > 0.35) k = from - 1; }
+  k = Math.max(0, Math.min(S.places.cards.length - 1, k));
+  pc.scrollTo({ left: cs[k].offsetLeft - cs[0].offsetLeft, behavior: still() ? 'auto' : 'smooth' });
+  if (done) { tapNow(); setTimeout(() => { if (S.places && k !== S.places.i) setPlace(k); }, 0); }
+  noClickTill = performance.now() + 350;   // (no click on the card it ends on)
+};
+let noClickTill = 0;
+pc.addEventListener('click', e => { if (performance.now() < noClickTill) { e.stopPropagation(); e.preventDefault(); } }, true);
+pc.addEventListener('pointerup', e => endDrag(e, true));
+pc.addEventListener('pointercancel', e => endDrag(e, false));
 // a tap on a card (not on its buttons or links): the map goes to its place
 $('pCards').addEventListener('click', e => {
   const card = e.target.closest('.pcard');

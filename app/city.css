@@ -189,6 +189,7 @@ a.fab{display:grid;place-items:center;text-decoration:none;color:inherit}
   background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:999px;font-size:15px;box-shadow:var(--shadow-toast)}
 .pcards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 12px 6px;scroll-padding:0 12px;scrollbar-width:none;overscroll-behavior-x:contain}
 .pcards::-webkit-scrollbar{display:none}
+.pcards,.pcards .pcard{touch-action:pan-y} .pcards.drag{scroll-snap-type:none;scroll-behavior:auto} .placesbar.page .pcards{touch-action:auto}
 .pcard{cursor:pointer;flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;
   box-shadow:var(--shadow-1);display:grid;gap:6px;position:relative;max-height:48vh;overflow-y:auto;box-sizing:border-box;align-content:start}
 .pcard.on{border-color:var(--ink)}
