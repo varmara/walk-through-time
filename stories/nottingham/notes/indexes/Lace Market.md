@@ -18,6 +18,7 @@ The hill east of the Market Square was the site of the Saxon town, taken by the 
 - [[Bringing in the May, 1541]]
 - [[Bobbin-net fever, 1824]]
 - [[The body snatchers of Barker Gate, 1827]]
+- [[The first machine lace, 1769]]
 - [[George Africanus]]
 - [[Weekday Cross]]
 - [[Plumptre Hospital]]

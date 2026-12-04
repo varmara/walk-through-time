@@ -37,8 +37,9 @@ The town grew so fast and so badly in these years that it came to have the worst
 - [[Samuel Morley]]
 - plaque: Plaque to George Henry Hurt
 
-## Lace, 1813–1907
+## Lace, 1769–1907
 In 1808 John Heathcoat built a machine that made an exact imitation of pillow lace, a net called bobbinet, and patented it in 1809. In 1816 men believed to be paid by Nottingham lacemakers broke into his factory at Loughborough and destroyed 55 of its lace frames.[^heath]
+- [[The first machine lace, 1769]]
 - [[The Leavers lace machine]]
 - [[Bobbin-net fever, 1824]]
 - [[Thomas Adams]]
