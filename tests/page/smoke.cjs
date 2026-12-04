@@ -265,9 +265,6 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
   for (let i = 0; i < 80 && !(await graphPoints()); i++) await page.waitForTimeout(250);
   check((await graphPoints()) > 10, 'an old graph.html link opens the graph over the map');
 
-  // leaving the site: the page asks the browser for its own "Leave site?" dialog (headless Chrome never shows it,
-  // so the test is that the page asks)
-  check(await page.evaluate(() => { const e = new Event('beforeunload', { cancelable: true }); dispatchEvent(e); return e.defaultPrevented; }), 'leaving the site asks first');
   check(!errors.length, 'no errors' + (errors.length ? ': ' + [...new Set(errors)].slice(0, 5).join(' | ') : ''));
   await browser.close();
   if (failures.length) { console.log(`\n${failures.length} failed`); process.exit(1); }

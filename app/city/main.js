@@ -297,19 +297,6 @@ function backLayer(depth){
 }
 addEventListener('hashchange', syncGraph);
 
-// Leaving the site (the phone's Back past the page's first entry, closing the tab on a computer): the browser's own
-// "Leave site?" dialog, its words not ours. Chrome asks only once the page has been tapped. Not for a link
-// followed (a source, the old graph address): that leaving is meant.
-let followingLink = false;
-addEventListener('click', e => {
-  const a = e.target.closest && e.target.closest('a[href]');
-  if (a && !a.getAttribute('href').startsWith('#') && a.target !== '_blank' && !e.defaultPrevented) followingLink = true;
-});
-addEventListener('beforeunload', e => {
-  if (followingLink) { followingLink = false; return; }
-  e.preventDefault(); e.returnValue = '';
-});
-
 // The map's first view complete (it reports idle: every tile it asked for is in), or 20 s on, for a map kept moving
 const settled = () => new Promise(ok => { const t = setTimeout(ok, 20000); S.map.once('idle', () => { clearTimeout(t); ok(); }); });
 
