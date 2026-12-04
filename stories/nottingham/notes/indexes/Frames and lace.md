@@ -43,7 +43,6 @@ In 1808 John Heathcoat built a machine that made an exact imitation of pillow la
 - [[The Leavers lace machine]]
 - [[Bobbin-net fever]]
 - [[Thomas Adams]]
-- [[Thomas Chambers Hine]]
 - [[Adams Building]]
 - plaque: Site of Swiss Mills
 - [[Harrington Mill]]
