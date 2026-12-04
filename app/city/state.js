@@ -41,7 +41,7 @@ export function layerOpen(name){
   const top = st[st.length - 1];
   if (top && !top.open) { top.name = name; top.open = true; return; }
   st.push({ name, open: true });
-  tapped = false;
+  tapped = 0;
   history.pushState({ layer: st.length }, '', location.href);
 }
 // A card of the open thread come to by the reader (an arrow, a swipe, a pin, a row of the contents): an entry of its
@@ -54,15 +54,16 @@ export function layerCard(k){
   // Chrome lets each tap (not a swipe) add one entry that Back stops at; one added without a tap since the last is
   // skipped by Back. So a card come to by swiping, with no tap since the last entry, takes over the top card's entry:
   // a run of swipes is one step back.
-  if (!tapped) { if (top.name === 'card') top.k = k; return; }
-  tapped = false;
+  if (!tappedNow()) { if (top.name === 'card') top.k = k; return; }
+  tapped = 0;
   st.push({ name: 'card', k, open: true });
   history.pushState({ layer: st.length }, '', location.href);
 }
-// a tap, a click or a key since the last entry added (a swipe ends in pointercancel, not pointerup: it does not count)
-let tapped = false;
-for (const ev of ['pointerup', 'keydown']) addEventListener(ev, e => { if (ev !== 'pointerup' || e.pointerType !== 'mouse') tapped = true; }, true);
-addEventListener('mousedown', () => { tapped = true; }, true);
+// A tap or a key since the last entry added, and lately (Chrome's own mark of a tap lasts a few seconds). A click
+// is the tap: a fast swipe can end in pointerup with no click, and Chrome does not count it.
+let tapped = 0;
+const tappedNow = () => tapped && performance.now() - tapped < 4000;
+for (const ev of ['click', 'keydown']) addEventListener(ev, () => { tapped = performance.now(); }, true);
 export function layerClosed(name){
   const e = [...S.backStack].reverse().find(x => x.name === name && x.open);
   if (e) e.open = false;
