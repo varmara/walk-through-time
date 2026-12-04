@@ -8,7 +8,7 @@ at:
 names: no
 note: "on North Sherwood Street; the exact site is not known"
 see:
-  - "[[Scotholme springs, 1830]]"
+  - "[[Scotholme springs]]"
 ---
 
 The Nottingham New Waterworks Company built its works here to serve the north-east of the town, and they began work

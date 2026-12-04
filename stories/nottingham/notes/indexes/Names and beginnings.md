@@ -25,7 +25,7 @@ Most places in England still bear Old English names, and many of them hold the n
 
 ## The Danes, 868–924
 From 877 Danish armies settled the East Midlands, each round a fortified town: Derby, Leicester, Lincoln, Nottingham and Stamford, the Five Boroughs.[^five] They left names of their own, such as -by for a village and -thorpe for an outlying farm,[^norse] and in Nottingham the streets called -gate, from the Old Norse gata, a road: Barker Gate, Castle Gate, Fisher Gate.[^gata]
-- [[The Danes in Nottingham, 868]]
+- [[The Danes in Nottingham]]
 - [[A fort at the bridge]]
 
 ## Domesday Book, 1086

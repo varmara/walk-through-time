@@ -31,7 +31,7 @@ From the late 1860s Wilford changed rapidly. A colliery was opened, a toll bridg
 - [[The old Manor House]]
 - [[Village to suburb]]
 - [[Wilford Suspension Bridge]]
-- [[The Dorothy Boot Homes, 1908]]
+- [[The Dorothy Boot Homes]]
 - [[Wilford Power Station]]
 
 ## Sportsmen of Wilford

@@ -23,8 +23,8 @@ In 1449 the town became a county corporate, governing itself.[^1449]
 
 ## Food riots, 1766–1792
 Food riots were a familiar part of 18th-century life. In 1766 poor harvests had pushed up the price of grain, and when it began to be shipped abroad that August, riots broke out across England.[^food]
-- [[The cheese riot, 1766]]
-- [[The meat riot, 1792]]
+- [[The cheese riot]]
+- [[The meat riot]]
 
 ## From market to shop, 1849–1972
 Shops of one name in many towns, the chains, began in the railway age: W. H. Smith opened its first station bookstalls in 1848.[^chain]

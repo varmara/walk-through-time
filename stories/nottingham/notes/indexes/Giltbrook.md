@@ -10,4 +10,4 @@ Giltbrook, named after the stream that runs through it, lies in the Erewash vall
 
 - [[Gylden Broc]]
 - [[Forty Bridges]]
-- [[The Pentrich rising, 1817]]
+- [[The Pentrich rising]]

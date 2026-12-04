@@ -8,7 +8,7 @@ at:
   - https://www.openstreetmap.org/way/1244713923
 names: no
 see:
-  - "[[The crush at Saville's hanging, 1844]]"
+  - "[[The crush at Saville's hanging]]"
 note: "on the main block (Standard Court) and Waterhouse's round Jubilee Wing"
 ---
 

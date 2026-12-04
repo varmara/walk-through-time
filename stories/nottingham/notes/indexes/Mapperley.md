@@ -11,7 +11,7 @@ Mapperley takes its name from Thomas Mapurley, a 14th-century official. The high
 - [[Thomas Mapurley]]
 - [[Mapperley Hall and the Wrights]]
 - [[Coppice Hospital]]
-- [[The Battle of Mapperley Hills, 1842]]
+- [[The Battle of Mapperley Hills]]
 - [[Mapperley bricks]]
 - [[St Jude's, Mapperley]]
 - [[Mapperley Hospital]]

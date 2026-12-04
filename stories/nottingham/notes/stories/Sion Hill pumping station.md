@@ -6,7 +6,7 @@ check: 1850 | Sion Hill | Ropewalk | 1880 | General Cemetery
 at:
   - https://www.openstreetmap.org/way/100214085
 see:
-  - "[[Bagthorpe works, 1857]]"
+  - "[[Bagthorpe works]]"
 ---
 
 In 1850 the Nottingham Waterworks Company built this pumping station on the Ropewalk, in red brick and Gothic style

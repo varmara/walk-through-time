@@ -15,7 +15,7 @@ By 1241 Nottingham's Hospital of St John the Baptist had a rule of life for its 
 ## Naming the birds and fishes, 1662–1686
 In the 1660s Francis Willughby of Wollaton and his friend John Ray set out to describe and order every bird and fish they could find; Ray finished both books after Willughby's death.[^wil]
 - [[Francis Willughby]]
-- [[Cassandra at Wollaton, 1687]]
+- [[Cassandra at Wollaton]]
 
 ## Learning and healing, 1752–1821
 Hospitals of this time were voluntary: they were paid for by subscriptions, gifts and fundraising. By the middle of the 18th century there were six in London.[^vol]
@@ -30,28 +30,28 @@ From 1821 mechanics' institutes taught working men science and technical subject
 
 ## Water companies, 1696–1880
 Cholera reached Britain in October 1831. The epidemic led in time to the Public Health Act of 1848.[^cholera] In 1845 the town's three water companies merged into one, the Nottingham Waterworks Company, with Thomas Hawksley as its engineer.[^cw]
-- [[The waterwheel on the Leen, 1696]]
-- [[Town pumps and higglers, 1815]]
-- [[The Northern Waterworks, 1824]]
-- [[Scotholme springs, 1830]]
+- [[The waterwheel on the Leen]]
+- [[Town pumps and higglers]]
+- [[The Northern Waterworks]]
+- [[Scotholme springs]]
 - [[Thomas Hawksley]]
-- [[The Trent Bridge waterworks, 1831]]
+- [[The Trent Bridge waterworks]]
 - [[Cholera, 1832]]
 - [[Charles Blacker Vignoles]]
 - [[Sion Hill pumping station]]
-- [[Belle Vue reservoir, 1851]]
-- [[Bagthorpe works, 1857]]
+- [[Belle Vue reservoir]]
+- [[Bagthorpe works]]
 - [[Bestwood Pumping Station]]
 
 ## The Corporation's water, 1880–1974
 In 1880 the Corporation took over the water supply; in 1974 it passed to the new Severn Trent Water Authority.[^cw]
 - [[Marriott Ogle Tarbotton]]
-- [[Stoke Bardolph sewage farm, 1880]]
+- [[Stoke Bardolph sewage farm]]
 - [[Papplewick Pumping Station]]
-- [[Burton Joyce boreholes, 1898]]
-- [[Castle Works, 1900]]
+- [[Burton Joyce boreholes]]
+- [[Castle Works]]
 - [[Wilford Suspension Bridge]]
-- [[Water from the Derwent, 1917]]
+- [[Water from the Derwent]]
 - [[Swingate Water Tower]]
 
 ## Hospitals and asylums, 1857–1880
@@ -74,14 +74,14 @@ From 11 August 1876 the Medical Act let every British medical authority license 
 
 ## Discoveries, 1944–2019
 Alexander Fleming found penicillin in 1928; Howard Florey and Ernst Chain's team at Oxford made it into a medicine, and the three shared the Nobel Prize in 1945. During the war it became an important part of the Allied effort, saving thousands of lives.[^pen]
-- [[Penicillin at Daleside Road, 1944]]
+- [[Penicillin at Daleside Road]]
 - [[Boots' research houses, West Bridgford]]
 - [[Mary Kendrick]]
 - [[Ibuprofen]]
 - [[The MRI scanner]]
 - [[Queen's Medical Centre]]
 - [[Sir Peter Mansfield Bridge]]
-- [[A brain scanner you can wear, 2018]]
+- [[A brain scanner you can wear]]
 - [[Dr Stewart Adams Bridge]]
 
 [^wil]: https://en.wikipedia.org/wiki/Francis_Willughby — title: Francis Willughby — check: John Ray | Ornithologiae | Historia Piscium

@@ -14,7 +14,7 @@ Long before any bridge, people crossed where the river ran shallow. The Trent is
 
 ## A bridge against the Danes, 868–924
 Edward the Elder of Wessex ended Danish rule in Nottingham with an assault in the summer of 918.[^five]
-- [[The Danes in Nottingham, 868]]
+- [[The Danes in Nottingham]]
 - [[A fort at the bridge]]
 
 ## The medieval bridge, 1156–1683

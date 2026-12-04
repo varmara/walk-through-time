@@ -13,30 +13,30 @@ William the Conqueror's castle of 1068 was first of timber; Henry II rebuilt it 
 - [[Nottingham Castle]]
 - [[The town burned, 1140]]
 - [[The middle bailey wall]]
-- [[Earl Ferrers sacks the town, 1174]]
-- [[Richard I's siege, 1194]]
+- [[Earl Ferrers sacks the town]]
+- [[Richard I's siege]]
 
 ## King John and the barons
 As king, John came back to Nottingham with his army in 1212. His son Henry III ordered the outer bailey, still a timber palisade, rebuilt in stone from 1252,[^tlc] and in the barons' war of the 1260s the castle changed hands.
-- [[The Welsh hostages, 1212]]
+- [[The Welsh hostages]]
 - [[Statue of Robin Hood]]
-- [[The Barons' War, 1264]]
+- [[The Barons' War]]
 - [[A royal hunting park]]
 
 ## The king's council
 Under Edward III and Richard II the castle was often where the king's council met, and where his enemies were held. Edward III added a new tower and prison in 1365, and Richard II held parliaments in Nottingham in 1386, 1394 and 1397.[^tlc]
 - [[Mortimer's Hole]]
 - [[The great council of 1336]]
-- [[Peter de la Mare imprisoned, 1376]]
-- [[The judges' questions, 1387]]
-- [[London's mayor at the castle, 1392]]
-- [[Joan of Navarre at the castle, 1403]]
+- [[Peter de la Mare imprisoned]]
+- [[The judges' questions]]
+- [[London's mayor at the castle]]
+- [[Joan of Navarre at the castle]]
 
 ## The Wars of the Roses and the Tudors
 In the Wars of the Roses the castle became a royal stronghold again, for Edward IV, Richard III and Henry VII. The Tudors still came, Henry VIII in 1511 and 1523, but they let it decay.[^tlc]
-- [[Edward IV's tower, 1476]]
-- [[Richard III's castle of care, 1484]]
-- [[Henry VII before Stoke, 1487]]
+- [[Edward IV's tower]]
+- [[Richard III's castle of care]]
+- [[Henry VII before Stoke]]
 - [[The castle in decay]]
 
 ## The castle given away
@@ -47,24 +47,24 @@ The Stuart kings no longer lived in the castle. James I stayed at Thurland Hall 
 ## The Civil War, 1642–1651
 The war grew out of a long struggle between the monarchy and Parliament for political and religious control. When the fighting began in August 1642, Charles left York for Nottingham, close to the Royalist Midlands.[^ecw]
 - 1642: [[Charles I]]
-- [[Charles I raised his standard, 1642]]
+- [[Charles I raised his standard]]
 - 1642: [[Henry Ireton]]
 - 1643: [[John Hutchinson]]
 - [[Hutchinson's garrison]]
 - 1643: [[St Nicholas' Church]]
 - [[Royalist raids on Nottingham]]
-- [[The castle pulled down, 1651]]
+- [[The castle pulled down]]
 - [[Lucy Hutchinson]]
 
 ## Building the mansion
 William Cavendish had fought for the King and gone into exile. At the Restoration he came home and won back most of his estates, and in 1665 he was made Duke of Newcastle.[^cav] He began a mansion on the castle rock in 1674, and his son finished it in 1679.[^park]
 - [[The castle's deer park]]
 - 1670s: [[Nottingham Castle]]
-- [[Princess Anne at Nottingham, 1688]]
+- [[Princess Anne at Nottingham]]
 
 ## The empty mansion
 The dukes soon lived elsewhere. In 1799 the Duchess began to think of selling the castle and park, and from 1807 land on Standard Hill was sold for houses.[^park]
-- [[The mansion let and left, 1750]]
+- [[The mansion let and left]]
 - [[The castle burned, 1831]]
 
 ## The castle museum

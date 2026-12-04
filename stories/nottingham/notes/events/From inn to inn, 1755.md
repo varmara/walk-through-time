@@ -9,7 +9,7 @@ at:
 names: no
 note: "facts only, from Lane's Masonic Records and the National Archives' catalogue of the Museum of Freemasonry; the pin is the Masonic Hall, where the lodge came to meet in 1881"
 see:
-  - "[[The Warren Lodge, 1802]]"
+  - "[[The Warren Lodge]]"
 ---
 
 For more than a century Nottingham's Freemasons had no hall of their own. One lodge, meeting in the town from 1755,

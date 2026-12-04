@@ -10,7 +10,7 @@ Holme Pierrepont, on the flat land along the Trent east of the city, was held by
 
 - [[The Pierreponts]]
 - [[Holme Pierrepont Hall]]
-- [[The Earl of Kingston's death, 1643]]
+- [[The Earl of Kingston's death]]
 - [[The lost church of Adbolton]]
 - [[St Edmund's, Holme Pierrepont]]
 - [[The power station that was not built]]

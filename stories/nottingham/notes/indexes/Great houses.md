@@ -16,7 +16,7 @@ The Willoughbys grew rich on Wollaton's coal. Thomas Willoughby was made Baron M
 - [[Francis Willughby]]
 - [[Cassandra Willoughby]]
 - [[The Camellia House]]
-- [[The rioters at Wollaton, 1831]]
+- [[The rioters at Wollaton]]
 
 ## The Cliftons of Clifton
 The Cliftons held Clifton from the late 13th century until 1958, when the hall and the last of the estate were sold, ending some 700 years.[^cliftonhall]
@@ -32,7 +32,7 @@ The Pierreponts lived at Holme from around 1280. They became Dukes of Kingston i
 
 ## Thrumpton
 Thrumpton passed from the Pigots to the Emertons and the Wescombs, then in 1843 to the Byrons, who kept it for a hundred years; the Seymours have owned it since 1949.[^thrumpton]
-- [[The Babington Plot, 1586]]
+- [[The Babington Plot]]
 - [[Thrumpton Hall]]
 - [[The staircase]]
 - [[An estate village]]
@@ -49,7 +49,7 @@ The 1st Duke of Newcastle bought the ruined castle and its deer park in 1663. Th
 Millicent Musters won the West Bridgford estate at cards from the Marquess of Dorchester about 1675, and her family built Bridgford Hall a century later;[^bwt] they set strict rules when they let the estate be built on.[^bridgford]
 - [[Won at cards]]
 - [[Bridgford Hall]]
-- [[Bridgford Park, 1923]]
+- [[Bridgford Park]]
 
 ## Halls north of the city
 Smaller country houses rose on the edge of the town; after the Industrial Revolution newly rich industrialists and bankers built mansions of their own.[^country]

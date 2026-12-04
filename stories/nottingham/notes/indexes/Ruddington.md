@@ -17,4 +17,4 @@ Ruddington was a village of framework knitters south of the city, and its worksh
 - [[The Parkers' yard]]
 - [[The hall at war, 1940]]
 - [[Easthorpe House]]
-- [[Saved from the car park, 1971]]
+- [[Saved from the car park]]

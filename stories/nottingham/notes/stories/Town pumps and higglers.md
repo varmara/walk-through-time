@@ -9,7 +9,7 @@ at:
 names: no
 note: "the pump stood opposite the south end of Sheep Lane, now Market Street; facts only, in our own words"
 see:
-  - "[[The waterwheel on the Leen, 1696]]"
+  - "[[The waterwheel on the Leen]]"
 ---
 
 In the 18th century the town drew its water from perhaps two dozen public wells, several of them in churchyards that

@@ -12,7 +12,7 @@ Nottingham's first public park, the Arboretum, opened on 11 May 1852 on land set
 - [[Statue of Feargus O'Connor]]
 - [[The Arboretum war memorial]]
 - [[Statue of Robert Juckes Clifton]]
-- [[The Boer War memorial, 1903]]
+- [[The Boer War memorial]]
 - [[Statue of Queen Victoria]]
 
 ## Between the wars, 1921–1929
@@ -29,8 +29,8 @@ After the Second World War the city stopped raising statues to its MPs and soldi
 
 ## Honouring women, 2019–2026
 Fewer than one in twenty of Britain's sculptures show a woman who was not royal.[^njm]
-- [[Florence Paton's sculpture, 2019]]
-- [[Standing in This Place, 2025]]
+- [[Florence Paton's sculpture]]
+- [[Standing in This Place]]
 - [[Maid Marian, 2026]]
 
 [^arb]: https://en.wikipedia.org/wiki/Nottingham_Arboretum — title: Nottingham Arboretum — check: 11 May 1852 | first designated public park | Inclosure Act 1845

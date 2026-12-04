@@ -9,7 +9,7 @@ at:
   - https://www.openstreetmap.org/way/16459858
 names: no
 see:
-  - "[[Joan of Navarre at the castle, 1403]]"
+  - "[[Joan of Navarre at the castle]]"
 note: "on the mansion that stands on the castle's site; Edward IV's tower is gone"
 ---
 

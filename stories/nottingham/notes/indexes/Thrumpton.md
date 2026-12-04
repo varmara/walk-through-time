@@ -9,7 +9,7 @@ sort: as listed
 Thrumpton is a small estate village on the Trent. Its hall was built by the Pigot family in the early 17th century, and later owners built much of the village. The estate has passed through several families, including the Byrons.
 
 - [[All Saints Church]]
-- [[The Babington Plot, 1586]]
+- [[The Babington Plot]]
 - [[Thrumpton Hall]]
 - [[The staircase]]
 - [[An estate village]]

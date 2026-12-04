@@ -9,7 +9,7 @@ at:
 names: no
 note: "facts only, from the Date-Book (out of copyright); the pin is the Market Place, where the Shambles stood"
 see:
-  - "[[The cheese riot, 1766]]"
+  - "[[The cheese riot]]"
   - "[[Old Market Square]]"
 ---
 

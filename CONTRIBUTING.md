@@ -72,8 +72,10 @@ Rules, checked by step `s04_curated` every time the pipeline runs:
   or a building that is gone. Otherwise the article's coordinates can land it on whatever house or shop stands
   there now, and that building takes the story's name.
 - **A pin whose place is not known exactly ends with `, approximate`** (or `, ~300 m` for another radius): the map
-  draws a pale halo of that size (200 m by default) round it, and its card says "place approximate, within about
-  200 m", so the text need not say so.
+  draws a pale halo of that size (200 m by default) round it, its card says "approx. place" and its About page
+  "Approx., ±200 m", so the text need not say so.
+- **A story's name carries a year only when it is unclear without one** ("Cholera, 1832", "The election riot,
+  1865"): its date already stands beside it in a chapter's list and on its card.
 - **A `year` is about the building standing there today** (built, rebuilt or opened), not an earlier building on
   the site. Its digits must appear in the article, and it becomes a date source.
 - **Stories are short and plain:** one or two sentences, what happened and when. Name legends as legends.
@@ -204,7 +206,7 @@ its order is the telling, not a list:
 ```markdown
 ## The Civil War
 In August 1642 Charles I raised his standard outside the castle. Parliament then held it …
-- [[Charles I raised his standard, 1642]]
+- [[Charles I raised his standard]]
 ```
 
 ```markdown

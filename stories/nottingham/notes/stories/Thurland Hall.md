@@ -7,7 +7,7 @@ read: 2026-11-29
 at:
   - https://www.openstreetmap.org/way/193906080
 see:
-  - "[[Charles I raised his standard, 1642]]"
+  - "[[Charles I raised his standard]]"
 note: "facts only; the 1614 visit and the pub are from Wikipedia"
 ---
 

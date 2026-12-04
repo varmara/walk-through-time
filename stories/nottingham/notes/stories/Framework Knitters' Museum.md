@@ -9,7 +9,7 @@ see:
   - "[[The stocking frame]]"
   - "[[The first Luddites]]"
   - "[[The Parkers' yard]]"
-  - "[[Saved from the car park, 1971]]"
+  - "[[Saved from the car park]]"
 ---
 
 Ruddington grew fast in the Industrial Revolution, until it was the largest village of framework knitters in

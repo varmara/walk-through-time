@@ -8,7 +8,7 @@ at:
   - https://www.openstreetmap.org/way/168972879
   - https://www.openstreetmap.org/way/168972875
 see:
-  - "[[The Nottingham Blitz, 1941]]"
+  - "[[The Nottingham Blitz]]"
 note: >-
   Historic England blocks automated requests, so the facts were checked by hand against the list entry on 2026-11-29. The air-raid shelters are from Historic England's educational images (facts only).
 ---

@@ -8,7 +8,7 @@ at:
 names: no
 note: "by today's Scotholme Avenue; the exact site is not known"
 see:
-  - "[[Castle Works, 1900]]"
+  - "[[Castle Works]]"
 ---
 
 When the River Leen became too dirty to drink, a water company built a reservoir of about an acre here at Scotholme,

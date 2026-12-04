@@ -15,6 +15,7 @@ Writes layers.json, and routes.json and basics.json (GeoJSON features for s07):
   pins    [{x, y, name, layer, group, text, source?, place?}]  places that are not buildings (bridges,
           grounds) and plaques not on a building; layer items refer to them as "p<index>"
 """
+import re
 from .common import city, load, log, save, sources, work
 from .layerdata import AREAS, Collector, grouped, in_date_order, more_of, place_of
 from .layers import LAYERS, Context
@@ -237,6 +238,16 @@ def cross_links(entries, story_layers, persons=()):
         e.pop("_story", None)
 
 
+def told_in(text):
+    """The first year (or century) a story's text tells, as the page's toldIn: "In 1813 …" -> "1813"."""
+    t = str(text or "")
+    if "“" in t:
+        t = t.split("“")[1]
+    found = [(m.start(), m.group(1)) for m in re.finditer(r"(?<![\d,.£$])\b(1[0-9]{3}|20[0-9]{2})\b(?![,.]\d)", t)]
+    found += [(m.start(), m.group(1) + " century") for m in re.finditer(r"\b(\d{1,2}(?:st|nd|rd|th))[ -]century", t, re.I)]
+    return min(found)[1] if found else ""
+
+
 def topic_layers(topics, entries, people, out, buildings, bname, story_layers):
     """The Threads section's layers: each topic's members found where the map has them (stories by heading, people
     by name, plaques by title, buildings by OpenStreetMap id), as items [name, [places], hint] (hint: the story's
@@ -288,8 +299,10 @@ def topic_layers(topics, entries, people, out, buildings, bname, story_layers):
                 item = [hits[0]["name"], list(dict.fromkeys(e["b"] for e in hits)), {"layer": hits[0]["layer"]}]
                 # the story's own date, for a chapter's list before its building's card has loaded (Calvretone,
                 # far out in Calverton, would show no year)
-                if hits[0].get("when"):
-                    item[2]["w"] = hits[0]["when"]
+                # (one with no when: the first year its text tells, as its card does: the Leavers lace machine, 1813)
+                w = hits[0].get("when") or told_in(hits[0].get("story"))
+                if w:
+                    item[2]["w"] = w
             elif kind == "person":
                 hit = persons.get(name.lower())
                 if not hit:

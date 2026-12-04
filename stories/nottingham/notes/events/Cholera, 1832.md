@@ -9,7 +9,7 @@ at:
 names: no
 note: "a pin on the old town"
 see:
-  - "[[The Trent Bridge waterworks, 1831]]"
+  - "[[The Trent Bridge waterworks]]"
   - "[[Thomas Hawksley]]"
 ---
 

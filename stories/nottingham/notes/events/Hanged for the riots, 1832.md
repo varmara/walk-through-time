@@ -10,7 +10,7 @@ note: "facts only, in our own words; the pin is the Shire Hall, then the County 
 see:
   - "[[The castle burned, 1831]]"
   - "[[Lowe's Silk Mill]]"
-  - "[[Colwick Hall, 1831]]"
+  - "[[Colwick Hall]]"
   - "[[Shire Hall]]"
 ---
 

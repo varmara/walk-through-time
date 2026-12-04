@@ -7,7 +7,7 @@ at:
   - St Ann's
 names: no
 see:
-  - "[[The St Ann's riots, 1958]]"
+  - "[[The St Ann's riots]]"
 ---
 
 Clearance of the old houses began in 1930, but the war held it up and New Town lasted until 1970, when its Victorian

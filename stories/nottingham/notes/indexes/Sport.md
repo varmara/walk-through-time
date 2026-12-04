@@ -12,7 +12,7 @@ Cricket was played behind the Trent Bridge Inn from 1838, and the ground became 
 - [[William Clarke]]
 - [[The Trent Bridge Inn]]
 - [[Trent Bridge cricket ground]]
-- [[The first Test, 1899]]
+- [[The first Test]]
 - [[Arthur Shrewsbury]]
 - [[Harold Larwood]]
 - [[Bill Voce]]
@@ -32,7 +32,7 @@ Notts County, founded in 1862, and Nottingham Forest, founded in 1865, are among
 - [[Brian Clough]]
 - [[Forest's European Cups, 1979 and 1980]]
 - [[The oldest professional club]]
-- [[Forest's first FA Cup, 1898]]
+- [[Forest's first FA Cup]]
 - 1978: [[Viv Anderson]]
 - [[Statue of Brian Clough]]
 

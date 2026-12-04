@@ -5,7 +5,7 @@ check: 1838 | Trent Bridge Inn | William Clarke | 1841 | 1899
 at:
   - Trent Bridge cricket ground, 52.936944, -1.132222
 see:
-  - "[[The first Test, 1899]]"
+  - "[[The first Test]]"
   - "[[The Trent Bridge Inn]]"
 ---
 

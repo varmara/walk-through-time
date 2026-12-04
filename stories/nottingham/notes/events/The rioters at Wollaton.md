@@ -11,7 +11,7 @@ note: >-
   Park ties it to the riots, so the story follows that.
 see:
   - "[[The castle burned, 1831]]"
-  - "[[Colwick Hall, 1831]]"
+  - "[[Colwick Hall]]"
 ---
 
 In October 1831, after the Lords threw out the Reform Bill, crowds that had burned the castle went on to other great

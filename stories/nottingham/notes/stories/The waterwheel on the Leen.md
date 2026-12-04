@@ -8,7 +8,7 @@ at:
 names: no
 note: "the reservoir stood by Park Row; the exact site is not known"
 see:
-  - "[[The Trent Bridge waterworks, 1831]]"
+  - "[[The Trent Bridge waterworks]]"
 ---
 
 In 1696 the town's first waterworks company took a lease from the Corporation to raise water from the River Leen with

@@ -9,7 +9,7 @@ at:
   - Boots' research houses, 52.9373, -1.1225, ~150 m
 names: no
 see:
-  - "[[Penicillin at Daleside Road, 1944]]"
+  - "[[Penicillin at Daleside Road]]"
   - "[[Ibuprofen]]"
   - "[[Stewart Adams]]"
 note: "facts only; on the Wishing Well Day Nursery, 2 Oakfields Road, which was part of Boots, and an approximate pin for the research houses, whose sources give no house number"

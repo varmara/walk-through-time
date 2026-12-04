@@ -12,4 +12,4 @@ Gotham is best known for the tales of its 'Wise Men', the fools of Gotham, alrea
 - [[The Wise Men of Gotham]]
 - [[Goat home to Gotham City]]
 - [[Gotham's gypsum]]
-- [[The Gotham tornado, 1984]]
+- [[The Gotham tornado]]

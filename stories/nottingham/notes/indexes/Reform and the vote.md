@@ -15,7 +15,7 @@ The Act that passed in 1832 did away with the 56 smallest boroughs, gave two MPs
 ## The Chartists' MP, 1842–1847
 The property qualifications of 1832 still kept most working men from the vote,[^1832b] and the Chartists wanted it for every man. Nottingham gave them the only MP they ever won.[^chartism]
 - [[Sturge and Walter, 1842]]
-- [[The Battle of Mapperley Hills, 1842]]
+- [[The Battle of Mapperley Hills]]
 - 1847: [[Feargus O'Connor]]
 
 ## A vote for working men, 1865–1867
@@ -25,7 +25,7 @@ Before 1867 about one in seven of the adult men of England and Wales could vote.
 
 ## Three seats, 1884–1885
 The Act of 1884 carried the household vote into the counties, to men such as miners and farm labourers. The next year's Redistribution of Seats Act put most MPs in seats of one member, and divided large towns so that their suburbs were represented apart from their centres.[^1885a]
-- [[Three seats for Nottingham, 1885]]
+- [[Three seats for Nottingham]]
 
 ## Votes for women, 1895–1918
 In 1897 Millicent Fawcett founded the National Union of Women's Suffrage Societies, which pressed MPs by peaceful means. The Women's Social and Political Union, founded by the Pankhursts in 1903, turned militant; its members were the suffragettes.[^suff]

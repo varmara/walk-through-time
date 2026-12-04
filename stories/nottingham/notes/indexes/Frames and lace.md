@@ -24,7 +24,7 @@ In 1769 Richard Arkwright patented a spinning frame that twisted cotton into a s
 The years 1810 to 1812 brought high unemployment and inflation, made worse by the cost of the wars with Napoleon, to a trade in which work was already notoriously precarious.[^hard]
 - [[Frames in the streets, 1779]]
 - [[The first Luddites]]
-- [[A Luddite shot at Bulwell, 1811]]
+- [[A Luddite shot at Bulwell]]
 - [[Framework Knitters' Museum]]
 - 1829: [[The Parkers' yard]]
 - [[Lowe's Silk Mill]]
@@ -33,15 +33,15 @@ The years 1810 to 1812 brought high unemployment and inflation, made worse by th
 The town grew so fast and so badly in these years that it came to have the worst slums in England.[^slums]
 - [[Gloves and bleach]]
 - [[The bleachers of Basford]]
-- [[Hine & Mundella's factory, 1851]]
+- [[Hine & Mundella's factory]]
 - [[Samuel Morley]]
 - plaque: Plaque to George Henry Hurt
 
 ## Lace, 1769–1907
 In 1808 John Heathcoat built a machine that made an exact imitation of pillow lace, a net called bobbinet, and patented it in 1809. In 1816 men believed to be paid by Nottingham lacemakers broke into his factory at Loughborough and destroyed 55 of its lace frames.[^heath]
-- [[The first machine lace, 1769]]
+- [[The first machine lace]]
 - [[The Leavers lace machine]]
-- [[Bobbin-net fever, 1824]]
+- [[Bobbin-net fever]]
 - [[Thomas Adams]]
 - [[Thomas Chambers Hine]]
 - [[Adams Building]]

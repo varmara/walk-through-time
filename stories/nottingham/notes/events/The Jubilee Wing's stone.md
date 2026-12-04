@@ -10,7 +10,7 @@ at:
 names: no
 note: "facts only, in our own words; the pins are the General Hospital's buildings"
 see:
-  - "[[The School of Art's stone, 1863]]"
+  - "[[The School of Art's stone]]"
   - "[[Nottingham General Hospital]]"
 ---
 

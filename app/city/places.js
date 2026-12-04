@@ -106,8 +106,12 @@ export function refreshRulers(){
 // a story's date in a list: the thread's, else its own (not a year the build took from its words: Addensburgh's
 // 1774 is its ferry, not its name)
 function dateOf(c){
-  const t = ready(c.refs) ? told(c.refs[0], S.places.name, c.hint) : {};
-  return c.hint?.when || t.when || c.hint?.w || '';   // (w: the story's own, from the build, for one not loaded yet)
+  if (!ready(c.refs)) return c.hint?.when || c.hint?.w || '';   // (w: the story's own, from the build, for one not loaded yet)
+  // (the card's first date, as a year: "built about 1850" -> "c. 1850")
+  const w = cardWhen(c, S.places).wt.split(' · ')[0];
+  if (/^(c\. )?\d/.test(w) || !w) return w;
+  const m = /(\d+(?:st|nd|rd|th) century|\d{3,4}s?(?: BC)?)/.exec(w);
+  return m ? (/about|c\./i.test(w.slice(0, m.index)) ? 'c. ' : '') + m[1] : w;
 }
 // a chapter's years: those its title ends with ("The Reform riots, 1831"), else its stories'
 function chapterYears(title, cs){
@@ -128,14 +132,10 @@ function span(cs){
   const a = Math.min(...ys), b = Math.max(...ys);
   return a === b ? String(a) : `${a}–${b}`;
 }
-// one story's card, laid out as the thread's page tells it: its name; its date and where it is; who the person was;
-// what it tells, each with its source; the full card (Details), or, in the page view, the way to the map
-function cardHtml(card, n, P){
-  if (card.intro) return introHtml(P, card);
-  const { refs, hint } = card, name = hint?.name || P.name;
-  if (!ready(refs)) return `<div class="pnum">${n}</div><h3>${esc(hint?.name || refName(refs[0]))}</h3><p class="pwait">Loading…</p>`;
-  const ts = refs.map(b => told(b, P.name, hint)), first = ts[0];
-  const title = hint?.name || first.nm || first.at;
+// a story card's date, as its card gives it (the chapter's list shows the same, so a card dated only by its text or
+// its building is dated there too)
+function cardWhen(card, P, ts = card.refs.map(b => told(b, P.name, card.hint))){
+  const { hint } = card, first = ts[0], name = hint?.name || P.name;
   // the thread's date for it, then the story's own when that differs, as the thread's page gives them
   // (St Nicholas': destroyed in 1643, the church standing built by 1678)
   let wt = whenText(first.when, first.made, hint?.when) || toldIn(first.text);
@@ -154,6 +154,17 @@ function cardHtml(card, n, P){
   const life = hint?.person && !hint.when && who?.life;
   if (life) wt = who.life;
   else if (hint?.person && !hint.when && first.layer !== 'people' && !first.who) wt = '';
+  return { wt, who };
+}
+// one story's card, laid out as the thread's page tells it: its name; its date and where it is; who the person was;
+// what it tells, each with its source; the full card (Details), or, in the page view, the way to the map
+function cardHtml(card, n, P){
+  if (card.intro) return introHtml(P, card);
+  const { refs, hint } = card, name = hint?.name || P.name;
+  if (!ready(refs)) return `<div class="pnum">${n}</div><h3>${esc(hint?.name || refName(refs[0]))}</h3><p class="pwait">Loading…</p>`;
+  const ts = refs.map(b => told(b, P.name, hint)), first = ts[0];
+  const title = hint?.name || first.nm || first.at;
+  const { wt, who } = cardWhen(card, P, ts);
   const at = [...new Set(ts.map(x => x.at).filter(a => a && a !== title))];
   const meta = [wt, at.length ? (/^(Plaque|Statue|Memorial)\b/.test(at[0]) ? '' : 'At ') + at.join(', ') : ''].filter(Boolean);
   // a pin not placed exactly (its halo on the map shows how far off; the About page gives the metres)
@@ -195,6 +206,8 @@ function wire(el){
 function fillCard(k){
   const P = S.places; if (!P) return;
   const c = P.cards[k]; if (!c.intro && !ready(c.refs)) return;
+  // (its chapter's list, drawn before it loaded, takes the date its card gives: one dated by its building or person)
+  if (!c.intro) { const d = dateOf(c); if (d) $('pCards').querySelectorAll(`.plist [data-go="${k}"] .pdate`).forEach(x => { if (x.textContent !== d) x.textContent = d; }); }
   if (P.page) { const x = $('pCards').querySelector(`.cstory[data-i="${k}"]`); if (x && x.querySelector('.pwait')) { x.innerHTML = cardHtml(c, c.n, P); wire(x); } return; }
   const el = $('pCards').querySelector(`.pcard[data-i="${k}"]`);
   if (!el || el.dataset.full) return;
@@ -245,6 +258,25 @@ export function showPlaces(name, bs, hints, intro, set, chapters, cites, thread)
     if (h && last && !last.intro && last.hint?.name === h.name && h.ch === last.hint.ch) last.refs.push(b);
     else cards.push({ refs: [b], hint: h });
   });
+  // a person in a thread of several stories goes to their places the thread tells of (Thomas Chambers Hine in Frames
+  // and lace: his Adams Building), not to every place they had a hand in, miles apart, so the flight to their card
+  // stays in the chapter. One whose places the thread does not tell of keeps those within 3 km of the stories either
+  // side, else all
+  if (cards.filter(c => !c.intro).length > 1) {
+    const km = (a, b) => { const [x1, y1] = refCentre(a) || [0, 0], [x2, y2] = refCentre(b) || [0, 0];
+      return Math.hypot((x1 - x2) * 111.3 * Math.cos(y1 * Math.PI / 180), (y1 - y2) * 111.3); };
+    cards.forEach((c, i) => {
+      if (c.intro || !c.hint?.person || c.refs.length < 2) return;
+      const told = new Set(cards.flatMap(o => o === c || o.intro ? [] : o.refs));
+      let mine = c.refs.filter(b => told.has(b));
+      if (!mine.length) {
+        const by = [cards[i - 1], cards[i + 1]].filter(o => o && !o.intro).flatMap(o => o.refs).filter(b => refCentre(b));
+        mine = by.length ? c.refs.filter(b => refCentre(b) && by.some(o => km(b, o) < 3)) : [];
+      }
+      if (mine.length) c.refs = mine;
+    });
+    bs = [...new Set(cards.flatMap(c => c.intro ? [] : c.refs))];
+  }
   let num = 0, open = null;
   cards.forEach(c => { if (!c.intro) { c.n = ++num; if (open) open.n++; } else { c.n = 0; open = c.chapter || null; } });
   // each story in its chapter's colour (pin, number, label); a set without chapters in one

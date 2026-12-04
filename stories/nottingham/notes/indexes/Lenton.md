@@ -19,4 +19,4 @@ Lenton was dominated for over four centuries by its Cluniac priory, founded in a
 - [[The MRI scanner]]
 - [[Queen's Medical Centre]]
 - [[Sir Peter Mansfield Bridge]]
-- [[A brain scanner you can wear, 2018]]
+- [[A brain scanner you can wear]]

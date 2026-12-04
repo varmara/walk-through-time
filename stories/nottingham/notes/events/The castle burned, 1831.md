@@ -7,7 +7,7 @@ at:
   - https://www.openstreetmap.org/way/16459858
 names: no
 see:
-  - "[[Colwick Hall, 1831]]"
+  - "[[Colwick Hall]]"
   - "[[Lowe's Silk Mill]]"
   - "[[Nottingham Castle]]"
 ---
