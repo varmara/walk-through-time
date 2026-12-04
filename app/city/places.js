@@ -156,9 +156,9 @@ function cardHtml(card, n, P){
   else if (hint?.person && !hint.when && first.layer !== 'people' && !first.who) wt = '';
   const at = [...new Set(ts.map(x => x.at).filter(a => a && a !== title))];
   const meta = [wt, at.length ? (/^(Plaque|Statue|Memorial)\b/.test(at[0]) ? '' : 'At ') + at.join(', ') : ''].filter(Boolean);
-  // a pin not placed exactly (its halo on the map)
+  // a pin not placed exactly (its halo on the map shows how far off; the About page gives the metres)
   const ap = ts.find(x => x.approx)?.approx;
-  if (ap) meta.push(`place approximate, within about ${ap} m`);
+  if (ap) meta.push(`approx. place`);
   // its words (several places of one story, as a person's two plaques: each one's words once), and their sources
   const seen = new Set(), texts = ts.filter(x => x.text && !seen.has(x.text) && seen.add(x.text));
   const st = { ...first, text: texts.map(x => x.text).join('\n\n'),
