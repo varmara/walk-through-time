@@ -41,6 +41,7 @@ export function layerOpen(name){
   const top = st[st.length - 1];
   if (top && !top.open) { top.name = name; top.open = true; return; }
   st.push({ name, open: true });
+  tapped = false;
   history.pushState({ layer: st.length }, '', location.href);
 }
 // A card of the open thread come to by the reader (an arrow, a swipe, a pin, a row of the contents): an entry of its
@@ -50,9 +51,18 @@ export function layerCard(k){
   if (S.backTo != null || location.hash === '#graph' || !st.some(x => x.name === 'places' && x.open)) return;
   if (top && !top.open) { Object.assign(top, { name: 'card', k, open: true }); return; }
   if (!top || (top.name !== 'card' && top.name !== 'places')) return;   // (a sheet over the thread: not a card's turn)
+  // Chrome lets each tap (not a swipe) add one entry that Back stops at; one added without a tap since the last is
+  // skipped by Back. So a card come to by swiping, with no tap since the last entry, takes over the top card's entry:
+  // a run of swipes is one step back.
+  if (!tapped) { if (top.name === 'card') top.k = k; return; }
+  tapped = false;
   st.push({ name: 'card', k, open: true });
   history.pushState({ layer: st.length }, '', location.href);
 }
+// a tap, a click or a key since the last entry added (a swipe ends in pointercancel, not pointerup: it does not count)
+let tapped = false;
+for (const ev of ['pointerup', 'keydown']) addEventListener(ev, e => { if (ev !== 'pointerup' || e.pointerType !== 'mouse') tapped = true; }, true);
+addEventListener('mousedown', () => { tapped = true; }, true);
 export function layerClosed(name){
   const e = [...S.backStack].reverse().find(x => x.name === name && x.open);
   if (e) e.open = false;
