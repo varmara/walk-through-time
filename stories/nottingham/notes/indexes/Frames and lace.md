@@ -20,9 +20,11 @@ In 1769 Richard Arkwright patented a spinning frame that twisted cotton into a s
 - [[The Leen cotton mills]]
 - [[Arnot Hill House]]
 
-## Hard times, 1811–1831
+## Hard times, 1779–1831
 The years 1810 to 1812 brought high unemployment and inflation, made worse by the cost of the wars with Napoleon, to a trade in which work was already notoriously precarious.[^hard]
+- [[Frames in the streets, 1779]]
 - [[The first Luddites]]
+- [[A Luddite shot at Bulwell, 1811]]
 - [[Framework Knitters' Museum]]
 - 1829: [[The Parkers' yard]]
 - [[Lowe's Silk Mill]]
@@ -31,13 +33,16 @@ The years 1810 to 1812 brought high unemployment and inflation, made worse by th
 The town grew so fast and so badly in these years that it came to have the worst slums in England.[^slums]
 - [[Gloves and bleach]]
 - [[The bleachers of Basford]]
+- [[Hine & Mundella's factory, 1851]]
 - [[Samuel Morley]]
 - plaque: Plaque to George Henry Hurt
 
 ## Lace, 1813–1907
 In 1808 John Heathcoat built a machine that made an exact imitation of pillow lace, a net called bobbinet, and patented it in 1809. In 1816 men believed to be paid by Nottingham lacemakers broke into his factory at Loughborough and destroyed 55 of its lace frames.[^heath]
 - [[The Leavers lace machine]]
+- [[Bobbin-net fever, 1824]]
 - [[Thomas Adams]]
+- [[Thomas Chambers Hine]]
 - [[Adams Building]]
 - plaque: Site of Swiss Mills
 - [[Harrington Mill]]
@@ -45,8 +50,9 @@ In 1808 John Heathcoat built a machine that made an exact imitation of pillow la
 - [[Long Eaton lace]]
 - [[Frances Bush]]
 
-## Lace remembered, 1969–2009
+## Decline and memory, 1924–2009
 Lace declined as technology changed: by the 1970s fewer than 5,000 people worked in the Lace Market, and many of its factories stood derelict. In 1969 it became the city's first conservation area, and its warehouses have since found new uses.[^lm]
+- [[Lace in decline, 1924]]
 - 1982: [[High Pavement Chapel]]
 - [[Nottingham Contemporary]]
 

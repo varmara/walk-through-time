@@ -17,6 +17,7 @@ The great Market Place was where the town traded, held Goose Fair and gathered f
 - [[Bringing in the May, 1541]]
 - [[The frame-knitting town]]
 - [[The cheese riot, 1766]]
+- [[Frames in the streets, 1779]]
 - [[The meat riot, 1792]]
 - [[The Bell Inn]]
 - [[Malt Cross]]
