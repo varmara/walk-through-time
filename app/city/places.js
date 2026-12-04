@@ -518,6 +518,7 @@ export let scrollTimer;
 $('pCards').addEventListener('scroll', () => {
   if (S.places?.page) return;
   clearTimeout(scrollTimer);
+  if (drag?.on || dragTo != null) return;   // the page moving the cards (a swipe, below): it sets the card itself
   scrollTimer = setTimeout(() => {
     const cs = $('pCards').querySelectorAll('.pcard'); if (cs.length < 2) return;
     const k = Math.round($('pCards').scrollLeft / Math.max(1, cs[1].offsetLeft - cs[0].offsetLeft));
@@ -528,7 +529,7 @@ $('pCards').addEventListener('scroll', () => {
 // scrolling ends a touch in pointercancel, which Chrome does not count as a tap, so a history entry added for the card
 // swiped to would be skipped by the phone's Back (state.js, layerCard). Moved here, it ends in pointerup, a tap: each
 // swipe is a step Back comes back through. Up and down is still the browser's.
-let drag = null;
+let drag = null, dragTo = null, dragWait;
 const pc = $('pCards');
 pc.addEventListener('pointerdown', e => {
   if (e.pointerType === 'mouse' || !S.places || S.places.page) return;
@@ -559,7 +560,9 @@ const endDrag = (e, done) => {
   if (done) { if (dx < -w * 0.18 || d.v < -0.35) k = from + 1; else if (dx > w * 0.18 || d.v > 0.35) k = from - 1; }
   k = Math.max(0, Math.min(S.places.cards.length - 1, k));
   pc.scrollTo({ left: cs[k].offsetLeft - cs[0].offsetLeft, behavior: still() ? 'auto' : 'smooth' });
-  if (done) { tapNow(); setTimeout(() => { if (S.places && k !== S.places.i) setPlace(k); }, 0); }
+  if (done) { tapNow(); if (S.places && k !== S.places.i) setPlace(k); }
+  // the scroll's own settling ignored until it reaches the card (or a moment has passed)
+  dragTo = k; clearTimeout(dragWait); dragWait = setTimeout(() => { dragTo = null; }, 700);
   noClickTill = performance.now() + 350;   // (no click on the card it ends on)
 };
 let noClickTill = 0;

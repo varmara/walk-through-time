@@ -141,7 +141,7 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
     await counterAfter(() => page.click('#pNext'));
     const startAt = await said('#pCount'), depth0 = await page.evaluate(() => history.state && history.state.layer);
     const cdp = await page.context().newCDPSession(page);
-    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 }); if (process.env.SLOW) await cdp.send('Emulation.setCPUThrottlingRate', { rate: 6 });
     const box = await page.$eval('#pCards', el => { const r = el.getBoundingClientRect(); return { y: r.top + Math.min(60, r.height / 2) }; });
     const seen = [];
     for (let i = 0; i < 5; i++) {
@@ -156,7 +156,7 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
     check(new Set(seen).size === 5 && depth5 - depth0 === 5, `five fast swipes, five cards and five steps (${seen.join(', ')}; ${depth0} → ${depth5})`);
     for (let i = 0; i < 5; i++) { await page.evaluate(() => history.back()); await page.waitForTimeout(700); }
     check(!(await page.$eval('#placesbar', el => el.hidden)) && await said('#pCount') === startAt, 'Back five times comes back through them to the card before');
-    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false });
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false }); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
   }
   // a link to a place opens its cards, not a tickbox
   await open('?layer=castle');
