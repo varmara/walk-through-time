@@ -10,6 +10,9 @@ North of the old town lay open fields and common land until the 19th century. As
 
 - [[Nottingham General Hospital]]
 - [[The waterwheel on the Leen, 1696]]
+- [[St John's Hospital]]
+- [[The Jubilee Wing's stone, 1898]]
+- [[The Warren Lodge, 1802]]
 - [[The Northern Waterworks, 1824]]
 - [[Forest Recreation Ground]]
 - [[The Leavers lace machine]]

@@ -10,6 +10,7 @@ The vote was won in steps: by the better-off in 1832,[^1832] by part of the urba
 ## Reform, 1831–1832
 The Act that passed in 1832 did away with the 56 smallest boroughs, gave two MPs each to 22 large towns, and gave the vote in the boroughs to men who paid a yearly rent of £10. The voters of England and Wales rose from about 400,000 to 650,000.[^1832a]
 - [[The castle burned, 1831]]
+- [[Hanged for the riots, 1832]]
 
 ## The Chartists' MP, 1842–1847
 The property qualifications of 1832 still kept most working men from the vote,[^1832b] and the Chartists wanted it for every man. Nottingham gave them the only MP they ever won.[^chartism]
@@ -20,6 +21,7 @@ The property qualifications of 1832 still kept most working men from the vote,[^
 ## A vote for working men, 1865–1867
 Before 1867 about one in seven of the adult men of England and Wales could vote. That year's Act gave the vote to part of the urban working class for the first time, and soon doubled their number.[^1867a]
 - 1865: [[Samuel Morley]]
+- [[The election riot, 1865]]
 
 ## Three seats, 1884–1885
 The Act of 1884 carried the household vote into the counties, to men such as miners and farm labourers. The next year's Redistribution of Seats Act put most MPs in seats of one member, and divided large towns so that their suburbs were represented apart from their centres.[^1885a]

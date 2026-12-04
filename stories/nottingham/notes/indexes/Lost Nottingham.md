@@ -14,9 +14,10 @@ England has more than 3,000 deserted medieval villages. Many were once thought t
 - 1754: [[Crow Close]]
 - 1779: [[The lost church of Flawford]]
 
-## The monks driven out, 1538
+## The monks driven out, 1538–1539
 Between 1536 and 1541 Henry VIII dissolved the monasteries, priories, convents and friaries of England, Wales and Ireland, seized their wealth and sold their property. Thomas Cromwell ran the work, and in 1536 the Pilgrimage of Grace rose against it in Yorkshire and Lincolnshire.[^diss]
 - [[Lenton Priory]]
+- 1539: [[Beauvale Priory]]
 
 ## Riot and railway, 1829–1904
 Riots burned the castle and a mill in 1831. Later in the century the railways took more: Victoria station alone, opened in 1900, needed a 13-acre site and the demolition of some 1,300 houses and 24 pubs.[^vic]

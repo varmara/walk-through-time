@@ -21,6 +21,7 @@ The hill east of the Market Square was the site of the Saxon town, taken by the 
 - [[Weekday Cross]]
 - [[Plumptre Hospital]]
 - [[Shire Hall]]
+- [[Hanged for the riots, 1832]]
 - [[The crush at Saville's hanging, 1844]]
 - [[City of Caves]]
 - [[Broad Marsh]]

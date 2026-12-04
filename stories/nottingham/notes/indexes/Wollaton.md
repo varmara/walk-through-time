@@ -13,6 +13,7 @@ Wollaton was the village of the Willoughby family, who also worked coal here. Th
 - [[St Leonard's, Wollaton]]
 - [[Wollaton dovecote]]
 - [[Wollaton Hall]]
+- [[Cassandra at Wollaton, 1687]]
 - [[Wollaton Wagonway]]
 - [[Francis Willughby]]
 - [[The Camellia House]]

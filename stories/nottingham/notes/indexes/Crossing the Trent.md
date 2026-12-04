@@ -20,6 +20,7 @@ Edward the Elder of Wessex ended Danish rule in Nottingham with an assault in th
 ## The medieval bridge, 1156–1683
 Medieval bridges often had a chapel on or beside them, where a priest said mass for travellers and for the bridge's benefactors. At the Reformation the Acts of 1545 and 1547 that abolished chantries closed them.[^chapel]
 - [[Trent Bridge]]
+- [[St John's Hospital]]
 - [[The old bridge in flood, 1683]]
 
 ## From ferries to bridges, 17th century–1906

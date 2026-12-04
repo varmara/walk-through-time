@@ -7,10 +7,11 @@ sort: as listed
 
 For a century and more, Nottingham's people took to the streets again and again. The town lived by hosiery, settled there after 1730, and later by lace,[^hist] trades in which work was notoriously precarious.[^dom] Few of those workers had a vote: before 1832 only about one Briton in twenty did.[^vote] And the town grew so fast and so badly that it came to have the worst slums in England.[^hist] Each chapter here is one outbreak, set against what lay behind it.
 
-## The cheese riot, 1766
+## Food riots, 1766–1792
 Food riots were a familiar part of 18th-century life, with at least twelve major outbreaks. In 1766 poor harvests had already pushed up the price of grain, and when the first large-scale exports of it began that August, riots broke out across England; eight people were shot dead putting them down.[^food] Nottingham's came at its October fair.
 - [[Goose Fair]]
 - [[The cheese riot, 1766]]
+- [[The meat riot, 1792]]
 
 ## The Luddites, 1811
 Stocking-knitters had taken organised action at times since 1675. The years 1810 to 1812 were hard ones, with high unemployment and inflation, made worse by the cost of the wars with Napoleon. The frame-breakers took their name from Ned Ludd, a probably mythical apprentice said to have smashed two stocking frames in 1779, and wrote as Captain, General or King Ludd.[^ludd]
@@ -28,6 +29,7 @@ Parliament's seats had not been redrawn for population in many decades: some bor
 - [[Colwick Hall, 1831]]
 - [[The rioters at Wollaton, 1831]]
 - [[Lowe's Silk Mill]]
+- [[Hanged for the riots, 1832]]
 
 ## The Chartists, 1842–1847
 The People's Charter of 1838 asked for six reforms, among them a vote for every man over 21, the secret ballot and pay for MPs. The Commons refused to hear its first petition, of 1.3 million signatures, in 1839, and rejected the second, of over three million, in May 1842.[^charter] That summer, after employers had cut wages by up to a quarter in the slump, a general strike spread from Stalybridge and Ashton to Manchester and beyond.[^strike]

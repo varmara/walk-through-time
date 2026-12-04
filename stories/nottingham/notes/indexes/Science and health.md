@@ -9,11 +9,13 @@ A library and a hospital paid for by subscribers, a miller who taught himself ma
 
 ## Almshouses and hospitals, 1241–1392
 By 1241 Nottingham's Hospital of St John the Baptist had a rule of life for its brothers and sisters, laid down by Walter de Grey, Archbishop of York;[^orb] it stood at the corner of today's Parliament Street and Glasshouse Street.[^nhh]
+- [[St John's Hospital]]
 - [[Plumptre Hospital]]
 
 ## Naming the birds and fishes, 1662–1686
 In the 1660s Francis Willughby of Wollaton and his friend John Ray set out to describe and order every bird and fish they could find; Ray finished both books after Willughby's death.[^wil]
 - [[Francis Willughby]]
+- [[Cassandra at Wollaton, 1687]]
 
 ## Learning and healing, 1752–1821
 Hospitals of this time were voluntary: they were paid for by subscriptions, gifts and fundraising. By the middle of the 18th century there were six in London.[^vol]
