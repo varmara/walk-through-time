@@ -13,9 +13,10 @@ see:
   - "[[Trent Bridge]]"
 ---
 
-St John's Hospital stood outside the town wall on the north side, by the road north. Its brothers are first heard of
-in 1202, keeping Trent Bridge in repair and collecting alms for it, and they also cared for the poor and the sick. In
-1241 the Archbishop of York, Walter de Gray, sent them rules: prayers every day, meals in silence, and the house's
-goods and alms to be spent on the poor and infirm. It is the first time sisters are mentioned there. By 1545 there
+St John's Hospital stood outside the town wall on the north side. Its brothers are first heard of in 1202, when they
+were trusted with keeping the great bridge over the Trent in repair, and they collected alms for it; they also cared
+for the poor and the sick. In 1241 Archbishop Gray of York gave them rules: services from daybreak, meals together in
+silence, and the house's goods and alms spent on the poor and infirm. It is the first time sisters are mentioned
+there. By 1545 there
 was no master, no chaplain and no poor left. In 1551 Edward VI gave its property to the town for the upkeep of the
 bridge, and in 1601 its old buildings became a poor-house, and later a house of correction.

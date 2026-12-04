@@ -15,10 +15,10 @@ see:
 ---
 
 When the Duke of St Albans died, the Duke of Portland followed him both as Lord Lieutenant of Nottinghamshire and as
-the county's Provincial Grand Master. In July 1898 he laid the foundation stone of the General Hospital's new wing
-with Masonic honours,[^rcn] the first such ceremony in Nottingham since the School of Art's stone in 1863. The wing,
-built to mark Queen Victoria's Diamond Jubilee, was designed by Alfred Waterhouse with round wards, and opened in
-1900.[^wp]
+the county's Provincial Grand Master. In 1898 he laid the foundation stone of the General Hospital's new wing with
+Masonic honours;[^rcn] the last Masonic stone-laying in Nottingham itself had been the School of Art's, in 1863. The
+Jubilee Wing, planned in the year of Queen Victoria's Diamond Jubilee, was designed by Alfred Waterhouse with round
+wards, and opened in 1900.[^wp]
 
-[^rcn]: https://rcnarchive.rcn.org.uk/volumes/21/Volume%2021%20Page%2073 — title: The Nursing Record, 23 July 1898 (RCN archive) — read: 2026-12-04
+[^rcn]: https://rcnarchive.rcn.org.uk/volumes/21/Volume%2021%20Page%2073 — title: The Nursing Record, July 1898 (RCN archive) — read: 2026-12-04
 [^wp]: https://en.wikipedia.org/wiki/Nottingham_General_Hospital — title: Nottingham General Hospital — check: Jubilee Wing | Alfred Waterhouse | circular | 1900
