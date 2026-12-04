@@ -1,7 +1,7 @@
 // Walk Through Time, city page: Places: a thread, a place or a person with several buildings, as numbered pins and
 // cards that swipe sideways one at a time, or the same cards one under another as a page.
 import { $, RIGHT_COLUMN, citedText, dateText, esc, flightPace, sheetSpace, wide, whenText } from './util.js';
-import { S, armBack } from './state.js';
+import { S, layerCard, layerClosed, layerOpen } from './state.js';
 import { fstate, isB, isThread, loadCard, loadSet, parseRef, refCentre, refOf, storyFor, tiled } from './data.js';
 import { groundAt, paintBuildings } from './map.js';
 import { closeSheet } from './sheet.js';
@@ -273,7 +273,8 @@ export function showPlaces(name, bs, hints, intro, set, chapters, cites, thread)
       properties:{ approx: refOf(b).properties.approx }, geometry:{ type:'Point', coordinates: refCentre(b) } }))) });
   $('pName').textContent = name;
   strip(P);
-  $('placesbar').hidden = false; $('timebar').hidden = true; armBack();
+  $('placesbar').hidden = false; $('timebar').hidden = true;
+  layerClosed('contents'); layerOpen('places');
   $('placesbar').classList.remove('page'); $('pPage').setAttribute('aria-pressed', 'false');
   $('pCards').scrollLeft = 0;
   setPlace(0, false);
@@ -370,8 +371,8 @@ export function pageView(on){
   $('placesbar').classList.toggle('page', on);
   $('pPage').setAttribute('aria-pressed', String(on));
   $('pPage').title = on ? 'Back to the cards' : 'Contents';
-  if (on) { P.open = P.open || new Set(); loadAround(0); contents(P); $('pCards').scrollTop = 0; }
-  else { strip(P); goToCard(P.i, false); }
+  if (on) { P.open = P.open || new Set(); loadAround(0); contents(P); $('pCards').scrollTop = 0; layerOpen('contents'); }
+  else { strip(P); goToCard(P.i, false); layerClosed('contents'); }
 }
 function contents(P){
   const groups = [];                       // [{ chapter card index or -1, its cards }]
@@ -476,6 +477,8 @@ export function setPlace(k, fly = true){
   const P = S.places; if (!P) return;
   const from = P.i;
   P.i = k;
+  if (k !== from) layerCard(k);
+  if (S.backTo === k) S.backTo = null;
   const c = P.cards[k], n = P.cards.filter(x => !x.intro).length;
   // short, so the title keeps the bar's width ("3/39"); the words for a screen reader
   const said = c.intro ? (c.chapter ? `Chapter ${c.chapter.j} of ${c.chapter.m}` : `${n} ${n === 1 ? 'story' : 'stories'}`) : `${numOf(P, k)} of ${n}`;
@@ -534,6 +537,7 @@ export function clearPlaces(showTime){
   if (S.places) S.places.bs.filter(isB).forEach(b => fstate(b, { hl:false }));
   if (S.selectedId != null) { fstate(S.selectedId, { sel:false }); S.selectedId = null; }
   S.places = null;
+  layerClosed('contents'); layerClosed('places');
   if (S.applyLayers) S.applyLayers(); else if (S.map) paintBuildings();
   if (S.map && S.map.getSource('places')) S.map.getSource('places').setData({ type:'FeatureCollection', features:[] });
   S.map?.getSource('approx')?.setData({ type:'FeatureCollection', features:[] });

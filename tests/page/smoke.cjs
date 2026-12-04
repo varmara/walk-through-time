@@ -120,12 +120,20 @@ const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (
     const back = await page.$(`#pCards .crow[data-go="${k2}"], #pCards .cstory[data-i="${k2}"] [data-map]`);
     if (back) { await counterAfter(() => back.click()); }
     check(!(await page.$eval('#placesbar', el => el.classList.contains('page'))) && await said('#pCount') === `2 of ${n}`, '"Show on the map" goes back to its card');
-    // the phone's Back: the contents closed first, then the thread, and the page stays
+    // the phone's Back: a sheet over the thread closed first, then the contents, then each card back, then the thread
+    // (each added its own entry when tapped open; none is added while Back is handled: Chrome on Android skips those)
+    await page.click('#bMap'); await page.waitForTimeout(400);
+    await page.evaluate(() => history.back()); await page.waitForTimeout(500);
+    check(await page.$eval('#sheet', el => el.hidden) && !(await page.$eval('#placesbar', el => el.hidden)), 'Back closes a sheet over the thread, the thread still open');
     await page.click('#pPage'); await page.waitForTimeout(300);
     await page.evaluate(() => history.back()); await page.waitForTimeout(500);
     check(!(await page.$eval('#placesbar', el => el.hidden || el.classList.contains('page'))), 'Back closes the contents, the thread still open');
-    await page.evaluate(() => history.back()); await page.waitForTimeout(500);
-    check(await page.$eval('#placesbar', el => el.hidden) && !!(await page.$('#map')), 'Back again closes the thread and stays on the map');
+    // then each card visited, back to the one before, and at last the thread closed, the map still there
+    const at = await said('#pCount');
+    await page.evaluate(() => history.back()); await page.waitForTimeout(1500);
+    check(!(await page.$eval('#placesbar', el => el.hidden)) && await said('#pCount') !== at, 'Back goes to the card before');
+    for (let i = 0; i < 30 && !(await page.$eval('#placesbar', el => el.hidden)); i++) { await page.evaluate(() => history.back()); await page.waitForTimeout(700); }
+    check(await page.$eval('#placesbar', el => el.hidden) && !!(await page.$('#map')), 'Back from the first card closes the thread and stays on the map');
   }
   // a link to a place opens its cards, not a tickbox
   await open('?layer=castle');

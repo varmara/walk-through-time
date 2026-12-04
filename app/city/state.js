@@ -27,13 +27,33 @@ export const S = {
   osmIds: null,          // OpenStreetMap id of every building, loaded for links that name one
 };
 
-// The phone's Back closes what is open (a card's sheet, a thread's contents, the thread) before it leaves the page:
-// while any of them is open there is one history entry of the page's own ({ layer: 1 }) to come back from. Pressed,
-// main.js closes the top one and, if something is still open, puts the entry back.
-export function armBack(){
-  // (an entry of its own already, or places opened from the graph: there Back returns to the graph)
-  if (history.state && (history.state.layer || history.state.link)) return;
+// The phone's Back closes what is open (a card's sheet, a thread's contents, the thread) before it leaves the page.
+// Each layer, and each card of a thread, come to by a tap, adds one history entry ({ layer: n }) at that moment: Chrome on Android skips entries a
+// page adds without a tap, so none is ever added while Back is handled (main.js closes the popped layers). A layer
+// closed by its own button leaves its entry, marked closed: the next layer opened takes it over, and Back past it
+// goes on to the one below.
+S.backStack = [];        // [{ name, open, k }], entry j is history state { layer: j + 1 }; k: a card's number in the thread
+export function layerOpen(name){
+  const st = S.backStack;
   if (location.hash === '#graph') return;
-  history.pushState({ layer: 1 }, '', location.href);
-  S.backArmed = true;
+  if (!st.length && history.state && history.state.link) return;   // places opened from the graph: Back returns to it
+  if (st.some(x => x.name === name && x.open)) return;
+  const top = st[st.length - 1];
+  if (top && !top.open) { top.name = name; top.open = true; return; }
+  st.push({ name, open: true });
+  history.pushState({ layer: st.length }, '', location.href);
+}
+// A card of the open thread come to by the reader (an arrow, a swipe, a pin, a row of the contents): an entry of its
+// own, so Back goes to the card before. Not while Back itself is moving the cards (S.backTo: the card it goes to).
+export function layerCard(k){
+  const st = S.backStack, top = st[st.length - 1];
+  if (S.backTo != null || location.hash === '#graph' || !st.some(x => x.name === 'places' && x.open)) return;
+  if (top && !top.open) { Object.assign(top, { name: 'card', k, open: true }); return; }
+  if (!top || (top.name !== 'card' && top.name !== 'places')) return;   // (a sheet over the thread: not a card's turn)
+  st.push({ name: 'card', k, open: true });
+  history.pushState({ layer: st.length }, '', location.href);
+}
+export function layerClosed(name){
+  const e = [...S.backStack].reverse().find(x => x.name === name && x.open);
+  if (e) e.open = false;
 }

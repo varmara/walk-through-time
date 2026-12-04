@@ -9,7 +9,7 @@ import './cards.js';
 import './places.js';
 import { openAt, watchPresses } from './pick.js';
 import { $, CITY_ID, fetchData, fetchJSON, progress, setPeriods } from './util.js';
-import { S, armBack } from './state.js';
+import { S } from './state.js';
 import { areaOf, byOsm, cardFileOf, fromIndex, isStorySet, loadCard, loadCardFile, parseRef, pinOf, refOf, saveActive, tiled } from './data.js';
 import { drawMap } from './map.js';
 import { stopPlay, updateYear } from './timebar.js';
@@ -262,19 +262,38 @@ $('bGraph').addEventListener('click', e => {
 addEventListener('popstate', e => {
   syncGraph();
   if (!graphWanted() && e.state && e.state.link) mapDone.then(() => openLink(new URLSearchParams(location.search)));   // Forward
-  if (graphWanted() || (e.state && (e.state.layer || e.state.link))) return;
-  backLayer();
+  if (graphWanted() || (e.state && e.state.link)) return;
+  backLayer(e.state && e.state.layer || 0);
 });
-// Back with something open on the map (state.js, armBack): the top of it closed, a card's sheet first, then a thread's
-// contents, then the thread; the entry put back while anything is still open. With nothing open (closed by its own
-// button), Back goes on past the page's entry, so one press still leaves.
-function backLayer(){
-  const armed = S.backArmed; S.backArmed = false;
-  if (!$('sheet').hidden) closeSheet();
-  else if (S.places?.page) pageView(false);
-  else if (S.places) clearPlaces(true);
-  else { if (armed) history.back(); return; }
-  if (!$('sheet').hidden || S.places) armBack();
+// Back (state.js, layerOpen): the layers above the entry Back reached are closed, top first. If all of them had been
+// closed already by their own buttons, Back goes on, so one press still does something.
+function backLayer(depth){
+  const st = S.backStack, popped = st.splice(depth).reverse();
+  let closed = false, card = false;
+  for (const l of popped) {
+    if (!l.open) continue;
+    closed = true;
+    if (l.name === 'sheet' && !$('sheet').hidden) closeSheet();
+    else if (l.name === 'contents' && S.places?.page) pageView(false);
+    else if (l.name === 'places' && S.places) clearPlaces(true);
+    else if (l.name === 'card') card = true;
+  }
+  // a card's entry left: back to the card before it (the one Back reached, or the thread's first)
+  const top = st[st.length - 1];
+  if (card && S.places && top?.open) {
+    const k = top.name === 'card' ? top.k : 0;
+    if (k !== S.places.i) {
+      S.backTo = k;
+      setTimeout(() => { if (S.backTo === k) S.backTo = null; }, 3000);
+      goToCard(k);
+    }
+  }
+  if (!closed && popped.length) {
+    // all of them closed already (by their own buttons): on past those below too, to the first still open
+    let n = 1;
+    while (st.length && !st[st.length - 1].open) { st.pop(); n++; }
+    history.go(-n);
+  }
 }
 addEventListener('hashchange', syncGraph);
 
