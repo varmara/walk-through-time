@@ -9,7 +9,7 @@ h (height, m), base (bridges: deck height above the ground), levels, kind, osm, 
 architects ([[name, the architect's Wikipedia article or Wikidata item]]), cat (its Commons category, for the card's
 photos), L (",group,group," for map filters), stories [{layer, text, source}],
 sum (one to three sentences) and sumSrc {title, url?, kind},
-open [{name?, what?, oh?, web?}]: opening hours and websites from OpenStreetMap, of the building itself (no name)
+open [{name?, what?, web?}]: websites from OpenStreetMap, of the building itself (no name)
 and of the places inside it (a pub, a museum, a shop), for the card's "Open" rows.
 """
 import re
@@ -50,7 +50,7 @@ def councils(city_id):
     return at
 
 
-# whose opening hours a card shows: pubs and old inns, museums and other public places
+# whose website a card shows: pubs and old inns, museums and other public places
 PUBLIC = {"amenity": {"pub", "place_of_worship", "library", "townhall", "theatre", "arts_centre", "community_centre",
                       "cinema", "courthouse"},
           "tourism": {"museum", "gallery", "attraction", "viewpoint", "zoo", "theme_park"},
@@ -123,20 +123,19 @@ def main(city_id):
         out = [{"title": colls[i]["title"], "url": colls[i]["url"]} for i in fits[key]]
         return out or None
 
-    # opening hours and websites: the building's own, then the places inside it
+    # websites: the building's own, then the places inside it
     WHAT = ("tourism", "amenity", "leisure", "historic")
 
     def open_info(t, name=None):
         if not visitor_place(t, name):     # no bars, cafés, restaurants, shops or offices: pubs, inns, public places
             return None
-        oh = (t.get("opening_hours") or "").strip()
         web = (t.get("website") or t.get("contact:website") or t.get("url") or "").strip()
         if not web.startswith("http"):
             web = ""
-        if not (oh or web):
+        if not web:     # (websites only: no opening hours, OpenStreetMap's being too often out of date)
             return None
         what = next((t[k] for k in WHAT if t.get(k) and t[k] not in ("yes", "information")), None)
-        return {k: v for k, v in {"name": name, "what": what and what.replace("_", " "), "oh": oh, "web": web}.items() if v}
+        return {k: v for k, v in {"name": name, "what": what and what.replace("_", " "), "web": web}.items() if v}
     opens = {}
     for pl in load(city_id, "places"):
         if pl["b"] is not None and (o := open_info(pl["tags"], pl["name"])):

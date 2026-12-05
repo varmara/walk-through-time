@@ -9,7 +9,7 @@
   pubheritage   CAMRA's historic pub interiors (stories/<city>/pub-heritage.md): the pub's building
 
 Each returns the layer's meta (as s06_layers.py describes) and fills the Collector with members, stories and pins.
-A pin's extra fields (osm, kind, artist, start, oh, web, wd, wp, artuk, fee, wc) are what its card shows.
+A pin's extra fields (osm, kind, artist, start, web, wd, wp, artuk, fee, wc) are what its card shows.
 """
 import re
 from pathlib import Path
@@ -45,7 +45,7 @@ def extra(p):
     t = p["tags"]
     web = t.get("website") or t.get("contact:website") or t.get("url")
     e = {"osm": p["osm"], "kind": kind_of(t), "artist": t.get("artist_name") or t.get("artist"),
-         "start": t.get("start_date"), "oh": t.get("opening_hours"), "web": web if web and web.startswith("http") else None,
+         "start": t.get("start_date"), "web": web if web and web.startswith("http") else None,
          "wd": t.get("wikidata"), "wp": t.get("wikipedia"), "artuk": p.get("artuk"), "fee": t.get("fee") or t.get("charge"),
          "wc": t.get("wheelchair"), "op": t.get("operator")}
     return {k: v for k, v in e.items() if v}
@@ -118,7 +118,7 @@ def visitor(city_id, ctx, out):
             items[p["group"]].append([ref, name])
     about = {
         "attractions": ("Attractions", "Museums, galleries, places to visit and viewpoints, as OpenStreetMap has them, "
-                        "with opening hours where they are known. A museum or gallery is its building; the rest are pins."),
+                        "with their websites. A museum or gallery is its building; the rest are pins."),
         "art": ("Statues and art", "Statues, sculpture, murals and memorials in the streets and parks, from OpenStreetMap, "
                 "with Art UK's page for the ones it records. Plaques are in the People layer."),
         "boards": ("Information boards", "Boards in the street and in parks that tell the history or the nature of the place, "

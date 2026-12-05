@@ -17,7 +17,8 @@ const link = s => a(s.url, s.title);
 const filePage = f => 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(f.replace(/ /g, '_'));
 const credit = f => [f.author, f.licence].filter(Boolean).map(esc).join(' · ');
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
-// a place's opening hours (open now, in Nottingham's time; the hours) and its website, from OpenStreetMap
+// a place's opening hours (open now, in Nottingham's time; the hours) and its website, from OpenStreetMap; hours
+// only for toilets and the like now (basicCard), websites for buildings and places
 export function openRows(list, title){
   // the places inside with only a website: one Website row, each named after its place
   const webOnly = (list || []).filter(o => !o.oh && o.web);
@@ -33,7 +34,6 @@ export function openRows(list, title){
     (o.name && o.name !== title ? `${esc(o.name)}: ` : '') + a(o.web, host(o.web))).join('<br>')]);
   return rows;
 }
-export const HOURS_NOTE = 'Opening hours from OpenStreetMap, which anyone can edit: worth checking before a special trip.';
 export const layerTitle = id => S.layers.find(L => L.id === id)?.title || id;
 
 // ================= The one layout =================
@@ -452,8 +452,8 @@ function buildingCard(p, id){
   if (p.today && !(p.full && p.full.endsWith(p.today))) rows.push(['Today', esc(p.today)]);    // the current occupier; the title is what the building was
   const aka = J(p.aka);
   if (aka && aka.length) rows.push(['Other names', aka.map(esc).join(' · ')]);   // old names, Historic England's, alternatives
-  const open = openRows(J(p.open), p.full || p.name);
-  if (open.length) { rows.push(...open); if (open.some(r => r[0] === 'Opening hours')) open[open.length - 1][1] += `<div class="hint">${esc(HOURS_NOTE)}</div>`; }
+  // (websites only: a building's opening hours are not shown, OpenStreetMap's being too often out of date)
+  rows.push(...openRows((J(p.open) || []).filter(o => o.web).map(({ oh, ...o }) => o), p.full || p.name));
   if (p.y != null) {
     // the year with its footnote; how exact it is; other dates, each with its own
     const era = eraOf(p.y), alts = J(p.alts) || (p.alt ? [p.alt] : []);
@@ -574,8 +574,7 @@ function pinCard(p){
   if (p.approx) rows.push(['Location', esc(`Approx., ±${p.approx} m`)]);
   if (p.artist) rows.push(['Artist', esc(p.artist)]);
   if (p.start) rows.push(['From', esc(dayText(p.start))]);
-  const open = openRows(p.oh || p.web ? [{ oh: p.oh, web: p.web }] : [], p.name);
-  if (open.length) { rows.push(...open); if (p.oh) open[0][1] += `<div class="hint">${esc(HOURS_NOTE)}</div>`; }
+  rows.push(...openRows(p.web ? [{ web: p.web }] : [], p.name));   // (no opening hours, as on a building's card)
   if (p.fee) rows.push(['Admission', esc(fee(p.fee))]);
   if (WHEELCHAIR[p.wc]) rows.push(['Access', esc(WHEELCHAIR[p.wc])]);
   if (p.op || p.gov) rows.push(['Run by', esc(p.op || p.gov)]);
